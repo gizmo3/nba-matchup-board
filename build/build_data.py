@@ -137,6 +137,22 @@ def load_careers(ids, season):
 
 # --------------------------------------------------------------------------- build
 
+def stamp_assets():
+    """Add ?v=<file hash> to app.js / styles.css so browsers pick up new versions immediately."""
+    import hashlib
+    import re
+    site = os.path.join(ROOT, "site")
+    path = os.path.join(site, "index.html")
+    with open(path, encoding="utf-8") as f:
+        html = f.read()
+    for name in ("app.js", "styles.css"):
+        with open(os.path.join(site, name), "rb") as f:
+            v = hashlib.sha1(f.read()).hexdigest()[:10]
+        html = re.sub(rf'{re.escape(name)}(\?v=[0-9a-f]+)?"', f'{name}?v={v}"', html)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+
+
 def main():
     t0 = time.time()
     season, _ = S.current_season()
@@ -387,6 +403,7 @@ def main():
             "games_listed": len(index), "build_seconds": round(time.time() - t0, 1),
             "metrics": league["metrics"], "lg": league["lg"], "warnings": WARN[:50]}
     jdump(os.path.join(OUT, "meta.json"), meta)
+    stamp_assets()
     log(f"done in {time.time() - t0:.1f}s; {len(index)} games; {len(WARN)} warnings")
     for w in WARN[:15]:
         log("WARN", w[:300])
