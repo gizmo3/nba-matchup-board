@@ -753,3 +753,215 @@ def edge_verdict(proj, mkt, home, away, q_names):
             else:
                 out["note"] = f"Depends on {names}. If they sit: " + ("; ".join(x["pick"] for x in alt) or "no edge") + "."
     return out
+
+
+# --------------------------------------------------------------------------- player prop projections
+
+PROP_VAR = {"pts": 2.4, "reb": 1.4, "ast": 1.5, "tpm": 1.3, "pra": 3.0}
+PROP_LABEL = {"pts": "points", "reb": "rebounds", "ast": "assists", "tpm": "threes", "pra": "pts+reb+ast"}
+
+
+def _stat(row, k):
+    return row["pts"] + row["reb"] + row["ast"] if k == "pra" else row.get(k, 0) or 0
+
+
+def _group(pos):
+    return "G" if pos in ("PG", "SG", "G") else "C" if pos == "C" else "F"
+
+
+def usage_boost(blk, team_l5_gids, prow):
+    """Skill B4: players absorbing an absent teammate's shots get a usage boost. For each stat, the
+    production of OUT players who were still playing in the last 5 games is partly handed to the rest
+    (40% here, on top of the minutes they inherit), capped at +15%."""
+    freed, avail = defaultdict(float), defaultdict(float)
+    for p in blk["players"]:
+        s = p.get("season")
+        if not s or s["gp"] < 1:
+            continue
+        rows = prow.get(p["id"], [])
+        share = sum(1 for x in rows if x["gid"] in team_l5_gids) / max(1, len(team_l5_gids))
+        for k in ("pts", "reb", "ast", "tpm"):
+            if p.get("inj") and inj_class(p["inj"]["status"]) == "out":
+                freed[k] += s[k] * share
+            elif s["min"] >= 10:
+                avail[k] += s[k]
+    out = {k: min(1.15, 1 + 0.4 * freed[k] / avail[k]) if avail[k] else 1.0 for k in ("pts", "reb", "ast", "tpm")}
+    out["pra"] = (out["pts"] * 2 + out["reb"] + out["ast"]) / 4
+    return out
+
+
+def project_minutes(blk, team_l5_gids, prow):
+    """Minutes for tonight: 60% last 5 / 40% season, then
+    - expected/confirmed starter -> at least his average in games he started;
+      posted lineup without him -> no more than his average off the bench;
+    - minutes of teammates who are OUT but played recently are handed to the rest (2x weight same position group)."""
+    starters = {s["id"] for s in ((blk.get("lineup") or {}).get("starters") or []) if s.get("id")}
+    mins, avail = {}, []
+    base_sum = [0.0]
+    out_pool = defaultdict(float)
+    for p in blk["players"]:
+        s, l5 = p.get("season"), p.get("l5")
+        if not s or s["gp"] < 1:
+            continue
+        rows = prow.get(p["id"], [])
+        played_share = sum(1 for x in rows if x["gid"] in team_l5_gids) / max(1, len(team_l5_gids))
+        if p.get("inj") and inj_class(p["inj"]["status"]) == "out":
+            out_pool[_group(p["pos"])] += (l5 or s)["min"] * played_share
+            continue
+        m = 0.6 * (l5 or s)["min"] + 0.4 * s["min"]
+        st_rows = [x["min"] for x in rows if x["st"]]
+        bn_rows = [x["min"] for x in rows if not x["st"]]
+        if starters:
+            if p["id"] in starters:
+                base = sum(st_rows) / len(st_rows) if len(st_rows) >= 3 else max(m, min(32.0, s["min"] * 1.3))
+                m = max(m, base)
+            elif bn_rows and len(bn_rows) >= 3:
+                m = min(m, sum(bn_rows) / len(bn_rows) * 1.1)
+        mins[p["id"]] = m
+        base_sum[0] += 0.6 * (l5 or s)["min"] + 0.4 * s["min"]
+        avail.append(p)
+    for grp, pool in out_pool.items():
+        w = {p["id"]: mins[p["id"]] * (2 if _group(p["pos"]) == grp else 1) for p in avail if mins[p["id"]] >= 8}
+        tot = sum(w.values())
+        for pid, wt in w.items():
+            mins[pid] = min(max(mins[pid], 36.0), mins[pid] + min(6.0, pool * wt / tot))
+    # conserve minutes: starter bumps come out of everyone else, never out of thin air
+    target = base_sum[0] + sum(out_pool.values())
+    total = sum(mins.values())
+    if total > target > 0:
+        mins = {k: v * target / total for k, v in mins.items()}
+    return mins
+
+
+def _gammainc_lower(a, x):
+    """Regularized lower incomplete gamma P(a, x)."""
+    if x <= 0:
+        return 0.0
+    if x < a + 1:
+        term = total = 1.0 / a
+        n = a
+        for _ in range(500):
+            n += 1
+            term *= x / n
+            total += term
+            if term < total * 1e-12:
+                break
+        return total * math.exp(-x + a * math.log(x) - math.lgamma(a))
+    # continued fraction for the upper tail
+    b = x + 1 - a
+    c = 1 / 1e-300
+    d = 1 / b
+    h = d
+    for i in range(1, 500):
+        an = -i * (i - a)
+        b += 2
+        d = an * d + b
+        d = 1e-300 if abs(d) < 1e-300 else d
+        c = b + an / c
+        c = 1e-300 if abs(c) < 1e-300 else c
+        d = 1 / d
+        h *= d * c
+        if abs(d * c - 1) < 1e-12:
+            break
+    return 1 - math.exp(-x + a * math.log(x) - math.lgamma(a)) * h
+
+
+def p_over_count(mean, var, line):
+    """P(X > line) for rebounds/assists/threes: negative binomial (Poisson if not over-dispersed)."""
+    mean = max(mean, 0.05)
+    n = int(math.floor(line))
+    if var <= mean * 1.02:
+        pmf = math.exp(-mean)
+        cdf = pmf
+        for i in range(1, n + 1):
+            pmf *= mean / i
+            cdf += pmf
+        return max(0.0, 1 - cdf)
+    r_ = mean * mean / (var - mean)
+    q = r_ / (r_ + mean)
+    pmf = q ** r_
+    cdf = pmf
+    for i in range(1, n + 1):
+        pmf *= (i - 1 + r_) / i * (1 - q)
+        cdf += pmf
+    return max(0.0, 1 - cdf)
+
+
+def p_over_gamma(mean, var, line):
+    """P(stat > line) for a right-skewed count stat, gamma approximation (line is x.5)."""
+    mean = max(mean, 0.05)
+    k = mean * mean / var
+    theta = var / mean
+    return 1 - _gammainc_lower(k, line / theta)
+
+
+def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, minutes, boosts):
+    """Our projection for each player prop vs the bookies' line.
+    mean = per-minute rate (70% season / 30% last 5) x projected minutes x opponent DvP factor for
+    his position x (game pace / his team's pace). Spread = blend of his own game-to-game spread and a
+    count-stat model, inflated 30% for model uncertainty."""
+    out = []
+    for pr in props:
+        p = players_by_id.get(pr["aid"])
+        if not p or not p.get("season") or p["id"] not in minutes:
+            continue
+        rows = prow.get(p["id"], [])
+        s, l5 = p["season"], p.get("l5") or p["season"]
+        if s["gp"] < 5 or s["min"] < 8:
+            continue
+        k = pr["stat"]
+        mins = minutes[p["id"]]
+        rate_s = (s["pts"] + s["reb"] + s["ast"] if k == "pra" else s[k]) / s["min"]
+        rate_l = (l5["pts"] + l5["reb"] + l5["ast"] if k == "pra" else l5[k]) / l5["min"] if l5["min"] else rate_s
+        dv = dvp.get(opp_of[p["id"]]) or {}
+        fac = sum(w * ((dv.get(pos) or {}).get(k, {}).get("f") or 1) for pos, w in p["pos_w"].items())
+        pace_f = game_pace / team_pace[p["team"]] if team_pace.get(p["team"]) else 1
+        boost = (boosts.get(p["team"]) or {}).get(k, 1.0)
+        raw = (0.7 * rate_s + 0.3 * rate_l) * mins * fac * pace_f * boost
+        mean = 0.7 * raw + 0.3 * pr["line"]  # anchor 30% to the line: books see late role news we can't
+        vals = [_stat(x, k) for x in rows if x["min"] >= 10]
+        model_var = PROP_VAR[k] * max(mean, 0.5)
+        if len(vals) >= 8:
+            m0 = sum(vals) / len(vals)
+            emp = sum((v - m0) ** 2 for v in vals) / (len(vals) - 1)
+            var = 0.5 * emp + 0.5 * model_var
+        else:
+            var = model_var
+        sd = math.sqrt(var * 1.3)
+        p_over = p_over_gamma(mean, sd * sd, pr["line"]) if k in ("pts", "pra") else p_over_count(mean, sd * sd, pr["line"])
+        io, iu = 1 / pr["over"], 1 / pr["under"]
+        mk_over = io / (io + iu)
+        diff = p_over - mk_over
+        side = "Over" if diff > 0 else "Under"
+        p_side = p_over if diff > 0 else 1 - p_over
+        price = pr["over"] if diff > 0 else pr["under"]
+        ev = p_side * price - 1
+        hits = sum(1 for v in vals[-10:] if v > pr["line"])
+        n10 = min(10, len(vals))
+        rel = abs(mean - pr["line"]) / max(pr["line"], 1)
+        strength = None
+        news = abs(raw - pr["line"]) / max(pr["line"], 1) > 0.35 and pr["line"] >= 3
+        op = pr.get("open_line")
+        moved = op is not None and abs(pr["line"] - op) >= max(2.0, 0.2 * op)
+        against_move = moved and ((pr["line"] > op and diff < 0) or (pr["line"] < op and diff > 0))
+        if news or against_move:
+            strength = "Check news"
+        elif mins >= 18 and price <= 3.0:
+            if abs(diff) >= 0.15 and ev >= 0.15 and rel >= 0.10:
+                strength = "Strong"
+            elif abs(diff) >= 0.08 and ev >= 0.08:
+                strength = "Lean"
+        out.append({"id": p["id"], "name": p["name"], "team": p["abbr"], "pos": p["pos"], "stat": k,
+                    "label": PROP_LABEL[k], "line": pr["line"], "open_line": pr.get("open_line"),
+                    "over": pr["over"], "under": pr["under"], "proj": round(mean, 1), "raw": round(raw, 1), "min": round(mins, 1),
+                    "dvp": round(fac, 2), "p_over": round(p_over, 3), "mk_over": round(mk_over, 3),
+                    "side": side, "price": price, "p_side": round(p_side, 3), "ev": round(ev, 3),
+                    "gap": round(abs(diff), 3), "strength": strength, "news": news, "boost": round(boost, 3),
+                    "hit10": f"{hits if side == 'Over' else n10 - hits}/{n10}",
+                    "pick": f"{p['name']} {side} {pr['line']:g} {PROP_LABEL[k]} @ ${price:.2f}"})
+    flagged = {x["id"] for x in out if x.get("news")}
+    for x in out:
+        if x["id"] in flagged:
+            x["strength"] = "Check news"
+    out.sort(key=lambda x: (-(x["strength"] == "Strong"), -(x["strength"] == "Lean"), -x["ev"]))
+    return out

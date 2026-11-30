@@ -116,12 +116,18 @@ function seg(options, cur, onPick) {
   return wrap;
 }
 
+function playerEdgeLine(e) {
+  const P = (e && e.players) || [];
+  if (!P.length) return '';
+  return `<div class="pedge"><b>Player edges (strong):</b> ${P.map(x => `<span class="pick">${esc(x.name)} ${esc(x.side)} ${x.line} ${esc(x.label)}</span> <span class="muted small">@ $${x.price.toFixed(2)}</span>`).join(' · ')}</div>`;
+}
+
 function edgeBox(e, compact) {
   if (!e) return '';
-  if (!e.bets || !e.bets.length) return `<div class="edge none"><b>Our edge:</b> ${esc(e.headline)}</div>`;
+  if (!e.bets || !e.bets.length) return `<div class="edge none"><b>Our edge:</b> ${esc(e.headline)}${playerEdgeLine(e)}</div>`;
   const strong = e.bets.some(b => b.strength === 'Strong');
   const picks = e.bets.map(b => `<span class="pick">${esc(b.pick)}</span> <span class="muted small">(${b.strength.toLowerCase()})</span>`).join(' · ');
-  return `<div class="edge ${strong ? 'strong' : 'lean'}"><b>Our edge:</b> ${picks}${!compact && e.note ? `<div class="small">${esc(e.note)}</div>` : ''}</div>`;
+  return `<div class="edge ${strong ? 'strong' : 'lean'}"><b>Our edge:</b> ${picks}${!compact && e.note ? `<div class="small">${esc(e.note)}</div>` : ''}${playerEdgeLine(e)}</div>`;
 }
 
 /* ------------------------------------------------------------------ games list */
@@ -189,7 +195,7 @@ function gameCard(g) {
 }
 
 /* ------------------------------------------------------------------ game page */
-const SECTIONS = [['edge', 'Our edge'], ['summary', 'Summary'], ['market', 'Our line vs bookies'], ['build', 'Expected points'], ['news', 'Injuries & lineups'],
+const SECTIONS = [['edge', 'Our edge'], ['props', 'Player edges'], ['summary', 'Summary'], ['market', 'Our line vs bookies'], ['build', 'Expected points'], ['news', 'Injuries & lineups'],
   ['spot', 'Schedule spot'], ['compare', 'Team comparison'], ['mismatch', 'Mismatches'], ['form', 'Form vs norm'],
   ['dvp', 'Defence vs position'], ['rosters', 'Rosters'], ['rotation', 'Rotation'], ['meet', 'Meetings'], ['notes', 'Data notes']];
 
@@ -209,6 +215,7 @@ async function viewGame(id) {
   const body = k => $(`#s-${k} .body`);
   renderHeader(g, A, H);
   renderEdge(body('edge'), g, A, H);
+  renderProps(body('props'), g, A, H);
   renderSummary(body('summary'), g, A, H);
   renderMarket(body('market'), g, A, H);
   renderBuild(body('build'), g, A, H);
@@ -267,6 +274,38 @@ function renderEdge(el, g, A, H) {
   }
   h += `<p class="note"><b>How to read this:</b> "Our line" is this site's own estimate of the score, built from team ratings, pace, home court, rest and injuries. It ignores the bookies. An <b>edge</b> is only shown when our line differs from the bookies' by enough to matter (2+ pts on the line, 4+ pts on the total, or 4%+ on win chance). Lean = just over that; Strong = about double. It's a simple ratings model, not the full simulation, so treat an edge as a lead to check (late injuries, lineups) rather than a sure thing.</p>`;
   el.innerHTML = h;
+}
+
+function renderProps(el, g, A, H) {
+  const P = g.props || [];
+  if (!P.length) { el.innerHTML = '<p class="muted">No player lines from the bookies yet (DraftKings usually posts them the day before).</p>'; return; }
+  let filter = 'edges';
+  const box = document.createElement('div');
+  const sc = s => s === 'Strong' ? chip('good', 'Strong') : s === 'Lean' ? chip('warn', 'Lean') : s === 'Check news' ? chip('info', 'Check news', 'The line is far from his average or has moved a lot against our side: likely news (injury, minutes limit, role change)') : '';
+  const cols = [
+    { k: 'name', label: 'Player', ascFirst: true, html: x => `<b>${esc(x.name)}</b> <span class="muted small">${esc(x.team)} ${esc(x.pos)}</span>` },
+    { k: 'label', label: 'Stat', ascFirst: true },
+    { k: 'line', label: 'Line', n: true, html: x => `${x.line}${x.open_line != null && x.open_line !== x.line ? ` <span class="muted small">(open ${x.open_line})</span>` : ''}` },
+    { k: 'proj', label: 'Our proj', n: true, html: x => f1(x.proj) },
+    { k: 'min', label: 'Our min', n: true, html: x => f1(x.min) },
+    { k: 'dvp', label: 'Opp DvP', n: true, html: x => `<span style="${heatStyle(x.dvp)};padding:1px 4px;border-radius:4px">×${x.dvp.toFixed(2)}</span>` },
+    { k: 'pick', label: 'Bet', nosort: true, html: x => `${esc(x.side)} ${x.line} @ $${x.price.toFixed(2)}` },
+    { k: 'p_side', label: 'Our chance', n: true, html: x => pct(x.p_side, 0) },
+    { k: 'mkt', label: 'Bookies (no-vig)', n: true, val: x => x.side === 'Over' ? x.mk_over : 1 - x.mk_over, html: x => pct(x.side === 'Over' ? x.mk_over : 1 - x.mk_over, 0) },
+    { k: 'ev', label: 'Value', n: true, title: 'Expected return per $1 at this price', html: x => `<span class="${x.ev > 0 ? 'up' : 'down'}">${sgn(x.ev * 100)}%</span>` },
+    { k: 'hit10', label: 'Hit last 10', n: true, val: x => +x.hit10.split('/')[0] / (+x.hit10.split('/')[1] || 1), html: x => esc(x.hit10) },
+    { k: 'strength', label: 'Edge', nosort: true, html: x => sc(x.strength) }];
+  const draw = () => {
+    const rows = P.filter(x => filter === 'all' || (filter === 'edges' ? (x.strength === 'Strong' || x.strength === 'Lean') : x.team === filter));
+    box._sort = box._sort || { k: 'ev', asc: false };
+    table(box, cols, rows);
+    if (!rows.length) box.insertAdjacentHTML('afterbegin', '<p class="muted">No player edges in this game: our projections are close to the bookies.</p>');
+  };
+  el.innerHTML = '';
+  el.appendChild(seg([['edges', 'Edges only'], ['all', 'All lines'], [A.abbr, A.abbr], [H.abbr, H.abbr]], 'edges', v => { filter = v; draw(); }));
+  el.appendChild(box);
+  el.insertAdjacentHTML('beforeend', `<p class="note"><b>How player edges work:</b> our projection = his per-minute production (season, weighted toward last 5) × tonight's minutes (adjusted for who starts and which teammates are out) × the opponent's defence vs his position × game pace, then nudged 30% toward the bookies' line because they see late news we can't. We compare our chance of the over/under with the bookies' (margin removed). <b>Strong</b> = our chance is 15+ points higher and the bet returns 15%+ on average; <b>Lean</b> = 8+. <b>Check news</b> = the line is far from his normal output, or has moved a lot since opening against our side; that usually means news (injury, minutes limit, role change), so it's not an edge until you know why. Teammates of injured players get extra minutes and a usage boost (up to +15%). Lines: DraftKings via ESPN.</p>`);
+  draw();
 }
 
 function renderSummary(el, g, A, H) {

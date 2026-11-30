@@ -184,6 +184,12 @@ def main():
         for L in S.fetch_lineups(d):
             lineups[(d, L["abbr"])] = L
 
+    # ---------------- player props for upcoming games (DraftKings via ESPN)
+    soon = [gid for gid, g in slate.items() if g["state"] == "pre"
+            and (C.parse_dt(g["date"]) - dt.datetime.now(dt.timezone.utc)).total_seconds() < 48 * 3600]
+    props = dict(zip(soon, pmap(S.fetch_props, soon)))
+    log("props fetched for", sum(1 for v in props.values() if v), "games")
+
     # ---------------- team metrics
     rows = C.team_rows(boxes)
     M = {t: C.agg(rows.get(t, [])) for t in tids}
@@ -326,9 +332,22 @@ def main():
                                     {h: hb["injuries"], a: ab["injuries"]}, g["neutral"], teams)
                 mkt = C.market_compare(proj, g.get("odds"))
                 mm = {h: C.mismatches(h, a, M, lg, RK), a: C.mismatches(a, h, M, lg, RK)}
+            pprops = []
+            if props.get(gid) and proj:
+                pby, opp_of = {}, {}
+                for t_id, blk, o_id in ((h, hb, a), (a, ab, h)):
+                    for pl in blk["players"]:
+                        pby[pl["id"]] = {**pl, "team": t_id, "abbr": teams[t_id]["abbr"]}
+                        opp_of[pl["id"]] = o_id
+                l5g = lambda t: {x["gid"] for x in rows.get(t, [])[-5:]}
+                minutes = {**C.project_minutes(hb, l5g(h), prow), **C.project_minutes(ab, l5g(a), prow)}
+                boosts = {h: C.usage_boost(hb, l5g(h), prow), a: C.usage_boost(ab, l5g(a), prow)}
+                pprops = C.player_props(props[gid], pby, opp_of, DVP, {t: M[t]["pace"] for t in M},
+                                        proj["pace"], prow, minutes, boosts)
             qn = [i["name"] for t in (hb, ab) for i in t["injuries"] if i["cls"] == "q" and i.get("impact")]
             edge = C.edge_verdict(proj, mkt, teams[h]["abbr"], teams[a]["abbr"], qn)
-            payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm, "edge": edge,
+            edge["players"] = [x for x in pprops if x["strength"] == "Strong"][:3]
+            payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm, "edge": edge, "props": pprops,
                        "dvp": {h: DVP.get(h), a: DVP.get(a)}, "dvp_lg": DVP_LG,
                        "pmatch": {h: player_matchups(hb, a), a: player_matchups(ab, h)},
                        "meetings": meetings(h, a), "updated": dt.datetime.now(dt.timezone.utc).isoformat()}

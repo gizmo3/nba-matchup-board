@@ -483,3 +483,54 @@ def fetch_career(aid, season):
         if yr == season - 1:
             res["prev"]["min"] += fnum(a.get("MIN")) * gp
     return res
+
+
+# --------------------------------------------------------------------------- player props (DraftKings via ESPN)
+
+PROP_TYPES = {"Total Points": "pts", "Total Rebounds": "reb", "Total Assists": "ast",
+              "Total 3-Point Field Goals": "tpm", "Total Points, Rebounds, and Assists": "pra"}
+PROP_MILESTONES = {"Points Milestones": "pts", "Rebounds Milestones": "reb", "Assists Milestones": "ast",
+                   "3-Point Field Goals Milestones": "tpm", "Points + Assists + Rebounds Milestones": "pra"}
+CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba"
+
+
+def fetch_props(eid):
+    """Over/under player props. ESPN lists each pair over-first (checked against milestone prices);
+    where a matching milestone exists we use it to confirm which side is the over."""
+    items = []
+    page = 1
+    while True:
+        try:
+            d = get_json(f"{CORE}/events/{eid}/competitions/{eid}/odds/100/propBets?limit=1000&page={page}", tries=2)
+        except RuntimeError:
+            if page == 1:
+                return []  # props not posted yet
+            break
+        items += d.get("items", [])
+        if page >= d.get("pageCount", 1):
+            break
+        page += 1
+    aid = lambda x: ((x.get("athlete") or {}).get("$ref") or "").split("/athletes/")[-1].split("?")[0]
+    pairs, miles = {}, {}
+    for x in items:
+        t = (x.get("type") or {}).get("name")
+        tgt = ((x.get("current") or {}).get("target") or {}).get("value")
+        dec = fnum(((x.get("odds") or {}).get("decimal") or {}).get("value"), None)
+        if not aid(x) or tgt is None or not dec:
+            continue
+        if t in PROP_TYPES:
+            pairs.setdefault((aid(x), PROP_TYPES[t]), []).append((float(tgt), dec, x))
+        elif t in PROP_MILESTONES:
+            miles[(aid(x), PROP_MILESTONES[t], float(tgt))] = dec
+    out = []
+    for (a, stat), rows in pairs.items():
+        if len(rows) != 2 or rows[0][0] != rows[1][0]:
+            continue
+        line = rows[0][0]
+        over, under = rows[0][1], rows[1][1]
+        m = miles.get((a, stat, line + 0.5))
+        if m and abs(under - m) < abs(over - m):
+            over, under = under, over
+        op = (((rows[0][2].get("open") or {}).get("target")) or {}).get("value")
+        out.append({"aid": a, "stat": stat, "line": line, "over": over, "under": under, "open_line": op})
+    return out
