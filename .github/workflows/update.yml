@@ -1,0 +1,73 @@
+name: Update NBA data and deploy
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # data refresh every 15 minutes (GitHub may delay scheduled runs)
+    - cron: "7 3 * * 1"      # weekly keep-alive (GitHub pauses idle scheduled workflows after 60 days)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore box-score cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: nba-cache-${{ github.run_id }}
+          restore-keys: nba-cache-
+
+      - name: Build data
+        run: python build/build_data.py
+
+      - name: Save box-score cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: nba-cache-${{ hashFiles('cache/**') }}
+        continue-on-error: true
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  keepalive:
+    if: github.event.schedule == '7 3 * * 1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
