@@ -116,6 +116,14 @@ function seg(options, cur, onPick) {
   return wrap;
 }
 
+function edgeBox(e, compact) {
+  if (!e) return '';
+  if (!e.bets || !e.bets.length) return `<div class="edge none"><b>Our edge:</b> ${esc(e.headline)}</div>`;
+  const strong = e.bets.some(b => b.strength === 'Strong');
+  const picks = e.bets.map(b => `<span class="pick">${esc(b.pick)}</span> <span class="muted small">(${b.strength.toLowerCase()})</span>`).join(' · ');
+  return `<div class="edge ${strong ? 'strong' : 'lean'}"><b>Our edge:</b> ${picks}${!compact && e.note ? `<div class="small">${esc(e.note)}</div>` : ''}</div>`;
+}
+
 /* ------------------------------------------------------------------ games list */
 let curDay = null;
 async function viewGames() {
@@ -165,22 +173,23 @@ function gameCard(g) {
   const started = g.state !== 'pre';
   const when = g.state === 'in' ? `<span class="live">● LIVE ${esc(g.detail || '')}</span>` : g.state === 'post' ? esc(g.detail || 'Final') : fmtT.format(new Date(g.date));
   const o = g.odds || {}, p = g.proj || {};
-  const flags = [...(g.flags || []).map(f => chip('warn', 'vs market: ' + f)), ...(g.mm || []).map(m => chip(m.includes('defence') ? 'bad' : 'good', m))];
+  const flags = (g.mm || []).map(m => chip(m.includes('defence') ? 'bad' : 'good', m));
   return `<a class="gcard" href="#/game/${g.id}">
     <div class="when"><span>${when}</span><span>${esc(g.note || g.broadcast || '')}</span></div>
     ${teamRow(g.away, g.as, started, g.as > g.hs)}
     ${teamRow(g.home, g.hs, started, g.hs > g.as)}
     <div class="lines">
       <div><span class="muted">Market (${esc('DK')})</span><b>${spreadText(o.spread, g.home.abbr, g.away.abbr)}</b><span class="muted">O/U ${o.total ?? '–'}</span></div>
-      <div><span class="muted">Baseline</span><b>${spreadText(p.home_spread, g.home.abbr, g.away.abbr)}</b><span class="muted">Total ${p.total ?? '–'}</span></div>
-      <div><span class="muted">Baseline win %</span><b>${p.p_home != null ? (p.p_home >= 0.5 ? `${g.home.abbr} ${(p.p_home * 100).toFixed(0)}%` : `${g.away.abbr} ${((1 - p.p_home) * 100).toFixed(0)}%`) : '–'}</b><span class="muted">ML ${decS(o.hml)} / ${decS(o.aml)}</span></div>
+      <div><span class="muted">Our line</span><b>${spreadText(p.home_spread, g.home.abbr, g.away.abbr)}</b><span class="muted">Total ${p.total ?? '–'}</span></div>
+      <div><span class="muted">Our win %</span><b>${p.p_home != null ? (p.p_home >= 0.5 ? `${g.home.abbr} ${(p.p_home * 100).toFixed(0)}%` : `${g.away.abbr} ${((1 - p.p_home) * 100).toFixed(0)}%`) : '–'}</b><span class="muted">ML ${decS(o.hml)} / ${decS(o.aml)}</span></div>
     </div>
+    ${edgeBox(g.edge, true)}
     ${flags.length ? `<div class="flagline">${flags.join('')}</div>` : ''}
   </a>`;
 }
 
 /* ------------------------------------------------------------------ game page */
-const SECTIONS = [['summary', 'Summary'], ['market', 'Market vs baseline'], ['build', 'Expected points'], ['news', 'Injuries & lineups'],
+const SECTIONS = [['edge', 'Our edge'], ['summary', 'Summary'], ['market', 'Our line vs bookies'], ['build', 'Expected points'], ['news', 'Injuries & lineups'],
   ['spot', 'Schedule spot'], ['compare', 'Team comparison'], ['mismatch', 'Mismatches'], ['form', 'Form vs norm'],
   ['dvp', 'Defence vs position'], ['rosters', 'Rosters'], ['rotation', 'Rotation'], ['meet', 'Meetings'], ['notes', 'Data notes']];
 
@@ -199,6 +208,7 @@ async function viewGame(id) {
   app.querySelectorAll('[data-go]').forEach(a => a.onclick = () => $('#s-' + a.dataset.go).scrollIntoView({ behavior: 'smooth' }));
   const body = k => $(`#s-${k} .body`);
   renderHeader(g, A, H);
+  renderEdge(body('edge'), g, A, H);
   renderSummary(body('summary'), g, A, H);
   renderMarket(body('market'), g, A, H);
   renderBuild(body('build'), g, A, H);
@@ -241,16 +251,34 @@ function renderHeader(g, A, H) {
     ${side(H, true, g.hs)}</div>`;
 }
 
+function renderEdge(el, g, A, H) {
+  const e = g.edge || {}, P = g.projection, M = g.market;
+  let h = edgeBox(e, false);
+  if (P && M) {
+    const m = P.main;
+    h += `<div class="tbl-wrap"><table><thead><tr><th></th><th class="n">Bookies (${esc(M.book || '')})</th><th class="n">Our line</th></tr></thead><tbody>
+      <tr><td>Line</td><td class="n">${spreadText(M.spread, H.abbr, A.abbr)}</td><td class="n">${spreadText(m.home_spread, H.abbr, A.abbr)}</td></tr>
+      <tr><td>Total points</td><td class="n">${M.total ?? '–'}</td><td class="n">${m.total}</td></tr>
+      <tr><td>${esc(H.abbr)} win chance</td><td class="n">${M.devig ? pct(M.devig.home, 0) : '–'}</td><td class="n">${pct(m.p_home, 0)}</td></tr></tbody></table></div>`;
+  }
+  if (e.bets && e.bets.length) {
+    h += `<h3>The bets</h3><div class="tbl-wrap"><table><thead><tr><th>Bet</th><th>Type</th><th>Our number</th><th>Gap to bookies</th><th class="n">Our chance it wins</th><th>Strength</th></tr></thead><tbody>
+      ${e.bets.map(b => `<tr><td><b>${esc(b.pick)}</b></td><td>${esc(b.market)}</td><td>${esc(b.ours)}</td><td>${esc(b.gap_txt)}</td><td class="n">${pct(b.prob, 0)}</td><td>${chip(b.strength === 'Strong' ? 'good' : 'warn', b.strength)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  h += `<p class="note"><b>How to read this:</b> "Our line" is this site's own estimate of the score, built from team ratings, pace, home court, rest and injuries. It ignores the bookies. An <b>edge</b> is only shown when our line differs from the bookies' by enough to matter (2+ pts on the line, 4+ pts on the total, or 4%+ on win chance). Lean = just over that; Strong = about double. It's a simple ratings model, not the full simulation, so treat an edge as a lead to check (late injuries, lineups) rather than a sure thing.</p>`;
+  el.innerHTML = h;
+}
+
 function renderSummary(el, g, A, H) {
   const P = g.projection, M = g.market, out = [];
   if (P) {
     const m = P.main, fav = m.home_spread <= 0 ? H : A, p = m.home_spread <= 0 ? m.p_home : 1 - m.p_home;
-    out.push(`<b>Baseline:</b> ${esc(fav.abbr)} by ${Math.abs(m.home_spread).toFixed(1)} (${(p * 100).toFixed(0)}% win). Projected ${esc(A.abbr)} ${m.away_pts} – ${esc(H.abbr)} ${m.home_pts}, total ${m.total}, pace ${P.pace}.`);
-    if (P.has_q) out.push(`<b>If the questionable players sit:</b> ${esc(H.abbr)} ${sgn(-P.q_out.home_spread)} margin, total ${P.q_out.total} (${(P.q_out.p_home * 100).toFixed(0)}% home).`);
+    out.push(`<b>Our line:</b> ${esc(fav.abbr)} by ${Math.abs(m.home_spread).toFixed(1)} (${(p * 100).toFixed(0)}% win). Projected ${esc(A.abbr)} ${m.away_pts} – ${esc(H.abbr)} ${m.home_pts}, total ${m.total}, pace ${P.pace}.`);
+    if (P.has_q) { const q = P.q_out, qf = q.home_spread <= 0 ? H : A; out.push(`<b>If the questionable players sit:</b> ${esc(qf.abbr)} by ${Math.abs(q.home_spread).toFixed(1)}, total ${q.total}.`); }
   }
   if (M) {
     out.push(`<b>Market (${esc(M.book || '')}):</b> ${spreadText(M.spread, H.abbr, A.abbr)}, O/U ${M.total ?? '–'}${M.devig ? `, no-vig ${esc(H.abbr)} ${(M.devig.home * 100).toFixed(0)}%` : ''}. ` +
-      (M.flags.length ? `<span class="chip warn">Disagreement</span> ${M.flags.map(esc).join('; ')}` : 'Baseline is in line with the market: no edge flagged.'));
+      `<b>Our edge:</b> ${esc(g.edge?.headline || '–')}`);
   }
   const spot = (t) => {
     const s = t.spot || {}, bits = [];
@@ -280,7 +308,7 @@ function renderSummary(el, g, A, H) {
     if (t.luck && Math.abs(t.luck.luck) >= 2) out.push(`<b>${esc(t.abbr)} luck:</b> record is ${Math.abs(t.luck.luck)} wins ${t.luck.luck > 0 ? 'better' : 'worse'} than their point differential suggests (Pythag ${t.luck.exp_w}-${t.luck.exp_l}): trust the ratings more than the record.`);
   });
   el.innerHTML = `<ul class="summary">${out.map(x => `<li>${x}</li>`).join('')}</ul>
-   <p class="note">The baseline is the skill's B3 expected-points build (ratings × pace + home court, schedule and injury adjustments). It is a quick reference, not the full possession simulation.</p>`;
+   <p class="note">Our line is the skill's B3 expected-points build (ratings × pace + home court, schedule and injury adjustments). It is a quick reference, not the full possession simulation.</p>`;
 }
 
 function renderMarket(el, g, A, H) {
@@ -288,9 +316,9 @@ function renderMarket(el, g, A, H) {
   if (!P) { el.innerHTML = '<p class="muted">Not enough games played yet.</p>'; return; }
   const m = P.main, o = (M && M.open) || {};
   const row = (label, open, cur, base, diff, note) => `<tr><td class="lbl">${label}</td><td class="n">${open}</td><td class="n"><b>${cur}</b></td><td class="n">${base}</td><td class="n">${diff}</td><td class="muted small">${note || ''}</td></tr>`;
-  let h = `<div class="tbl-wrap"><table><thead><tr><th></th><th class="n">Market open</th><th class="n">Market now</th><th class="n">Baseline</th><th class="n">Diff</th><th></th></tr></thead><tbody>`;
-  h += row(`Spread (${esc(H.abbr)})`, sgn(o.spread), M ? sgn(M.spread) : '–', sgn(m.home_spread), M?.spread_diff != null ? sgn(M.spread_diff) : '–', M?.p_home_cover != null ? `Baseline P(${esc(H.abbr)} covers) ${pct(M.p_home_cover, 0)}` : '');
-  h += row('Total', f1(o.total), M ? f1(M.total) : '–', f1(m.total), M?.total_diff != null ? sgn(M.total_diff) : '–', M?.p_over != null ? `Baseline P(over) ${pct(M.p_over, 0)}` : '');
+  let h = `<div class="tbl-wrap"><table><thead><tr><th></th><th class="n">Bookies open</th><th class="n">Bookies now</th><th class="n">Our line</th><th class="n">Diff</th><th></th></tr></thead><tbody>`;
+  h += row(`Spread (${esc(H.abbr)})`, sgn(o.spread), M ? sgn(M.spread) : '–', sgn(m.home_spread), M?.spread_diff != null ? sgn(M.spread_diff) : '–', M?.p_home_cover != null ? `Our P(${esc(H.abbr)} covers) ${pct(M.p_home_cover, 0)}` : '');
+  h += row('Total', f1(o.total), M ? f1(M.total) : '–', f1(m.total), M?.total_diff != null ? sgn(M.total_diff) : '–', M?.p_over != null ? `Our P(over) ${pct(M.p_over, 0)}` : '');
   h += row(`${esc(H.abbr)} win`, decS(o.hml), M ? decS(M.hml) : '–', `${pct(m.p_home, 0)} · ${m.fair_home ? '$' + m.fair_home.toFixed(2) : '–'}`, M?.p_diff != null ? sgn(M.p_diff * 100) + ' pts' : '–', M?.devig ? `No-vig ${pct(M.devig.home, 1)} (margin ${pct(M.devig.overround, 1)})` : '');
   h += row(`${esc(A.abbr)} win`, decS(o.aml), M ? decS(M.aml) : '–', `${pct(1 - m.p_home, 0)} · ${m.fair_away ? '$' + m.fair_away.toFixed(2) : '–'}`, '', M?.devig ? `No-vig ${pct(M.devig.away, 1)}` : '');
   h += '</tbody></table></div>';

@@ -184,3 +184,10 @@ details > summary { cursor: pointer; color: var(--link); }
   .wrap { padding: 0 10px; }
   .card { padding: 12px; }
 }
+
+/* edge verdict */
+.edge { margin-top: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--grid); background: var(--surface-2); font-size: 13px; border-left: 4px solid var(--axis); }
+.edge.strong { border-left-color: var(--good); }
+.edge.lean { border-left-color: var(--warn); }
+.edge .pick { font-weight: 700; white-space: nowrap; }
+#s-edge .edge { font-size: 16px; margin: 0 0 12px; }

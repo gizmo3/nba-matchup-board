@@ -310,7 +310,9 @@ def main():
                                     {h: hb["injuries"], a: ab["injuries"]}, g["neutral"], teams)
                 mkt = C.market_compare(proj, g.get("odds"))
                 mm = {h: C.mismatches(h, a, M, lg, RK), a: C.mismatches(a, h, M, lg, RK)}
-            payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm,
+            qn = [i["name"] for t in (hb, ab) for i in t["injuries"] if i["cls"] == "q" and i.get("impact")]
+            edge = C.edge_verdict(proj, mkt, teams[h]["abbr"], teams[a]["abbr"], qn)
+            payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm, "edge": edge,
                        "dvp": {h: DVP.get(h), a: DVP.get(a)}, "dvp_lg": DVP_LG,
                        "pmatch": {h: player_matchups(hb, a), a: player_matchups(ab, h)},
                        "meetings": meetings(h, a), "updated": dt.datetime.now(dt.timezone.utc).isoformat()}
@@ -358,7 +360,7 @@ def main():
                     "net": (ab.get("season") or {}).get("net"), "chips": chips(ab, hb),
                     "lineup": (ab.get("lineup") or {}).get("status")},
                 "odds": (g.get("odds") or {}).get("close"),
-                "proj": (proj or {}).get("main"), "flags": short_flags(mkt), "mm": top_mm[:3]})
+                "proj": (proj or {}).get("main"), "flags": short_flags(mkt), "mm": top_mm[:3], "edge": edge})
         except Exception:  # noqa: BLE001
             WARN.append(f"game {gid}: {traceback.format_exc(limit=3)}")
 

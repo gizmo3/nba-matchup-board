@@ -680,3 +680,76 @@ def mismatches(off, deff, M, lg, rk):
                     "lg_off": lg[ok]["avg"], "lg_def": lg[dk]["avg"], "score": r(score, 2), "tag": tag})
     out.sort(key=lambda x: -abs(x["score"]))
     return out
+
+
+# --------------------------------------------------------------------------- plain-English edge verdict
+
+def _scenario_bets(sc, mkt, home, away):
+    """Bets where our line beats the market by the skill's thresholds (2 pts spread, 4 pts total, 4% win)."""
+    bets = []
+    if not mkt or not sc:
+        return bets
+    sp = mkt.get("spread")
+    if sp is not None:
+        d = sc["home_spread"] - sp  # negative = we rate the home team higher than the market
+        if abs(d) >= 2:
+            p_home = 1 - phi((-sp - (-sc["home_spread"])) / MARGIN_SD)
+            if d < 0:
+                pick, p = f"{home} {sp:+g}", p_home
+            else:
+                pick, p = f"{away} {-sp:+g}", 1 - p_home
+            ours = f"{home} {sc['home_spread']:+.1f}" if sc["home_spread"] <= 0 else f"{away} {-sc['home_spread']:+.1f}"
+            bets.append({"market": "Line", "pick": pick, "ours": ours, "gap": round(abs(d), 1),
+                         "gap_txt": f"{abs(d):.1f} pts", "prob": round(p, 3),
+                         "strength": "Strong" if abs(d) >= 4 else "Lean", "key": "spread",
+                         "side": home if d < 0 else away})
+    tot = mkt.get("total")
+    if tot:
+        d = sc["total"] - tot
+        if abs(d) >= 4:
+            p_over = 1 - phi((tot - sc["total"]) / 18.0)
+            bets.append({"market": "Total", "pick": f"{'Over' if d > 0 else 'Under'} {tot:g}",
+                         "ours": f"{sc['total']:.1f}", "gap": round(abs(d), 1), "gap_txt": f"{abs(d):.1f} pts",
+                         "prob": round(p_over if d > 0 else 1 - p_over, 3),
+                         "strength": "Strong" if abs(d) >= 7 else "Lean", "key": "total",
+                         "side": "Over" if d > 0 else "Under"})
+    dv = devig(mkt.get("hml"), mkt.get("aml"))
+    if dv:
+        d = sc["p_home"] - dv["home"]
+        if abs(d) >= 0.04:
+            home_side = d > 0
+            p = sc["p_home"] if home_side else 1 - sc["p_home"]
+            price = american_to_decimal(mkt.get("hml") if home_side else mkt.get("aml"))
+            bets.append({"market": "Head to head", "pick": f"{home if home_side else away} @ ${price:.2f}",
+                         "ours": f"{p * 100:.0f}% (fair ${1 / p:.2f})",
+                         "gap": round(abs(d) * 100, 1), "gap_txt": f"{abs(d) * 100:.0f}% more likely than the price says",
+                         "prob": round(p, 3), "strength": "Strong" if abs(d) >= 0.08 else "Lean", "key": "ml",
+                         "side": home if home_side else away})
+    return bets
+
+
+def edge_verdict(proj, mkt, home, away, q_names):
+    if not proj:
+        return {"headline": "Not enough games played to rate this one.", "bets": [], "has_edge": False}
+    if not mkt or (mkt.get("spread") is None and not mkt.get("total")):
+        return {"headline": "No bookie prices yet, so no edge can be measured.", "bets": [], "has_edge": False}
+    bets = _scenario_bets(proj["main"], mkt, home, away)
+    out = {"bets": bets, "has_edge": bool(bets)}
+    if bets:
+        best = max(bets, key=lambda b: (b["strength"] == "Strong", b["gap"] / (4 if b["key"] == "total" else 2 if b["key"] == "spread" else 4)))
+        out["headline"] = f"{best['strength']}: {best['pick']}" + (f" (+{len(bets) - 1} more)" if len(bets) > 1 else "")
+    else:
+        out["headline"] = "No edge: our numbers agree with the bookies."
+    if proj.get("has_q") and q_names:
+        alt = _scenario_bets(proj["q_out"], mkt, home, away)
+        a = {(b["key"], b["side"]) for b in bets}
+        b2 = {(b["key"], b["side"]) for b in alt}
+        if a != b2:
+            names = ", ".join(q_names[:3])
+            if not alt:
+                out["note"] = f"If {names} sit out, the edge disappears. Check the final injury news."
+            elif not bets:
+                out["note"] = f"If {names} sit out: " + "; ".join(f"{x['pick']} becomes an edge" for x in alt) + "."
+            else:
+                out["note"] = f"Depends on {names}. If they sit: " + ("; ".join(x["pick"] for x in alt) or "no edge") + "."
+    return out
