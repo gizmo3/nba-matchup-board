@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compute as C  # noqa: E402
+import results as R  # noqa: E402
 import sources as S  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -319,6 +320,7 @@ def main():
     # ---------------- per-game payloads
     os.makedirs(os.path.join(OUT, "games"), exist_ok=True)
     index = []
+    snapshots = {}
     for gid, g in sorted(slate.items(), key=lambda kv: kv[1]["date"]):
         h, a = g["home"], g["away"]
         if h not in teams or a not in teams:
@@ -347,6 +349,8 @@ def main():
             qn = [i["name"] for t in (hb, ab) for i in t["injuries"] if i["cls"] == "q" and i.get("impact")]
             edge = C.edge_verdict(proj, mkt, teams[h]["abbr"], teams[a]["abbr"], qn)
             edge["players"] = [x for x in pprops if x["strength"] == "Strong"][:3]
+            if g["state"] == "pre":
+                snapshots[gid] = R.snapshot(g, teams, edge, pprops)
             payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm, "edge": edge, "props": pprops,
                        "dvp": {h: DVP.get(h), a: DVP.get(a)}, "dvp_lg": DVP_LG,
                        "pmatch": {h: player_matchups(hb, a), a: player_matchups(ab, h)},
@@ -417,6 +421,12 @@ def main():
               "metrics": [{"k": k, "label": l, "fmt": f, "better": b} for k, l, f, b in C.TEAM_METRICS]}
     jdump(os.path.join(OUT, "league.json"), league)
     jdump(os.path.join(OUT, "index.json"), {"games": index})
+    try:
+        log_ = R.update(ROOT, CACHE, slate, snapshots, boxes)
+        jdump(os.path.join(OUT, "results.json"), {"picks": log_})
+        log("results log:", len(log_), "picks,", sum(1 for e in log_ if e["status"] == "open"), "open")
+    except Exception:  # noqa: BLE001
+        WARN.append("results: " + traceback.format_exc(limit=3))
     meta = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(), "season": season,
             "season_label": f"{season - 1}-{str(season)[2:]}", "box_scores": len(boxes),
             "games_listed": len(index), "build_seconds": round(time.time() - t0, 1),

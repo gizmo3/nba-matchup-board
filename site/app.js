@@ -712,11 +712,59 @@ function viewAbout() {
   <p>Data rebuilds automatically every 15 minutes; live scores update every minute in the browser. ${S.meta?.warnings?.length ? `<span class="muted small">(${S.meta.warnings.length} source warnings on the last build)</span>` : ''}</p></div>`;
 }
 
+/* ------------------------------------------------------------------ results log */
+async function viewResults() {
+  const data = await getJSON(`data/results.json?v=${S.ver}`).catch(() => ({ picks: [] }));
+  const all = data.picks || [];
+  let strength = 'all';
+  app.innerHTML = `<h1>Results</h1>
+    <div class="muted">Every edge the site flags (Strong and Lean, team bets and player props) is locked in at tip-off with the last pre-game price, then graded from the final box score. Profit assumes $1 on every bet.</div>
+    <div id="rctl" style="margin-top:12px"></div><div class="card" id="rsum"></div>
+    <div class="card"><h2>Every pick</h2><div id="rlist"></div></div>`;
+  const groups = [
+    ['Team bets', x => x.kind === 'team'], ['  Line', x => x.key === 'spread'], ['  Total', x => x.key === 'total'], ['  Head to head', x => x.key === 'ml'],
+    ['Player props', x => x.kind === 'player'], ['  Points', x => x.key === 'pts'], ['  Rebounds', x => x.key === 'reb'], ['  Assists', x => x.key === 'ast'],
+    ['  Threes', x => x.key === 'tpm'], ['  Pts+reb+ast', x => x.key === 'pra'], ['Everything', () => true]];
+  const draw = () => {
+    const P = all.filter(x => strength === 'all' || x.strength === strength);
+    const rows = groups.map(([name, f]) => {
+      const L = P.filter(f), G = L.filter(x => ['win', 'loss', 'push'].includes(x.status));
+      const w = G.filter(x => x.status === 'win').length, l = G.filter(x => x.status === 'loss').length, pu = G.filter(x => x.status === 'push').length;
+      const profit = G.reduce((a, x) => a + (x.profit || 0), 0);
+      const expW = G.reduce((a, x) => a + (x.our_p || 0), 0);
+      const avgP = G.length ? G.reduce((a, x) => a + x.price, 0) / G.length : null;
+      return { name, n: G.length, w, l, pu, open: L.filter(x => x.status === 'open').length, profit, roi: G.length ? profit / G.length : null,
+        winp: (w + l) ? w / (w + l) : null, expW, avgP, top: !name.startsWith('  ') };
+    });
+    $('#rsum').innerHTML = all.length ? `<div class="tbl-wrap"><table><thead><tr><th>Bet type</th><th class="n">Graded</th><th class="n">W-L-P</th><th class="n">Win %</th><th class="n" title="Wins our model expected">Expected wins</th><th class="n">Avg price</th><th class="n">Profit ($1 bets)</th><th class="n">ROI</th><th class="n">Waiting</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="${r.top ? '' : 'sub'}"><td class="lbl">${r.top ? '<b>' + esc(r.name) + '</b>' : '&nbsp;&nbsp;' + esc(r.name.trim())}</td><td class="n">${r.n}</td><td class="n">${r.w}-${r.l}-${r.pu}</td><td class="n">${r.winp == null ? '–' : pct(r.winp, 0)}</td><td class="n">${r.n ? r.expW.toFixed(1) : '–'}</td><td class="n">${r.avgP ? '$' + r.avgP.toFixed(2) : '–'}</td>
+        <td class="n ${r.profit > 0 ? 'up' : r.profit < 0 ? 'down' : ''}">${r.n ? (r.profit >= 0 ? '+' : '−') + '$' + Math.abs(r.profit).toFixed(2) : '–'}</td><td class="n ${r.roi > 0 ? 'up' : r.roi < 0 ? 'down' : ''}">${r.roi == null ? '–' : sgn(r.roi * 100) + '%'}</td><td class="n">${r.open}</td></tr>`).join('')}
+      </tbody></table></div><p class="note">Win % excludes pushes and voids (player didn't play = stake back). "Expected wins" is what our own probabilities predicted: if actual wins keep falling short of it, the model is overconfident. Give it a few hundred bets before reading much into it.</p>`
+      : '<p class="muted">No picks logged yet. Edges are locked in when each game tips off, so the first entries appear after today\'s games start, and results once they finish.</p>';
+    const box = $('#rlist');
+    const res = x => x.status === 'win' ? chip('good', 'Won') : x.status === 'loss' ? chip('bad', 'Lost') : x.status === 'push' ? chip('neutral', 'Push') : x.status === 'void' ? chip('neutral', 'Void') : chip('warn', 'Waiting');
+    box._sort = box._sort || { k: 'date', asc: false };
+    table(box, [
+      { k: 'date', label: 'Date', val: x => x.date, html: x => fmtD.format(new Date(x.date)) },
+      { k: 'game', label: 'Game', ascFirst: true, val: x => x.away + x.home, html: x => `<a href="#/game/${x.gid}">${esc(x.away)} @ ${esc(x.home)}</a>` },
+      { k: 'pick', label: 'Pick', ascFirst: true, html: x => `<b>${esc(x.pick)}</b>` },
+      { k: 'market', label: 'Type', ascFirst: true },
+      { k: 'strength', label: 'Edge', ascFirst: true, html: x => chip(x.strength === 'Strong' ? 'good' : 'warn', x.strength) },
+      { k: 'price', label: 'Price', n: true, html: x => '$' + x.price.toFixed(2) },
+      { k: 'our_p', label: 'Our chance', n: true, html: x => pct(x.our_p, 0) },
+      { k: 'actual', label: 'Actual', ascFirst: true, html: x => esc(x.actual || '') },
+      { k: 'status', label: 'Result', ascFirst: true, html: res },
+      { k: 'profit', label: 'Profit', n: true, html: x => x.profit == null ? '' : `<span class="${x.profit > 0 ? 'up' : x.profit < 0 ? 'down' : ''}">${sgn(x.profit)}</span>` }], P);
+  };
+  $('#rctl').appendChild(seg([['all', 'All edges'], ['Strong', 'Strong only'], ['Lean', 'Lean only']], 'all', v => { strength = v; $('#rlist')._sort = null; draw(); }));
+  draw();
+}
+
 /* ------------------------------------------------------------------ router */
 async function route() {
   clearTimers();
   const parts = (location.hash.slice(1) || '/').split('/').filter(Boolean);
-  const nav = parts[0] === 'league' ? 'league' : parts[0] === 'dvp' ? 'dvp' : parts[0] === 'about' ? 'about' : 'games';
+  const nav = parts[0] === 'league' ? 'league' : parts[0] === 'dvp' ? 'dvp' : parts[0] === 'about' ? 'about' : parts[0] === 'results' ? 'results' : 'games';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
   try {
     if (!S.meta) await loadMeta();
@@ -724,6 +772,7 @@ async function route() {
     else if (parts[0] === 'league') await viewLeague();
     else if (parts[0] === 'dvp') await viewDvp();
     else if (parts[0] === 'about') viewAbout();
+    else if (parts[0] === 'results') await viewResults();
     else await viewGames();
   } catch (e) {
     console.error(e);
