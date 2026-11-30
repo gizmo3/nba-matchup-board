@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBA Matchup Board</title>
+  <meta name="description" content="Every NBA game broken down: team ratings, form vs norm, schedule spot, injuries, lineups, mismatches and defence-vs-position.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f47230'/%3E%3Cpath d='M2 16h28M16 2v28M6 6c6 5 6 15 0 20M26 6c-6 5-6 15 0 20' stroke='%23191919' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#/">NBA Matchup Board</a>
+      <nav class="nav">
+        <a href="#/" data-nav="games">Games</a>
+        <a href="#/league" data-nav="league">Team ratings</a>
+        <a href="#/dvp" data-nav="dvp">Defence vs position</a>
+        <a href="#/about" data-nav="about">About</a>
+      </nav>
+      <div class="top-right">
+        <span id="updated" class="muted small"></span>
+        <button id="theme" class="ghost" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+      </div>
+    </div>
+  </header>
+  <main id="app" class="wrap"><p class="muted">Loading…</p></main>
+  <footer class="wrap foot muted small">
+    Data: ESPN (schedule, box scores, play-by-play, odds, injuries, rosters), NBA.com (starting lineups),
+    Basketball-Reference (positions). Refreshed automatically. Times shown in Sydney time (AEDT/AEST).
+    Not betting advice.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

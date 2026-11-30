@@ -1,0 +1,682 @@
+"""Turns cached box scores + live feeds into the numbers shown on the site.
+Mirrors the NBA module of the game-simulator skill (form vs norm, schedule spot,
+team baseline, mismatches, DvP, injuries, baseline expected points)."""
+import datetime as dt
+import math
+from collections import defaultdict
+from zoneinfo import ZoneInfo
+
+from sources import ALTITUDE_HOMES, american_to_decimal, norm_name
+
+ET = ZoneInfo("America/New_York")
+ZONES = ("ra", "paint", "mid", "c3", "ab3")
+ZONE_LABEL = {"ra": "Restricted area", "paint": "Paint (non-RA)", "mid": "Mid-range",
+              "c3": "Corner 3", "ab3": "Above-break 3"}
+BOXK = ("fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "tov", "pf",
+        "paint", "fb", "bench", "sec", "pot")
+POS5 = ("PG", "SG", "SF", "PF", "C")
+LEAGUE_3P, LEAGUE_2P = 0.36, 0.535
+MARGIN_SD = 13.5
+
+# key, label, format, which direction is "good" for the team
+TEAM_METRICS = [
+    ("w_pct", "Win %", "pct", "high"), ("ppg", "Points / g", "f1", "high"), ("opp_ppg", "Opp points / g", "f1", "low"),
+    ("mov", "Avg margin", "sf1", "high"), ("pace", "Pace", "f1", None), ("ortg", "Off rating", "f1", "high"),
+    ("drtg", "Def rating", "f1", "low"), ("net", "Net rating", "sf1", "high"),
+    ("efg", "eFG%", "pct", "high"), ("opp_efg", "Opp eFG%", "pct", "low"),
+    ("fg_pct", "FG%", "pct", "high"), ("opp_fg_pct", "Opp FG%", "pct", "low"),
+    ("tp_pct", "3P%", "pct", "high"), ("opp_tp_pct", "Opp 3P%", "pct", "low"),
+    ("tpa", "3PA / g", "f1", None), ("opp_tpa", "Opp 3PA / g", "f1", "low"),
+    ("tpa_rate", "3PA rate", "pct", None), ("opp_tpa_rate", "Opp 3PA rate", "pct", "low"),
+    ("ft_pct", "FT%", "pct", "high"), ("ft_rate", "FT rate (FTA/FGA)", "pct", "high"),
+    ("opp_ft_rate", "Opp FT rate", "pct", "low"), ("tov", "Turnovers / g", "f1", "low"),
+    ("tov_pct", "TOV% (per 100 poss)", "f1", "low"), ("opp_tov_pct", "Forced TOV%", "f1", "high"),
+    ("stl", "Steals / g", "f1", "high"), ("blk", "Blocks / g", "f1", "high"), ("ast", "Assists / g", "f1", "high"),
+    ("oreb_pct", "OREB%", "pct", "high"), ("dreb_pct", "DREB%", "pct", "high"),
+    ("opp_oreb_pct", "Opp OREB%", "pct", "low"),
+    ("paint", "Paint pts / g", "f1", "high"), ("opp_paint", "Opp paint pts / g", "f1", "low"),
+    ("fb", "Fast-break pts / g", "f1", "high"), ("opp_fb", "Opp fast-break pts / g", "f1", "low"),
+    ("sec", "2nd-chance pts / g", "f1", "high"), ("opp_sec", "Opp 2nd-chance pts / g", "f1", "low"),
+    ("pot", "Pts off TO / g", "f1", "high"), ("opp_pot", "Opp pts off TO / g", "f1", "low"),
+    ("bench", "Bench pts / g", "f1", "high"), ("opp_bench", "Opp bench pts / g", "f1", "low"),
+]
+for _z in ZONES:
+    TEAM_METRICS += [
+        (f"{_z}_fga", f"{ZONE_LABEL[_z]} FGA / g", "f1", None),
+        (f"{_z}_rate", f"{ZONE_LABEL[_z]} share of FGA", "pct", None),
+        (f"{_z}_pct", f"{ZONE_LABEL[_z]} FG%", "pct", "high"),
+        (f"opp_{_z}_fga", f"Opp {ZONE_LABEL[_z]} FGA / g", "f1", "low"),
+        (f"opp_{_z}_rate", f"Opp {ZONE_LABEL[_z]} share", "pct", "low"),
+        (f"opp_{_z}_pct", f"Opp {ZONE_LABEL[_z]} FG%", "pct", "low"),
+    ]
+METRIC_KEYS = [m[0] for m in TEAM_METRICS]
+
+# label, offence metric, defence metric (what that defence allows), sign (+1: higher both = good for offence)
+MISMATCHES = [
+    ("Shooting efficiency (eFG%)", "efg", "opp_efg", 1),
+    ("3PT volume", "tpa_rate", "opp_tpa_rate", 1),
+    ("3PT accuracy", "tp_pct", "opp_tp_pct", 1),
+    ("Corner 3s", "c3_rate", "opp_c3_rate", 1),
+    ("Rim attempts", "ra_rate", "opp_ra_rate", 1),
+    ("Rim finishing vs rim protection", "ra_pct", "opp_ra_pct", 1),
+    ("Paint scoring", "paint", "opp_paint", 1),
+    ("Mid-range", "mid_pct", "opp_mid_pct", 1),
+    ("Offensive rebounding", "oreb_pct", "opp_oreb_pct", 1),
+    ("Second-chance points", "sec", "opp_sec", 1),
+    ("Ball security vs pressure", "tov_pct", "opp_tov_pct", -1),
+    ("Transition", "fb", "opp_fb", 1),
+    ("Getting to the line", "ft_rate", "opp_ft_rate", 1),
+    ("Bench scoring", "bench", "opp_bench", 1),
+]
+
+OUT_STATUSES = {"out", "doubtful", "suspension", "inactive", "not with team"}
+Q_STATUSES = {"day-to-day", "questionable", "probable", "game time decision", "gtd"}
+
+
+def parse_dt(s):
+    s = s.replace("Z", "+00:00")
+    if len(s) == 22 and s[16] == "+":  # 2026-10-20T23:00+00:00
+        s = s[:16] + ":00" + s[16:]
+    return dt.datetime.fromisoformat(s)
+
+
+def et_date(s):
+    return parse_dt(s).astimezone(ET).date()
+
+
+def r(x, n=1):
+    return None if x is None else round(x, n)
+
+
+def div(a, b):
+    return a / b if b else None
+
+
+def phi(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+# --------------------------------------------------------------------------- team aggregation
+
+def team_rows(boxes):
+    rows = defaultdict(list)
+    for g in boxes.values():
+        if len(g.get("teams", {})) != 2 or g["hs"] + g["as"] == 0:
+            continue
+        for tid in (g["home"], g["away"]):
+            oid = g["away"] if tid == g["home"] else g["home"]
+            is_home = tid == g["home"]
+            rows[tid].append({
+                "gid": g["id"], "date": g["date"], "opp": oid,
+                "site": "N" if g.get("neutral") else ("H" if is_home else "A"),
+                "pts": g["hs"] if is_home else g["as"], "opts": g["as"] if is_home else g["hs"],
+                "own": g["teams"][tid], "oppb": g["teams"][oid], "periods": g.get("periods", 4),
+                "odds": g.get("odds"), "is_home": is_home, "clutch": g.get("clutch")})
+    for tid in rows:
+        rows[tid].sort(key=lambda x: x["date"])
+    return rows
+
+
+def poss_of(b):
+    return b["fga"] - b["oreb"] + b["tov"] + 0.44 * b["fta"]
+
+
+def agg(rows):
+    n = len(rows)
+    if not n:
+        return None
+    S = defaultdict(float)
+    for x in rows:
+        o, d = x["own"], x["oppb"]
+        S["poss"] += (poss_of(o) + poss_of(d)) / 2
+        S["min48"] += (48 + 5 * (x["periods"] - 4)) / 48
+        S["pts"] += x["pts"]
+        S["opts"] += x["opts"]
+        S["w"] += 1 if x["pts"] > x["opts"] else 0
+        for k in BOXK:
+            S[k] += o.get(k, 0) or 0
+            S["o_" + k] += d.get(k, 0) or 0
+        for z in ZONES:
+            for pre, b in (("", o), ("o_", d)):
+                zz = (b.get("zones") or {}).get(z, [0, 0])
+                S[f"{pre}z_{z}_m"] += zz[0]
+                S[f"{pre}z_{z}_a"] += zz[1]
+    m = {"gp": n, "w": int(S["w"]), "l": n - int(S["w"])}
+    m["w_pct"] = S["w"] / n
+    m["ppg"] = S["pts"] / n
+    m["opp_ppg"] = S["opts"] / n
+    m["mov"] = m["ppg"] - m["opp_ppg"]
+    m["pace"] = S["poss"] / S["min48"]
+    m["ortg"] = 100 * S["pts"] / S["poss"]
+    m["drtg"] = 100 * S["opts"] / S["poss"]
+    m["net"] = m["ortg"] - m["drtg"]
+    m["efg"] = div(S["fgm"] + 0.5 * S["tpm"], S["fga"])
+    m["opp_efg"] = div(S["o_fgm"] + 0.5 * S["o_tpm"], S["o_fga"])
+    m["fg_pct"] = div(S["fgm"], S["fga"])
+    m["opp_fg_pct"] = div(S["o_fgm"], S["o_fga"])
+    m["tp_pct"] = div(S["tpm"], S["tpa"])
+    m["opp_tp_pct"] = div(S["o_tpm"], S["o_tpa"])
+    m["tpa"] = S["tpa"] / n
+    m["opp_tpa"] = S["o_tpa"] / n
+    m["tpa_rate"] = div(S["tpa"], S["fga"])
+    m["opp_tpa_rate"] = div(S["o_tpa"], S["o_fga"])
+    m["ft_pct"] = div(S["ftm"], S["fta"])
+    m["ft_rate"] = div(S["fta"], S["fga"])
+    m["opp_ft_rate"] = div(S["o_fta"], S["o_fga"])
+    m["tov"] = S["tov"] / n
+    m["tov_pct"] = 100 * S["tov"] / S["poss"]
+    m["opp_tov_pct"] = 100 * S["o_tov"] / S["poss"]
+    for k in ("stl", "blk", "ast", "fga", "fta"):
+        m[k] = S[k] / n
+    m["oreb_pct"] = div(S["oreb"], S["oreb"] + S["o_dreb"])
+    m["dreb_pct"] = div(S["dreb"], S["dreb"] + S["o_oreb"])
+    m["opp_oreb_pct"] = None if m["dreb_pct"] is None else 1 - m["dreb_pct"]
+    for k in ("paint", "fb", "sec", "pot", "bench"):
+        m[k] = S[k] / n
+        m["opp_" + k] = S["o_" + k] / n
+    for z in ZONES:
+        for pre, sp in (("", ""), ("opp_", "o_")):
+            a = S[f"{sp}z_{z}_a"]
+            tot = sum(S[f"{sp}z_{zz}_a"] for zz in ZONES)
+            m[f"{pre}{z}_fga"] = a / n
+            m[f"{pre}{z}_rate"] = div(a, tot)
+            m[f"{pre}{z}_pct"] = div(S[f"{sp}z_{z}_m"], a)
+    m["poss"] = S["poss"] / n
+    return m
+
+
+def records(rows):
+    """ATS, O/U, close games, clutch games, home/road W-L."""
+    res = {"ats": [0, 0, 0], "ou": [0, 0, 0], "close": [0, 0], "clutch": [0, 0], "home": [0, 0], "road": [0, 0],
+           "ats_margin": 0.0, "ats_n": 0}
+    for x in rows:
+        win = x["pts"] > x["opts"]
+        if x["site"] == "H":
+            res["home"][0 if win else 1] += 1
+        elif x["site"] == "A":
+            res["road"][0 if win else 1] += 1
+        if abs(x["pts"] - x["opts"]) <= 5:
+            res["close"][0 if win else 1] += 1
+        if x.get("clutch"):
+            res["clutch"][0 if win else 1] += 1
+        o = x.get("odds") or {}
+        if o.get("spread") is not None:
+            sp = o["spread"] if x["is_home"] else -o["spread"]
+            cover = x["pts"] - x["opts"] + sp
+            res["ats"][0 if cover > 0 else (1 if cover < 0 else 2)] += 1
+            res["ats_margin"] += cover
+            res["ats_n"] += 1
+        if o.get("total"):
+            tot = x["pts"] + x["opts"] - o["total"]
+            res["ou"][0 if tot > 0 else (1 if tot < 0 else 2)] += 1
+    res["ats_margin"] = r(div(res["ats_margin"], res["ats_n"]), 1)
+    return res
+
+
+def srs(rows_by_team):
+    mov = {t: sum(x["pts"] - x["opts"] for x in rs) / len(rs) for t, rs in rows_by_team.items() if rs}
+    rating = dict(mov)
+    for _ in range(100):
+        new = {}
+        for t, rs in rows_by_team.items():
+            if not rs:
+                continue
+            sos = sum(rating.get(x["opp"], 0) for x in rs) / len(rs)
+            new[t] = mov[t] + sos
+        mean = sum(new.values()) / len(new)
+        rating = {t: v - mean for t, v in new.items()}
+    sos = {t: sum(rating.get(x["opp"], 0) for x in rs) / len(rs) for t, rs in rows_by_team.items() if rs}
+    return rating, sos
+
+
+def league_avgs(metrics_by_team):
+    out = {}
+    for k in METRIC_KEYS:
+        vals = [m[k] for m in metrics_by_team.values() if m and m.get(k) is not None]
+        if vals:
+            mean = sum(vals) / len(vals)
+            sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / len(vals)) or 1e-9
+            out[k] = {"avg": mean, "sd": sd}
+    return out
+
+
+def ranks(metrics_by_team):
+    out = defaultdict(dict)
+    for k, _, _, better in TEAM_METRICS:
+        vals = [(t, m[k]) for t, m in metrics_by_team.items() if m and m.get(k) is not None]
+        vals.sort(key=lambda x: x[1], reverse=(better != "low"))
+        for i, (t, _) in enumerate(vals):
+            out[t][k] = i + 1
+    return out
+
+
+# --------------------------------------------------------------------------- players
+
+def player_game_rows(boxes):
+    rows = defaultdict(list)
+    for g in boxes.values():
+        if len(g.get("teams", {})) != 2:
+            continue
+        tm_min = 240 + 25 * (g.get("periods", 4) - 4)
+        for p in g["players"]:
+            tb = g["teams"].get(p["t"])
+            if not tb or not p.get("id"):
+                continue
+            rows[p["id"]].append({**p, "date": g["date"], "gid": g["id"], "tm_min": tm_min,
+                                  "tm_fga": tb["fga"], "tm_fta": tb["fta"], "tm_tov": tb["tov"],
+                                  "zones": (g.get("pzones") or {}).get(p["id"])})
+    for pid in rows:
+        rows[pid].sort(key=lambda x: x["date"])
+    return rows
+
+
+def pagg(rows):
+    n = len(rows)
+    if not n:
+        return None
+    S = defaultdict(float)
+    for x in rows:
+        for k in ("min", "pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl",
+                  "blk", "tov", "pf", "pm", "st"):
+            S[k] += x.get(k, 0) or 0
+        S["usg_num"] += (x["fga"] + 0.44 * x["fta"] + x["tov"]) * (x["tm_min"] / 5)
+        S["usg_den"] += x["min"] * (x["tm_fga"] + 0.44 * x["tm_fta"] + x["tm_tov"])
+    m = {"gp": n, "gs": int(S["st"])}
+    for k in ("min", "pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk",
+              "tov", "pf", "pm"):
+        m[k] = S[k] / n
+    m["fg_pct"] = div(S["fgm"], S["fga"])
+    m["tp_pct"] = div(S["tpm"], S["tpa"])
+    m["ft_pct"] = div(S["ftm"], S["fta"])
+    m["two_pct"] = div(S["fgm"] - S["tpm"], S["fga"] - S["tpa"])
+    m["ts"] = div(S["pts"], 2 * (S["fga"] + 0.44 * S["fta"]))
+    m["usg"] = 100 * div(S["usg_num"], S["usg_den"]) if S["usg_den"] else None
+    m["pra"] = m["pts"] + m["reb"] + m["ast"]
+    m["tot_tpa"] = S["tpa"]
+    m["tot_2pa"] = S["fga"] - S["tpa"]
+    return m
+
+
+def shrink(m_made, m_att, prior, k):
+    return (m_made + prior * k) / (m_att + k)
+
+
+def player_profile(pid, rows, career):
+    season = pagg(rows)
+    l5 = pagg(rows[-5:])
+    prof = {"season": round_dict(season), "l5": round_dict(l5)}
+    car = (career or {}).get("car") or {}
+    prev = (career or {}).get("prev") or {}
+    car3 = shrink(car.get("tpm", 0), car.get("tpa", 0), LEAGUE_3P, 100)
+    car2 = shrink(car.get("fgm", 0) - car.get("tpm", 0), car.get("fga", 0) - car.get("tpa", 0), LEAGUE_2P, 60)
+    prof["career"] = {"tp_pct": r(div(car.get("tpm", 0), car.get("tpa", 0)), 3), "tpa": car.get("tpa", 0),
+                      "fg_pct": r(div(car.get("fgm", 0), car.get("fga", 0)), 3), "gp": car.get("gp", 0),
+                      "ppg": r(div(car.get("pts", 0), car.get("gp", 0)), 1)}
+    prof["prev"] = {"tp_pct": r(div(prev.get("tpm", 0), prev.get("tpa", 0)), 3), "tpa": prev.get("tpa", 0),
+                    "fg_pct": r(div(prev.get("fgm", 0), prev.get("fga", 0)), 3), "gp": prev.get("gp", 0),
+                    "ppg": r(div(prev.get("pts", 0), prev.get("gp", 0)), 1),
+                    "mpg": r(div(prev.get("min", 0), prev.get("gp", 0)), 1)}
+    flags = []
+    if season:
+        s_tpm, s_tpa = season["tpm"] * season["gp"], season["tpa"] * season["gp"]
+        s_2pm = (season["fgm"] - season["tpm"]) * season["gp"]
+        s_2pa = (season["fga"] - season["tpa"]) * season["gp"]
+        exp3 = shrink(s_tpm, s_tpa, car3, 150)
+        exp2 = shrink(s_2pm, s_2pa, car2, 100)
+        prof["exp_tp"] = r(exp3, 3)
+        prof["exp_two"] = r(exp2, 3)
+        if l5 and l5["gp"] >= 3:
+            l5_tpa = l5["tpa"] * l5["gp"]
+            if l5_tpa >= 10 and l5["tp_pct"] is not None:
+                d = l5["tp_pct"] - exp3
+                if d <= -0.08:
+                    flags.append(["cold", f"3P% {l5['tp_pct']*100:.0f}% last 5 vs {exp3*100:.0f}% expected: due to bounce back"])
+                elif d >= 0.08:
+                    flags.append(["hot", f"3P% {l5['tp_pct']*100:.0f}% last 5 vs {exp3*100:.0f}% expected: expect regression"])
+            if season["gp"] >= 5:
+                dm = l5["min"] - season["min"]
+                if dm >= 5:
+                    flags.append(["info", f"Minutes up: {l5['min']:.0f} last 5 vs {season['min']:.0f} season (role change?)"])
+                elif dm <= -5:
+                    flags.append(["info", f"Minutes down: {l5['min']:.0f} last 5 vs {season['min']:.0f} season"])
+                if l5.get("usg") and season.get("usg") and abs(l5["usg"] - season["usg"]) >= 4:
+                    flags.append(["info", f"Usage {'up' if l5['usg'] > season['usg'] else 'down'}: "
+                                          f"{l5['usg']:.0f}% last 5 vs {season['usg']:.0f}% season"])
+        if s_tpa >= 40 and season["tp_pct"] is not None and car.get("tpa", 0) >= 150:
+            cp = car["tpm"] / car["tpa"]
+            d = season["tp_pct"] - cp
+            if abs(d) >= 0.05:
+                flags.append(["hot" if d > 0 else "cold",
+                              f"Season 3P% {season['tp_pct']*100:.0f}% vs career {cp*100:.0f}%: expect drift "
+                              f"{'down' if d > 0 else 'up'}"])
+        z = defaultdict(lambda: [0, 0])
+        for x in rows:
+            for k, v in (x.get("zones") or {}).items():
+                z[k][0] += v[0]
+                z[k][1] += v[1]
+        tot = sum(v[1] for v in z.values())
+        prof["zones"] = {k: {"fga": r(v[1] / season["gp"], 1), "pct": r(div(v[0], v[1]), 3),
+                             "share": r(div(v[1], tot), 3)} for k, v in z.items()}
+    prof["flags"] = flags
+    prof["last_games"] = [{"date": x["date"], "gid": x["gid"], "min": x["min"], "pts": x["pts"], "reb": x["reb"],
+                           "ast": x["ast"], "fg": f"{x['fgm']}-{x['fga']}", "tp": f"{x['tpm']}-{x['tpa']}",
+                           "st": x["st"]} for x in rows[-5:]][::-1]
+    return prof
+
+
+def round_dict(m, n=3):
+    if not m:
+        return m
+    return {k: (round(v, n) if isinstance(v, float) else v) for k, v in m.items()}
+
+
+# --------------------------------------------------------------------------- positions & DvP
+
+def pos_weights(name, espn_pos, bbref_pos):
+    p = bbref_pos.get(norm_name(name)) if name else None
+    if p:
+        parts = [x for x in p.replace("/", "-").split("-") if x in POS5]
+        if parts:
+            return {x: 1 / len(parts) for x in parts}, parts[0]
+    ep = (espn_pos or "").upper()
+    if ep in POS5:
+        return {ep: 1.0}, ep
+    if ep == "G":
+        return {"PG": 0.5, "SG": 0.5}, "G"
+    if ep == "F":
+        return {"SF": 0.5, "PF": 0.5}, "F"
+    if ep in ("C", "FC", "C-F"):
+        return {"C": 1.0}, "C"
+    return {"SF": 0.5, "PF": 0.5}, "F"
+
+
+DVP_STATS = ("pts", "reb", "ast", "tpm", "pra", "fgm", "fga", "tov", "stl", "blk", "min")
+
+
+def dvp(boxes, bbref_pos, gp_by_team):
+    acc = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
+    for g in boxes.values():
+        if len(g.get("teams", {})) != 2:
+            continue
+        for p in g["players"]:
+            d_tid = g["away"] if p["t"] == g["home"] else g["home"]
+            w, _ = pos_weights(p.get("name"), p.get("pos"), bbref_pos)
+            vals = dict(p)
+            vals["pra"] = p["pts"] + p["reb"] + p["ast"]
+            for pos, wt in w.items():
+                for k in DVP_STATS:
+                    acc[d_tid][pos][k] += (vals.get(k) or 0) * wt
+    per_game = {}
+    for t, poss in acc.items():
+        gp = gp_by_team.get(t) or 1
+        per_game[t] = {pos: {k: v / gp for k, v in st.items()} for pos, st in poss.items()}
+    lg = {}
+    for pos in POS5:
+        lg[pos] = {}
+        for k in DVP_STATS:
+            vals = [per_game[t][pos][k] for t in per_game if pos in per_game[t]]
+            lg[pos][k] = sum(vals) / len(vals) if vals else 0
+        lg[pos]["fg_pct"] = div(lg[pos]["fgm"], lg[pos]["fga"])
+    out = {}
+    for t, poss in per_game.items():
+        gp = gp_by_team.get(t) or 0
+        reg = 0.40 if gp <= 20 else 0.25
+        out[t] = {}
+        for pos in POS5:
+            st = poss.get(pos, {})
+            row = {}
+            for k in ("pts", "reb", "ast", "tpm", "pra", "tov", "stl", "blk"):
+                v = st.get(k, 0)
+                L = lg[pos][k]
+                raw = div(v, L) or 1
+                f = max(0.75, min(1.30, 1 + (raw - 1) * (1 - reg)))
+                row[k] = {"v": r(v, 2), "lg": r(L, 2), "f": r(f, 3)}
+            fgp = div(st.get("fgm", 0), st.get("fga", 0))
+            row["fg_pct"] = {"v": r(fgp, 3), "lg": r(lg[pos]["fg_pct"], 3)}
+            out[t][pos] = row
+    # ranks: 1 = allows the MOST (best matchup for the offence)
+    for pos in POS5:
+        for k in ("pts", "reb", "ast", "tpm", "pra"):
+            order = sorted(out, key=lambda t: -(out[t][pos][k]["v"] or 0))
+            for i, t in enumerate(order):
+                out[t][pos][k]["rank"] = i + 1
+    return out, lg
+
+
+# --------------------------------------------------------------------------- schedule spot
+
+def team_schedules(sched):
+    by = defaultdict(list)
+    for g in sched.values():
+        for tid in (g["home"], g["away"]):
+            site = "N" if g.get("neutral") else ("H" if tid == g["home"] else "A")
+            by[tid].append({"gid": g["id"], "date": g["date"], "site": site,
+                            "opp": g["away"] if tid == g["home"] else g["home"], "home": g["home"]})
+    for t in by:
+        by[t].sort(key=lambda x: x["date"])
+    return by
+
+
+def schedule_spot(tid, gid, gdate, tsched, teams):
+    lst = tsched.get(tid, [])
+    idx = next((i for i, x in enumerate(lst) if x["gid"] == gid), None)
+    if idx is None:
+        return None
+    cur = lst[idx]
+    d0 = et_date(gdate)
+    prev = lst[idx - 1] if idx > 0 else None
+    nxt = lst[idx + 1] if idx + 1 < len(lst) else None
+    rest = (d0 - et_date(prev["date"])).days - 1 if prev else None
+    spot = {"rest_days": rest, "b2b_second": rest == 0, "b2b_first": bool(nxt and (et_date(nxt["date"]) - d0).days == 1),
+            "site": cur["site"], "prev": None, "next": None}
+    if prev:
+        spot["prev"] = {"date": prev["date"], "opp": teams[prev["opp"]]["abbr"], "site": prev["site"]}
+    if nxt:
+        spot["next"] = {"date": nxt["date"], "opp": teams[nxt["opp"]]["abbr"], "site": nxt["site"]}
+    # road trip / homestand length up to and including this game
+    run = 1
+    j = idx - 1
+    while j >= 0 and lst[j]["site"] == cur["site"]:
+        run += 1
+        j -= 1
+    total = run
+    j = idx + 1
+    while j < len(lst) and lst[j]["site"] == cur["site"]:
+        total += 1
+        j += 1
+    spot["trip_game"] = run
+    spot["trip_len"] = total
+    spot["last7"] = sum(1 for x in lst[:idx] if 0 < (d0 - et_date(x["date"])).days <= 7)
+    spot["altitude"] = cur["site"] == "A" and teams[cur["home"]]["abbr"] in ALTITUDE_HOMES
+    return spot
+
+
+# --------------------------------------------------------------------------- form vs norm
+
+def form_check(tid, rows, metrics_all, rank_all, teams, n=5):
+    season = metrics_all[tid]
+    last = rows[-n:]
+    l5 = agg(last)
+    if not l5:
+        return None
+    opps = []
+    for x in last[::-1]:
+        om = metrics_all.get(x["opp"]) or {}
+        opps.append({"abbr": teams[x["opp"]]["abbr"], "site": x["site"], "date": x["date"],
+                     "res": ("W" if x["pts"] > x["opts"] else "L") + f" {x['pts']}-{x['opts']}",
+                     "rec": f"{om.get('w', 0)}-{om.get('l', 0)}", "net": r(om.get("net"), 1),
+                     "net_rank": rank_all.get(x["opp"], {}).get("net"),
+                     "drtg_rank": rank_all.get(x["opp"], {}).get("drtg"),
+                     "ortg_rank": rank_all.get(x["opp"], {}).get("ortg")})
+    opp_net = sum((metrics_all.get(x["opp"]) or {}).get("net", 0) for x in last) / len(last)
+    season_opp_net = sum((metrics_all.get(x["opp"]) or {}).get("net", 0) for x in rows) / len(rows)
+    dn = l5["net"] - season["net"]
+    verdicts = []
+    if dn >= 5:
+        if opp_net <= -2:
+            verdicts.append(["warn", f"Hot (net {l5['net']:+.1f} last {n} vs {season['net']:+.1f}) but vs weak "
+                                     f"opponents (avg opp net {opp_net:+.1f}): mostly schedule-inflated"])
+        else:
+            verdicts.append(["good", f"Hot (net {l5['net']:+.1f} last {n} vs {season['net']:+.1f}) against a "
+                                     f"normal-or-tough schedule (avg opp net {opp_net:+.1f}): may be real"])
+    elif dn <= -5:
+        if opp_net >= 2:
+            verdicts.append(["info", f"Cold (net {l5['net']:+.1f} last {n} vs {season['net']:+.1f}) against "
+                                     f"tough opponents (avg opp net {opp_net:+.1f}): expect a bounce back"])
+        else:
+            verdicts.append(["bad", f"Cold (net {l5['net']:+.1f} last {n} vs {season['net']:+.1f}) without a "
+                                    f"tough schedule (avg opp net {opp_net:+.1f}): genuine slump?"])
+    else:
+        verdicts.append(["neutral", f"In line with season (net {l5['net']:+.1f} last {n} vs {season['net']:+.1f})"])
+    if l5.get("tp_pct") and season.get("tp_pct"):
+        d3 = l5["tp_pct"] - season["tp_pct"]
+        if abs(d3) >= 0.04:
+            verdicts.append(["hot" if d3 > 0 else "cold",
+                             f"3P% {l5['tp_pct']*100:.1f}% last {n} vs {season['tp_pct']*100:.1f}% season: "
+                             f"expect {'regression down' if d3 > 0 else 'a bounce back'}"])
+    road = [x for x in last if x["site"] == "A"]
+    if len(road) >= 4:
+        verdicts.append(["info", f"{len(road)} of last {n} on the road (fatigue/travel context)"])
+    return {"l5": round_dict(l5), "opps": opps, "opp_net": r(opp_net, 1), "season_opp_net": r(season_opp_net, 1),
+            "verdicts": verdicts}
+
+
+def luck(m):
+    pts, opp = m["ppg"], m["opp_ppg"]
+    pyth = pts ** 14 / (pts ** 14 + opp ** 14) if pts and opp else 0.5
+    exp_w = pyth * m["gp"]
+    return {"pyth_pct": r(pyth, 3), "exp_w": r(exp_w, 1), "exp_l": r(m["gp"] - exp_w, 1), "luck": r(m["w"] - exp_w, 1)}
+
+
+# --------------------------------------------------------------------------- injuries / projection
+
+def inj_class(status):
+    s = (status or "").lower()
+    if s in OUT_STATUSES:
+        return "out"
+    if s in Q_STATUSES or "question" in s or "day" in s:
+        return "q"
+    return "other"
+
+
+def injury_points(pseason, team_gp):
+    """Skill B3: star out -2 to -4, rotation player out -0.2 to -0.8.  ~0.15 x (PPG - 5), scaled by the
+    share of team games he has played (if he has missed most games, the ratings already reflect it)."""
+    if not pseason or (pseason.get("min") or 0) < 10:
+        return 0.0, 0.0
+    raw = -min(4.0, max(0.2, 0.15 * (pseason["pts"] - 5)))
+    share = min(1.0, pseason["gp"] / team_gp) if team_gp else 1.0
+    return raw, raw * share
+
+
+def devig(h_ml, a_ml):
+    dh, da = american_to_decimal(h_ml), american_to_decimal(a_ml)
+    if not dh or not da:
+        return None
+    ih, ia = 1 / dh, 1 / da
+    return {"home": ih / (ih + ia), "away": ia / (ih + ia), "overround": ih + ia - 1, "dec_home": dh, "dec_away": da}
+
+
+def projection(home, away, M, lg, spots, inj, neutral, teams):
+    def reg(t, k):
+        m = M[t]
+        w = 0.30 if m["gp"] <= 20 else 0.15
+        return m[k] * (1 - w) + lg[k]["avg"] * w
+    ph, pa = reg(home, "pace"), reg(away, "pace")
+    pace = ph * pa / lg["pace"]["avg"]
+    lg_ortg = lg["ortg"]["avg"]
+    oh, dh, oa, da = reg(home, "ortg"), reg(home, "drtg"), reg(away, "ortg"), reg(away, "drtg")
+    base = {home: pace * (oh * da / lg_ortg) / 100, away: pace * (oa * dh / lg_ortg) / 100}
+    adj = {home: [], away: []}
+    if not neutral:
+        adj[home].append({"label": "Home court", "pts": 1.25, "why": "Skill B3: +1.25 home"})
+        adj[away].append({"label": "Road", "pts": -1.25, "why": "Skill B3: -1.25 away"})
+    for t in (home, away):
+        sp = spots.get(t) or {}
+        if sp.get("b2b_second"):
+            adj[t].append({"label": "2nd night of back-to-back", "pts": -1.25, "why": "Skill B3: -1 to -1.5"})
+        if sp.get("site") == "A" and (sp.get("trip_game") or 0) >= 4:
+            adj[t].append({"label": f"Game {sp['trip_game']} of road trip", "pts": -0.5,
+                           "why": "Skill B3: end of long road trip -0.5"})
+        if sp.get("altitude"):
+            adj[t].append({"label": "Altitude (visiting DEN/UTA)", "pts": -0.3, "why": "Small altitude tax"})
+    q_adj = {home: [], away: []}
+    stars_out = {home: 0, away: 0}
+    for t in (home, away):
+        for p in inj.get(t, []):
+            if not p.get("impact"):
+                continue
+            item = {"label": f"{p['name']} {p['status']}", "pts": round(p["impact"], 2),
+                    "why": f"{p['ppg']:.1f} ppg, played {p['gp']}/{M[t]['gp']} games"}
+            if p["cls"] == "out":
+                adj[t].append(item)
+                if p["ppg"] >= 20:
+                    stars_out[t] += 1
+            elif p["cls"] == "q":
+                q_adj[t].append(item)
+
+    def total(t, extra=()):
+        s = sum(a["pts"] for a in adj[t]) + sum(a["pts"] for a in extra)
+        cap = 7 if stars_out[t] < 2 else 12
+        return max(-cap, min(cap, s))
+    res = {}
+    for scen, use_q in (("main", False), ("q_out", True)):
+        hp = base[home] + total(home, q_adj[home] if use_q else ())
+        ap = base[away] + total(away, q_adj[away] if use_q else ())
+        margin = hp - ap
+        p_home = phi(margin / MARGIN_SD)
+        res[scen] = {"home_pts": r(hp, 1), "away_pts": r(ap, 1), "total": r(hp + ap, 1),
+                     "home_spread": r(-margin, 1), "p_home": r(p_home, 3),
+                     "fair_home": r(1 / p_home, 2) if p_home > 0.01 else None,
+                     "fair_away": r(1 / (1 - p_home), 2) if p_home < 0.99 else None}
+    return {"pace": r(pace, 1), "pace_inputs": {home: r(ph, 1), away: r(pa, 1), "lg": r(lg["pace"]["avg"], 1)},
+            "ratings": {home: {"ortg": r(oh, 1), "drtg": r(dh, 1)}, away: {"ortg": r(oa, 1), "drtg": r(da, 1)},
+                        "lg_ortg": r(lg_ortg, 1)},
+            "base": {home: r(base[home], 1), away: r(base[away], 1)},
+            "adj": adj, "q_adj": q_adj, "has_q": bool(q_adj[home] or q_adj[away]), **res}
+
+
+def market_compare(proj, odds):
+    if not odds or not proj:
+        return None
+    c = odds.get("close") or {}
+    out = {"spread": c.get("spread"), "total": c.get("total"), "hml": c.get("hml"), "aml": c.get("aml"),
+           "open": odds.get("open"), "book": odds.get("book"), "flags": []}
+    dv = devig(c.get("hml"), c.get("aml"))
+    out["devig"] = {k: r(v, 3) for k, v in dv.items()} if dv else None
+    m = proj["main"]
+    if c.get("spread") is not None:
+        d = m["home_spread"] - c["spread"]
+        out["spread_diff"] = r(d, 1)
+        out["p_home_cover"] = r(1 - phi((-c["spread"] - (-m["home_spread"])) / MARGIN_SD), 3)
+        if abs(d) >= 2:
+            out["flags"].append(f"Spread: baseline {m['home_spread']:+.1f} vs market {c['spread']:+.1f} (home)")
+    if c.get("total"):
+        d = m["total"] - c["total"]
+        out["total_diff"] = r(d, 1)
+        out["p_over"] = r(1 - phi((c["total"] - m["total"]) / 18.0), 3)
+        if abs(d) >= 4:
+            out["flags"].append(f"Total: baseline {m['total']:.1f} vs market {c['total']:.1f}")
+    if dv:
+        d = m["p_home"] - dv["home"]
+        out["p_diff"] = r(d, 3)
+        if abs(d) >= 0.04:
+            out["flags"].append(f"Win prob: baseline {m['p_home']*100:.0f}% vs market (no-vig) {dv['home']*100:.0f}% (home)")
+    return out
+
+
+def mismatches(off, deff, M, lg, rk):
+    out = []
+    for label, ok, dk, sign in MISMATCHES:
+        mo, md = M[off].get(ok), M[deff].get(dk)
+        if mo is None or md is None or ok not in lg or dk not in lg:
+            continue
+        zo = (mo - lg[ok]["avg"]) / lg[ok]["sd"]
+        zd = (md - lg[dk]["avg"]) / lg[dk]["sd"]
+        score = sign * (zo + zd)
+        tag = "big" if score >= 2 else "edge" if score >= 1 else "def_big" if score <= -2 else "def" if score <= -1 else "neutral"
+        out.append({"label": label, "ok": ok, "dk": dk, "off_val": mo, "def_val": md,
+                    "off_rank": rk[off].get(ok), "def_rank": rk[deff].get(dk),
+                    "lg_off": lg[ok]["avg"], "lg_def": lg[dk]["avg"], "score": r(score, 2), "tag": tag})
+    out.sort(key=lambda x: -abs(x["score"]))
+    return out

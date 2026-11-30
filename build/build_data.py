@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""Builds site/data/*.json for the NBA matchup site.
+
+Run:  python build/build_data.py
+Caches finished box scores in ./cache so each run only fetches new games."""
+import datetime as dt
+import json
+import os
+import sys
+import time
+import traceback
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compute as C  # noqa: E402
+import sources as S  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(ROOT, "cache")
+OUT = os.path.join(ROOT, "site", "data")
+WORKERS = 8
+WARN = []
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def pmap(fn, items, workers=WORKERS):
+    def safe(x):
+        try:
+            return fn(x)
+        except Exception as e:  # noqa: BLE001
+            WARN.append(f"{getattr(fn, '__name__', 'task')}({x}): {e}")
+            return None
+    with ThreadPoolExecutor(workers) as ex:
+        return list(ex.map(safe, items))
+
+
+def jload(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def jdump(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, separators=(",", ":"), ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def last_name(n):
+    parts = [x for x in (n or "").split() if x.strip(".").lower() not in ("jr", "sr", "ii", "iii", "iv")]
+    return parts[-1] if parts else n
+
+
+def short_flags(mkt):
+    out = []
+    if not mkt:
+        return out
+    if mkt.get("spread_diff") is not None and abs(mkt["spread_diff"]) >= 2:
+        out.append(f"Spread gap {abs(mkt['spread_diff']):.1f} pts")
+    if mkt.get("total_diff") is not None and abs(mkt["total_diff"]) >= 4:
+        out.append(f"Total gap {mkt['total_diff']:+.1f}")
+    if mkt.get("p_diff") is not None and abs(mkt["p_diff"]) >= 0.04:
+        out.append(f"Win% gap {abs(mkt['p_diff']) * 100:.0f} pts")
+    return out
+
+
+def rd(m, n=3):
+    return C.round_dict(m, n)
+
+
+# --------------------------------------------------------------------------- fetch stage
+
+def load_boxes(sched):
+    gdir = os.path.join(CACHE, "games")
+    os.makedirs(gdir, exist_ok=True)
+    done = [g for g in sched.values() if g["completed"]]
+    missing = [g["id"] for g in done if not os.path.exists(os.path.join(gdir, f"{g['id']}.json"))]
+    log(f"completed games: {len(done)}, new box scores to fetch: {len(missing)}")
+
+    def get(gid):
+        g = S.fetch_game(gid)
+        if len(g.get("teams", {})) == 2 and g["players"]:
+            jdump(os.path.join(gdir, f"{gid}.json"), g)
+        return gid
+    pmap(get, missing)
+    boxes = {}
+    for g in done:
+        b = jload(os.path.join(gdir, f"{g['id']}.json"))
+        if b:
+            boxes[g["id"]] = b
+    return boxes
+
+
+def load_positions(season):
+    path = os.path.join(CACHE, "positions.json")
+    c = jload(path, {})
+    if c.get("season") == season and time.time() - c.get("t", 0) < 20 * 3600 and c.get("data"):
+        return c["data"]
+    try:
+        data = S.fetch_bbref_positions(season)
+        if len(data) > 100:
+            jdump(path, {"t": time.time(), "season": season, "data": data})
+            return data
+    except Exception as e:  # noqa: BLE001
+        WARN.append(f"positions: {e}")
+    return c.get("data") or {}
+
+
+def load_careers(ids, season):
+    path = os.path.join(CACHE, "careers.json")
+    c = jload(path, {})
+    if c.get("_season") != season:
+        c = {"_season": season}
+    now = time.time()
+    need = [i for i in ids if i not in c or now - c[i].get("t", 0) > 4 * 86400]
+    log(f"career lookups: {len(need)} of {len(ids)}")
+
+    def get(aid):
+        try:
+            return aid, S.fetch_career(aid, season)
+        except RuntimeError:
+            return aid, None  # no career page (e.g. two-way call-up): cache the miss
+    for res in pmap(get, need):
+        if res:
+            c[res[0]] = {"t": now, "d": res[1]}
+    jdump(path, c)
+    return {k: v["d"] for k, v in c.items() if not k.startswith("_") and v.get("d")}
+
+
+# --------------------------------------------------------------------------- build
+
+def main():
+    t0 = time.time()
+    season, _ = S.current_season()
+    log("season", season)
+    teams = S.fetch_teams()
+    tids = list(teams)
+    sched = S.fetch_schedule(tids, season, pmap)
+    log("schedule games:", len(sched))
+    boxes = load_boxes(sched)
+    log("box scores loaded:", len(boxes))
+
+    rosters = dict(zip(tids, pmap(S.fetch_roster, tids)))
+    rosters = {k: v for k, v in rosters.items() if v}
+    try:
+        injuries = S.fetch_injuries()
+    except Exception as e:  # noqa: BLE001
+        WARN.append(f"injuries: {e}")
+        injuries = {}
+    bbpos = load_positions(season)
+    roster_ids = sorted({p["id"] for r in rosters.values() for p in r["players"]})
+    careers = load_careers(roster_ids, season)
+
+    now_et = dt.datetime.now(C.ET)
+    slate_dates = [(now_et + dt.timedelta(days=d)).strftime("%Y%m%d") for d in range(-1, 4)]
+    slate = S.fetch_slate(slate_dates)
+    log("slate games:", len(slate))
+    lineups = {}
+    for d in slate_dates[:3]:
+        for L in S.fetch_lineups(d):
+            lineups[(d, L["abbr"])] = L
+
+    # ---------------- team metrics
+    rows = C.team_rows(boxes)
+    M = {t: C.agg(rows.get(t, [])) for t in tids}
+    M = {t: m for t, m in M.items() if m}
+    if len(M) < 30:
+        WARN.append(f"only {len(M)} teams have completed games")
+    lg = C.league_avgs(M)
+    RK = C.ranks(M)
+    SRS, SOS = C.srs({t: rows[t] for t in M})
+    REC = {t: C.records(rows[t]) for t in M}
+    gp_by_team = {t: M[t]["gp"] for t in M}
+    DVP, DVP_LG = C.dvp(boxes, bbpos, gp_by_team)
+    tsched = C.team_schedules({**sched, **{k: v for k, v in slate.items() if k not in sched}})
+
+    # ---------------- players
+    prow = C.player_game_rows(boxes)
+    profiles = {}
+    for r in rosters.values():
+        for p in r["players"]:
+            profiles[p["id"]] = C.player_profile(p["id"], prow.get(p["id"], []), careers.get(p["id"]))
+
+    def team_players(tid):
+        out = []
+        for p in rosters.get(tid, {}).get("players", []):
+            prof = profiles.get(p["id"]) or {}
+            w, prim = C.pos_weights(p["name"], p["pos"], bbpos)
+            inj = injuries.get(p["id"])
+            out.append({"id": p["id"], "name": p["name"], "pos": prim, "pos_w": w, "espn_pos": p["pos"],
+                        "jersey": p.get("jersey"), "age": p.get("age"), "headshot": p.get("headshot"),
+                        "inj": inj, **prof})
+        out.sort(key=lambda x: -((x.get("season") or {}).get("min") or 0) * min(1, ((x.get("season") or {}).get("gp") or 0) / 3))
+        return out
+
+    def team_injuries(tid, players):
+        out = []
+        gp = M.get(tid, {}).get("gp", 0)
+        for p in players:
+            inj = p.get("inj")
+            if not inj:
+                continue
+            s = p.get("season") or {}
+            raw, impact = C.injury_points(s, gp) if s else (0, 0)
+            out.append({"id": p["id"], "name": p["name"], "pos": p["pos"], "status": inj["status"],
+                        "cls": C.inj_class(inj["status"]), "type": inj.get("type"), "short": inj.get("short"),
+                        "long": inj.get("long"), "ret": inj.get("ret"), "date": inj.get("date"),
+                        "ppg": s.get("pts", 0) or 0, "mpg": s.get("min", 0) or 0, "gp": s.get("gp", 0) or 0,
+                        "impact_raw": round(raw, 2), "impact": round(impact, 2)})
+        out.sort(key=lambda x: (x["cls"] != "out", -x["ppg"]))
+        return out
+
+    def rotation(tid):
+        last = rows.get(tid, [])[-5:]
+        if not last:
+            return None
+        mins = defaultdict(float)
+        names = {}
+        for x in last:
+            for p in boxes[x["gid"]]["players"]:
+                if p["t"] == tid:
+                    mins[p["id"]] += p["min"]
+                    names[p["id"]] = p["name"]
+        n = len(last)
+        avg = sorted(((v / n, k) for k, v in mins.items()), reverse=True)
+        total = sum(v for v, _ in avg) or 1
+        return {"n15": sum(1 for v, _ in avg if v >= 15), "top8_share": round(sum(v for v, _ in avg[:8]) / total, 3),
+                "players": [{"id": k, "name": names[k], "min": round(v, 1)} for v, k in avg[:12]]}
+
+    def lineup_for(tid, gdate, players):
+        d = C.et_date(gdate).strftime("%Y%m%d")
+        abbr = S.ESPN_TO_NBA.get(teams[tid]["abbr"], teams[tid]["abbr"])
+        L = lineups.get((d, abbr))
+        if not L or not L["players"]:
+            return None
+        by_name = {S.norm_name(p["name"]): p for p in players}
+        starters = []
+        for lp in L["players"]:
+            m = by_name.get(S.norm_name(lp["name"]))
+            starters.append({"name": lp["name"], "pos": lp["pos"], "status": lp["status"], "roster": lp["roster"],
+                             "id": m["id"] if m else None,
+                             "ppg": ((m or {}).get("season") or {}).get("pts")})
+        stat = "Confirmed" if all(s["status"] == "Confirmed" for s in starters) else (
+            "Partly confirmed" if any(s["status"] == "Confirmed" for s in starters) else "Expected")
+        return {"status": stat, "starters": starters, "ts": max((p.get("ts") or "") for p in L["players"])}
+
+    def split(tid, site):
+        return rd(C.agg([x for x in rows.get(tid, []) if x["site"] == site]))
+
+    def team_block(tid, gid, gdate):
+        t = teams[tid]
+        m = M.get(tid)
+        players = team_players(tid)
+        blk = {**t, "coach": rosters.get(tid, {}).get("coach"), "players": players,
+               "injuries": team_injuries(tid, players), "lineup": lineup_for(tid, gdate, players),
+               "spot": C.schedule_spot(tid, gid, gdate, tsched, teams)}
+        if m:
+            blk.update({"season": rd(m), "ranks": RK[tid], "l10": rd(C.agg(rows[tid][-10:])),
+                        "home_split": split(tid, "H"), "road_split": split(tid, "A"), "recs": REC[tid],
+                        "srs": round(SRS.get(tid, 0), 2), "sos": round(SOS.get(tid, 0), 2), "luck": C.luck(m),
+                        "form": C.form_check(tid, rows[tid], M, RK, teams), "rotation": rotation(tid)})
+        return blk
+
+    def player_matchups(off_block, def_tid):
+        out = []
+        d = DVP.get(def_tid, {})
+        for p in off_block["players"]:
+            s = p.get("season") or {}
+            if not s or (s.get("min") or 0) < 12 or (p.get("inj") and C.inj_class(p["inj"]["status"]) == "out"):
+                continue
+            facs = {}
+            for k in ("pts", "reb", "ast", "tpm", "pra"):
+                f = sum(w * ((d.get(pos) or {}).get(k, {}).get("f") or 1) for pos, w in p["pos_w"].items())
+                facs[k] = round(f, 3)
+            out.append({"id": p["id"], "name": p["name"], "pos": p["pos"], "min": s.get("min"), "pts": s.get("pts"),
+                        "reb": s.get("reb"), "ast": s.get("ast"), "tpm": s.get("tpm"), "pra": s.get("pra"), "f": facs})
+            if len(out) >= 10:
+                break
+        return out
+
+    def meetings(a, b):
+        out = []
+        for g in sorted(boxes.values(), key=lambda x: x["date"]):
+            if {g["home"], g["away"]} == {a, b}:
+                out.append({"gid": g["id"], "date": g["date"], "home": teams[g["home"]]["abbr"],
+                            "away": teams[g["away"]]["abbr"], "hs": g["hs"], "as": g["as"]})
+        return out
+
+    # ---------------- per-game payloads
+    os.makedirs(os.path.join(OUT, "games"), exist_ok=True)
+    index = []
+    for gid, g in sorted(slate.items(), key=lambda kv: kv[1]["date"]):
+        h, a = g["home"], g["away"]
+        if h not in teams or a not in teams:
+            continue
+        try:
+            hb, ab = team_block(h, gid, g["date"]), team_block(a, gid, g["date"])
+            proj = mkt = None
+            mm = {}
+            if h in M and a in M:
+                proj = C.projection(h, a, M, lg, {h: hb["spot"], a: ab["spot"]},
+                                    {h: hb["injuries"], a: ab["injuries"]}, g["neutral"], teams)
+                mkt = C.market_compare(proj, g.get("odds"))
+                mm = {h: C.mismatches(h, a, M, lg, RK), a: C.mismatches(a, h, M, lg, RK)}
+            payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm,
+                       "dvp": {h: DVP.get(h), a: DVP.get(a)}, "dvp_lg": DVP_LG,
+                       "pmatch": {h: player_matchups(hb, a), a: player_matchups(ab, h)},
+                       "meetings": meetings(h, a), "updated": dt.datetime.now(dt.timezone.utc).isoformat()}
+            jdump(os.path.join(OUT, "games", f"{gid}.json"), payload)
+
+            def chips(b, opp_b):
+                c = []
+                sp = b.get("spot") or {}
+                if sp.get("b2b_second"):
+                    c.append(["bad", "B2B 2nd night"])
+                elif sp.get("b2b_first"):
+                    c.append(["info", "B2B 1st night"])
+                if sp.get("site") == "A" and (sp.get("trip_game") or 0) >= 4:
+                    c.append(["warn", f"Road trip G{sp['trip_game']}"])
+                if sp.get("altitude"):
+                    c.append(["warn", "Altitude"])
+                outs = [i for i in b["injuries"] if i["cls"] == "out" and i["mpg"] >= 15]
+                qs = [i for i in b["injuries"] if i["cls"] == "q" and i["mpg"] >= 15]
+                for i in outs[:3]:
+                    c.append(["bad", f"OUT {last_name(i['name'])}"])
+                for i in qs[:2]:
+                    c.append(["warn", f"GTD {last_name(i['name'])}"])
+                f = (b.get("form") or {}).get("verdicts") or []
+                if f and f[0][0] in ("warn", "good", "bad", "info") and f[0][0] != "neutral":
+                    c.append([f[0][0], {"warn": "Schedule-inflated form", "good": "Hot", "bad": "Slumping",
+                                        "info": "Cold vs tough sched"}[f[0][0]]])
+                return c
+            top_mm = []
+            for off in (h, a):
+                for x in (mm.get(off) or [])[:2]:
+                    if abs(x["score"]) >= 1.5:
+                        if x["score"] > 0:
+                            top_mm.append(f"{teams[off]['abbr']} offence edge: {x['label']}")
+                        else:
+                            top_mm.append(f"{teams[a if off == h else h]['abbr']} defence edge: {x['label']}")
+            index.append({
+                "id": gid, "date": g["date"], "state": g["state"], "detail": g["detail"], "hs": g["hs"],
+                "as": g["as"], "venue": g.get("venue"), "note": g.get("note"), "broadcast": g.get("broadcast"),
+                "home": {k: hb.get(k) for k in ("id", "abbr", "name", "short", "logo", "color")} | {
+                    "rec": f"{hb['season']['w']}-{hb['season']['l']}" if hb.get("season") else "0-0",
+                    "net": (hb.get("season") or {}).get("net"), "chips": chips(hb, ab),
+                    "lineup": (hb.get("lineup") or {}).get("status")},
+                "away": {k: ab.get(k) for k in ("id", "abbr", "name", "short", "logo", "color")} | {
+                    "rec": f"{ab['season']['w']}-{ab['season']['l']}" if ab.get("season") else "0-0",
+                    "net": (ab.get("season") or {}).get("net"), "chips": chips(ab, hb),
+                    "lineup": (ab.get("lineup") or {}).get("status")},
+                "odds": (g.get("odds") or {}).get("close"),
+                "proj": (proj or {}).get("main"), "flags": short_flags(mkt), "mm": top_mm[:3]})
+        except Exception:  # noqa: BLE001
+            WARN.append(f"game {gid}: {traceback.format_exc(limit=3)}")
+
+    # prune stale game files (older than the window)
+    keep = {f"{x['id']}.json" for x in index}
+    for f in os.listdir(os.path.join(OUT, "games")):
+        if f.endswith(".json") and f not in keep:
+            os.remove(os.path.join(OUT, "games", f))
+
+    # ---------------- league page
+    league_teams = []
+    for t in M:
+        league_teams.append({**{k: teams[t][k] for k in ("id", "abbr", "name", "short", "logo")},
+                             "m": rd(M[t]), "rk": RK[t], "srs": round(SRS.get(t, 0), 2),
+                             "sos": round(SOS.get(t, 0), 2), "luck": C.luck(M[t]), "recs": REC[t],
+                             "l5": rd(C.agg(rows[t][-5:]))})
+    league = {"teams": league_teams, "dvp": DVP, "dvp_lg": DVP_LG,
+              "lg": {k: {"avg": round(v["avg"], 4), "sd": round(v["sd"], 4)} for k, v in lg.items()},
+              "metrics": [{"k": k, "label": l, "fmt": f, "better": b} for k, l, f, b in C.TEAM_METRICS]}
+    jdump(os.path.join(OUT, "league.json"), league)
+    jdump(os.path.join(OUT, "index.json"), {"games": index})
+    meta = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(), "season": season,
+            "season_label": f"{season - 1}-{str(season)[2:]}", "box_scores": len(boxes),
+            "games_listed": len(index), "build_seconds": round(time.time() - t0, 1),
+            "metrics": league["metrics"], "lg": league["lg"], "warnings": WARN[:50]}
+    jdump(os.path.join(OUT, "meta.json"), meta)
+    log(f"done in {time.time() - t0:.1f}s; {len(index)} games; {len(WARN)} warnings")
+    for w in WARN[:15]:
+        log("WARN", w[:300])
+
+
+if __name__ == "__main__":
+    main()
