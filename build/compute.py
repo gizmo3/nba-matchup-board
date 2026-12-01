@@ -636,6 +636,31 @@ def projection(home, away, M, lg, spots, inj, neutral, teams):
             "adj": adj, "q_adj": q_adj, "has_q": bool(q_adj[home] or q_adj[away]), **res}
 
 
+def apply_team_cal(proj, odds, cal):
+    """Apply what the model has learned from its own results: total/margin bias, and how far to
+    trust our line vs the bookies' line (1 = ours as is, 0 = the bookies')."""
+    if not proj or not cal:
+        return proj
+    c = (odds or {}).get("close") or {}
+    proj["raw_main"] = dict(proj["main"])
+    for sc in ("main", "q_out"):
+        m = proj[sc]
+        total = m["total"] + cal.get("total_bias", 0)
+        margin = -m["home_spread"] + cal.get("margin_bias", 0)
+        if c.get("total"):
+            total = c["total"] + cal.get("total_trust", 1) * (total - c["total"])
+        if c.get("spread") is not None:
+            mm = -c["spread"]
+            margin = mm + cal.get("spread_trust", 1) * (margin - mm)
+        p = phi(margin / MARGIN_SD)
+        m.update({"home_pts": r((total + margin) / 2, 1), "away_pts": r((total - margin) / 2, 1),
+                  "total": r(total, 1), "home_spread": r(-margin, 1), "p_home": r(p, 3),
+                  "fair_home": r(1 / p, 2) if p > 0.01 else None,
+                  "fair_away": r(1 / (1 - p), 2) if p < 0.99 else None})
+    proj["cal"] = {k: cal.get(k) for k in ("total_bias", "margin_bias", "spread_trust", "total_trust", "n_games")}
+    return proj
+
+
 def market_compare(proj, odds):
     if not odds or not proj:
         return None
@@ -895,7 +920,7 @@ def p_over_gamma(mean, var, line):
     return 1 - _gammainc_lower(k, line / theta)
 
 
-def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, minutes, boosts):
+def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, minutes, boosts, cal=None):
     """Our projection for each player prop vs the bookies' line.
     mean = per-minute rate (70% season / 30% last 5) x projected minutes x opponent DvP factor for
     his position x (game pace / his team's pace). Spread = blend of his own game-to-game spread and a
@@ -918,6 +943,8 @@ def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, 
         pace_f = game_pace / team_pace[p["team"]] if team_pace.get(p["team"]) else 1
         boost = (boosts.get(p["team"]) or {}).get(k, 1.0)
         raw = (0.7 * rate_s + 0.3 * rate_l) * mins * fac * pace_f * boost
+        raw_unc = raw
+        raw *= ((cal or {}).get("prop_bias") or {}).get(k, 1.0)  # learned bias for this stat
         mean = 0.7 * raw + 0.3 * pr["line"]  # anchor 30% to the line: books see late role news we can't
         vals = [_stat(x, k) for x in rows if x["min"] >= 10]
         model_var = PROP_VAR[k] * max(mean, 0.5)
@@ -928,9 +955,11 @@ def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, 
         else:
             var = model_var
         sd = math.sqrt(var * 1.3)
-        p_over = p_over_gamma(mean, sd * sd, pr["line"]) if k in ("pts", "pra") else p_over_count(mean, sd * sd, pr["line"])
+        p_over_raw = p_over_gamma(mean, sd * sd, pr["line"]) if k in ("pts", "pra") else p_over_count(mean, sd * sd, pr["line"])
         io, iu = 1 / pr["over"], 1 / pr["under"]
         mk_over = io / (io + iu)
+        trust = (cal or {}).get("prop_trust", 1.0)  # learned: how far to trust us vs the bookies
+        p_over = min(0.99, max(0.01, mk_over + trust * (p_over_raw - mk_over)))
         diff = p_over - mk_over
         side = "Over" if diff > 0 else "Under"
         p_side = p_over if diff > 0 else 1 - p_over
@@ -957,6 +986,7 @@ def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, 
                     "dvp": round(fac, 2), "p_over": round(p_over, 3), "mk_over": round(mk_over, 3),
                     "side": side, "price": price, "p_side": round(p_side, 3), "ev": round(ev, 3),
                     "gap": round(abs(diff), 3), "strength": strength, "news": news, "boost": round(boost, 3),
+                    "raw_unc": round(raw_unc, 2), "p_over_raw": round(p_over_raw, 4),
                     "hit10": f"{hits if side == 'Over' else n10 - hits}/{n10}",
                     "pick": f"{p['name']} {side} {pr['line']:g} {PROP_LABEL[k]} @ ${price:.2f}"})
     flagged = {x["id"] for x in out if x.get("news")}

@@ -386,6 +386,10 @@ function renderBuild(el, g, A, H) {
   const qi = [];
   [a, h].forEach(t => (P.q_adj[t] || []).forEach(x => qi.push({ t, ...x })));
   qi.forEach(x => { rows += `<tr class="sub"><td class="lbl">If out: ${esc(x.label)} <span class="small">${esc(x.why)}</span></td><td class="n">${x.t === a ? sgn(x.pts) : ''}</td><td class="n">${x.t === h ? sgn(x.pts) : ''}</td></tr>`; });
+  if (P.cal && P.raw_main && (P.raw_main.total !== P.main.total || P.raw_main.home_spread !== P.main.home_spread)) {
+    rows += tr(`Before learned corrections <span class="muted small">(<a href="#/results">see Results</a>)</span>`, f1(P.raw_main.away_pts), f1(P.raw_main.home_pts));
+    rows += tr(`Learned: total ${sgn(P.cal.total_bias)}, margin ${sgn(P.cal.margin_bias)}, trust ${(P.cal.spread_trust * 100).toFixed(0)}% / ${(P.cal.total_trust * 100).toFixed(0)}%`, '', '', 'sub');
+  }
   rows += tr('<b>Projected points</b>', `<b>${P.main.away_pts}</b>`, `<b>${P.main.home_pts}</b>`);
   el.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th></th><th class="n"><span class="dot away"></span>${esc(A.abbr)}</th><th class="n"><span class="dot home"></span>${esc(H.abbr)}</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="note">Base = game pace × (team ORtg × opponent DRtg ÷ league ORtg) ÷ 100, ratings regressed ${'30% (≤20 games) / 15%'} toward league average. Injury adjustment ≈ 0.15 × (PPG − 5), capped at 4, scaled by the share of games the player has played (if he has missed most games, the ratings already reflect it). Total adjustments capped at ±7 per team.</p>`;
@@ -719,6 +723,7 @@ async function viewResults() {
   let strength = 'all';
   app.innerHTML = `<h1>Results</h1>
     <div class="muted">Every edge the site flags (Strong and Lean, team bets and player props) is locked in at tip-off with the last pre-game price, then graded from the final box score. Profit assumes $1 on every bet.</div>
+    <div class="card" id="rrev"></div>
     <div id="rctl" style="margin-top:12px"></div><div class="card" id="rsum"></div>
     <div class="card"><h2>Every pick</h2><div id="rlist"></div></div>`;
   const groups = [
@@ -758,6 +763,45 @@ async function viewResults() {
   };
   $('#rctl').appendChild(seg([['all', 'All edges'], ['Strong', 'Strong only'], ['Lean', 'Lean only']], 'all', v => { strength = v; $('#rlist')._sort = null; draw(); }));
   draw();
+  const rv = await getJSON(`data/review.json?v=${S.ver}`).catch(() => null);
+  $('#rrev').innerHTML = renderReview(rv);
+}
+
+const STATN = { pts: 'Points', reb: 'Rebounds', ast: 'Assists', tpm: 'Threes', pra: 'Pts+reb+ast' };
+function renderReview(rv) {
+  const C = rv?.calibration, R = rv?.review;
+  const fmtB = v => v == null ? '–' : (v >= 1 ? '+' : '−') + Math.abs((v - 1) * 100).toFixed(1) + '%';
+  const trust = v => v == null ? '–' : `${(v * 100).toFixed(0)}%`;
+  let h = `<h2>What the model is learning</h2>`;
+  if (C) {
+    h += `<p class="small">Learned from <b>${C.n_props}</b> graded player lines and <b>${C.n_games}</b> graded games. Each correction is shrunk toward "no change" until there's enough data (it takes ~300 player lines / ~60 games for a lesson to count half), so one lucky or unlucky night can't swing the model.</p>
+    <div class="tbl-wrap"><table><thead><tr><th>Correction</th><th class="n">Now</th><th>What it means</th></tr></thead><tbody>
+    ${Object.entries(C.prop_bias || {}).map(([k, v]) => `<tr><td>${STATN[k]} projection bias</td><td class="n">${fmtB(v)}</td><td class="muted small">Our ${STATN[k].toLowerCase()} projections are scaled by this</td></tr>`).join('')}
+    <tr><td>Trust in our player probabilities</td><td class="n">${trust(C.prop_trust)}</td><td class="muted small">100% = use ours as is; lower = lean toward the bookies' price</td></tr>
+    <tr><td>Game total bias</td><td class="n">${sgn(C.total_bias)} pts</td><td class="muted small">Added to every projected total</td></tr>
+    <tr><td>Home margin bias</td><td class="n">${sgn(C.margin_bias)} pts</td><td class="muted small">Added to every projected home margin</td></tr>
+    <tr><td>Trust in our line</td><td class="n">${trust(C.spread_trust)}</td><td class="muted small">How far our line is allowed to differ from the bookies'</td></tr>
+    <tr><td>Trust in our total</td><td class="n">${trust(C.total_trust)}</td><td class="muted small">Same for totals</td></tr></tbody></table></div>`;
+  }
+  if (!R) return h + `<p class="muted">No graded games yet. The first review appears the morning after the first logged games finish.</p>`;
+  h += `<h2 style="margin-top:16px">Review of ${esc(R.day)} (US date)</h2>`;
+  const b = (v, what) => v == null ? '' : `<li>Our ${what} was closer to the result than the bookies' in <b>${pct(v, 0)}</b> of cases ${v > 0.5 ? chip('good', 'beat the bookies') : v < 0.5 ? chip('bad', 'bookies were better') : chip('neutral', 'level')}</li>`;
+  h += `<ul>${b(R.prop_beat_line, 'player projection')}${b(R.total_beat_line, 'game total')}${b(R.margin_beat_line, 'margin')}
+    ${R.props ? `<li>${R.props} player lines graded (${R.dnp} players didn't play). Minutes were off by <b>${R.min_mae}</b> on average; <b>${pct(R.minutes_share, 0)}</b> of the misses were mainly a minutes problem.</li>` : ''}</ul>`;
+  if (R.prop_bias && Object.keys(R.prop_bias).length) {
+    h += `<h3>Projection vs result, by stat</h3><table><thead><tr><th>Stat</th><th class="n">Lines</th><th class="n">Our avg</th><th class="n">Bookies' avg line</th><th class="n">Actual avg</th></tr></thead><tbody>
+      ${Object.entries(R.prop_bias).map(([k, x]) => `<tr><td>${STATN[k]}</td><td class="n">${x.n}</td><td class="n">${f1(x.proj)}</td><td class="n">${f1(x.line)}</td><td class="n"><b>${f1(x.act)}</b></td></tr>`).join('')}</tbody></table>`;
+  }
+  if (R.misses?.length) {
+    h += `<h3>Biggest player misses and why</h3><div class="tbl-wrap"><table><thead><tr><th>Player</th><th>Stat</th><th class="n">Line</th><th class="n">Our proj</th><th class="n">Actual</th><th>Main reason</th></tr></thead><tbody>
+      ${R.misses.map(m => `<tr><td>${esc(m.name)} <span class="muted small">${esc(m.team)}</span></td><td>${STATN[m.stat]}</td><td class="n">${m.line}</td><td class="n">${f1(m.proj)}</td><td class="n"><b>${m.act}</b></td><td>${m.kind === 'minutes' ? chip('warn', 'Minutes') : chip('neutral', 'Variance')} <span class="small">${esc(m.why)}</span></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  if (R.team_games?.length) {
+    h += `<h3>Games</h3><div class="tbl-wrap"><table><thead><tr><th>Game</th><th class="n">Final</th><th class="n">Our total</th><th class="n">Bookies</th><th class="n">Actual</th><th class="n">Our margin</th><th class="n">Bookies</th><th class="n">Actual</th><th>Total miss mainly from</th></tr></thead><tbody>
+      ${R.team_games.map(x => `<tr><td><a href="#/game/${x.gid}">${esc(x.away)} @ ${esc(x.home)}</a></td><td class="n">${esc(x.act)}</td><td class="n">${f1(x.our_total)}</td><td class="n">${x.mkt_total ?? '–'}</td><td class="n"><b>${x.act_total}</b></td><td class="n">${sgn(x.our_margin)}</td><td class="n">${x.mkt_margin == null ? '–' : sgn(x.mkt_margin)}</td><td class="n"><b>${sgn(x.act_margin)}</b></td><td class="small">${esc(x.why)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">Margins are from the home team's side.</p>`;
+  }
+  return h;
 }
 
 /* ------------------------------------------------------------------ router */

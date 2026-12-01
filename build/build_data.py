@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compute as C  # noqa: E402
 import results as R  # noqa: E402
+import learn as LRN  # noqa: E402
 import sources as S  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -164,6 +165,13 @@ def main():
     log("schedule games:", len(sched))
     boxes = load_boxes(sched)
     log("box scores loaded:", len(boxes))
+    try:
+        graded_now = LRN.grade(ROOT, boxes, C.poss_of)
+        CAL = LRN.learn(ROOT)
+        log(f"learning: graded {graded_now} games now; calibration from {CAL['n_props']} props / {CAL['n_games']} games")
+    except Exception:  # noqa: BLE001
+        WARN.append("learn: " + traceback.format_exc(limit=3))
+        CAL = LRN.load_calibration(ROOT)
 
     rosters = dict(zip(tids, pmap(S.fetch_roster, tids)))
     rosters = {k: v for k, v in rosters.items() if v}
@@ -332,6 +340,7 @@ def main():
             if h in M and a in M:
                 proj = C.projection(h, a, M, lg, {h: hb["spot"], a: ab["spot"]},
                                     {h: hb["injuries"], a: ab["injuries"]}, g["neutral"], teams)
+                proj = C.apply_team_cal(proj, g.get("odds"), CAL)
                 mkt = C.market_compare(proj, g.get("odds"))
                 mm = {h: C.mismatches(h, a, M, lg, RK), a: C.mismatches(a, h, M, lg, RK)}
             pprops = []
@@ -345,12 +354,12 @@ def main():
                 minutes = {**C.project_minutes(hb, l5g(h), prow), **C.project_minutes(ab, l5g(a), prow)}
                 boosts = {h: C.usage_boost(hb, l5g(h), prow), a: C.usage_boost(ab, l5g(a), prow)}
                 pprops = C.player_props(props[gid], pby, opp_of, DVP, {t: M[t]["pace"] for t in M},
-                                        proj["pace"], prow, minutes, boosts)
+                                        proj["pace"], prow, minutes, boosts, CAL)
             qn = [i["name"] for t in (hb, ab) for i in t["injuries"] if i["cls"] == "q" and i.get("impact")]
             edge = C.edge_verdict(proj, mkt, teams[h]["abbr"], teams[a]["abbr"], qn)
             edge["players"] = [x for x in pprops if x["strength"] == "Strong"][:3]
             if g["state"] == "pre":
-                snapshots[gid] = R.snapshot(g, teams, edge, pprops)
+                snapshots[gid] = R.snapshot(g, teams, edge, pprops, proj)
             payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm, "edge": edge, "props": pprops,
                        "dvp": {h: DVP.get(h), a: DVP.get(a)}, "dvp_lg": DVP_LG,
                        "pmatch": {h: player_matchups(hb, a), a: player_matchups(ab, h)},
@@ -424,6 +433,7 @@ def main():
     try:
         log_ = R.update(ROOT, CACHE, slate, snapshots, boxes)
         jdump(os.path.join(OUT, "results.json"), {"picks": log_})
+        jdump(os.path.join(OUT, "review.json"), {"review": LRN.review(ROOT, None), "calibration": CAL})
         log("results log:", len(log_), "picks,", sum(1 for e in log_ if e["status"] == "open"), "open")
     except Exception:  # noqa: BLE001
         WARN.append("results: " + traceback.format_exc(limit=3))

@@ -4,6 +4,9 @@ using the last pre-game numbers, then graded from the final box score.
 - cache/pending.json   latest pre-game snapshot of each upcoming game's edges (overwritten every run)
 - results/picks.json   the permanent log (committed to the repo by the workflow)"""
 import datetime as dt
+from zoneinfo import ZoneInfo
+
+import learn as L
 import json
 import os
 
@@ -33,7 +36,7 @@ def _dec(a):
     return american_to_decimal(a) if a not in (None, "") else None
 
 
-def snapshot(g, teams, edge, props):
+def snapshot(g, teams, edge, props, proj=None):
     """Structured, gradeable picks for one upcoming game."""
     h, a = teams[g["home"]]["abbr"], teams[g["away"]]["abbr"]
     close = ((g.get("odds") or {}).get("close")) or {}
@@ -69,8 +72,20 @@ def snapshot(g, teams, edge, props):
                       "price": x["price"], "our_p": x["p_side"], "strength": x["strength"],
                       "player_id": x["id"], "player": x["name"], "team": x["team"], "proj": x["proj"],
                       "pick": f"{x['name']} {x['side']} {x['line']:g} {x['label']}"})
+    preds = None
+    if proj:
+        rm = proj.get("raw_main") or proj["main"]
+        m = proj["main"]
+        preds = {"team": {"home": h, "away": a, "home_id": g["home"], "away_id": g["away"],
+                          "raw_total": rm["total"], "raw_margin": -rm["home_spread"],
+                          "total": m["total"], "margin": -m["home_spread"], "proj_pace": proj.get("pace"),
+                          "mkt_spread": close.get("spread"), "mkt_total": close.get("total")},
+                 "props": [{"id": x["id"], "name": x["name"], "team": x["team"], "stat": x["stat"],
+                            "line": x["line"], "raw": x["raw_unc"], "proj": x["proj"], "min": x["min"],
+                            "p_over_raw": x["p_over_raw"], "mk_over": x["mk_over"], "strength": x["strength"]}
+                           for x in (props or [])]}
     return {"gid": g["id"], "date": g["date"], "home": h, "away": a, "home_id": g["home"],
-            "away_id": g["away"], "picks": picks}
+            "away_id": g["away"], "picks": picks, "preds": preds}
 
 
 def _grade(p, box, home_id, away_id, h_abbr):
@@ -120,6 +135,10 @@ def update(root, cache_dir, slate, snapshots, boxes):
         if not started:
             continue
         snap = pending.pop(gid)
+        if snap.get("preds"):
+            day = dt.datetime.fromisoformat(snap["date"].replace("Z", "+00:00")).astimezone(
+                ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+            L.lock(root, day, gid, snap["preds"])
         for p in snap["picks"]:
             if p["uid"] in have:
                 continue
