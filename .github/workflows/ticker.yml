@@ -1,0 +1,41 @@
+name: Ticker (triggers the data update every 15 min)
+
+# GitHub's own schedule is often late or skipped for small repos, so this job stays awake
+# for ~5h40m, starts the update workflow every 15 minutes, then restarts itself.
+# Only one ticker runs at a time (a new one cancels the old one).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"   # backup restart in case the chain ever breaks
+  push:
+    branches: [main]
+    paths: [".github/workflows/ticker.yml"]
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ticker
+  cancel-in-progress: true
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Trigger the update every 15 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            gh workflow run update.yml --repo "$REPO" --ref main || echo "dispatch failed, will retry"
+            sleep 900
+          done
+      - name: Restart the ticker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ticker.yml --repo "${{ github.repository }}" --ref main
