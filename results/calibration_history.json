@@ -1,0 +1,19 @@
+[
+ {
+  "day": "2026-11-30",
+  "prop_bias": {
+   "pts": 1.0015,
+   "reb": 0.9929,
+   "ast": 1.0058,
+   "tpm": 1.0077,
+   "pra": 1.0021
+  },
+  "prop_trust": 0.917,
+  "total_bias": 0.65,
+  "margin_bias": 0.32,
+  "spread_trust": 0.984,
+  "total_trust": 0.984,
+  "n_props": 54,
+  "n_games": 1
+ }
+]
