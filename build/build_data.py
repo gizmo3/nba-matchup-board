@@ -326,6 +326,7 @@ def main():
         return out
 
     # ---------------- per-game payloads
+    RESULTS_LOG = R.load_log(ROOT)
     os.makedirs(os.path.join(OUT, "games"), exist_ok=True)
     index = []
     snapshots = {}
@@ -357,9 +358,33 @@ def main():
                                         proj["pace"], prow, minutes, boosts, CAL)
             qn = [i["name"] for t in (hb, ab) for i in t["injuries"] if i["cls"] == "q" and i.get("impact")]
             edge = C.edge_verdict(proj, mkt, teams[h]["abbr"], teams[a]["abbr"], qn)
+            close = ((g.get("odds") or {}).get("close")) or {}
+            for b in edge.get("bets", []):
+                lp = R.bet_price(b, close, teams[h]["abbr"])
+                b["price"] = round(lp[1], 3) if lp else None
+                dv = C.devig(close.get("hml"), close.get("aml"))
+                p_mkt = (dv["home"] if b["side"] == teams[h]["abbr"] else dv["away"]) if (b["key"] == "ml" and dv) else 0.5
+                b["units"] = C.kelly_units(b["prob"], p_mkt, b["price"], b["strength"]) if lp else 0.0
+            for x in pprops:
+                x["units"] = C.kelly_units(x["p_side"], x["mk_over"] if x["side"] == "Over" else 1 - x["mk_over"],
+                                           x["price"], x["strength"])
             edge["players"] = [x for x in pprops if x["strength"] == "Strong"][:3]
+            frozen_path = os.path.join(CACHE, "frozen", f"{gid}.json")
             if g["state"] == "pre":
                 snapshots[gid] = R.snapshot(g, teams, edge, pprops, proj)
+                jdump(frozen_path, {"edge": edge, "props": pprops, "projection": proj, "market": mkt,
+                                    "odds": g.get("odds"), "at": dt.datetime.now(dt.timezone.utc).isoformat()})
+            else:
+                # game has started: bookies' pre-game lines are gone, so show what we had at tip-off
+                fz = jload(frozen_path)
+                if fz:
+                    edge, pprops, proj, mkt = fz["edge"], fz["props"], fz["projection"], fz["market"]
+                    g["odds"] = fz.get("odds")
+                else:
+                    edge = R.edge_from_log(gid, RESULTS_LOG, teams[h]["abbr"]) or edge
+                    pprops = R.props_from_log(gid, RESULTS_LOG) or pprops
+                edge["locked"] = True
+            R.attach_results(gid, edge, pprops, RESULTS_LOG)
             payload = {**g, "teams": {h: hb, a: ab}, "projection": proj, "market": mkt, "mismatches": mm, "edge": edge, "props": pprops,
                        "dvp": {h: DVP.get(h), a: DVP.get(a)}, "dvp_lg": DVP_LG,
                        "pmatch": {h: player_matchups(hb, a), a: player_matchups(ab, h)},
@@ -407,8 +432,8 @@ def main():
                     "rec": f"{ab['season']['w']}-{ab['season']['l']}" if ab.get("season") else "0-0",
                     "net": (ab.get("season") or {}).get("net"), "chips": chips(ab, hb),
                     "lineup": (ab.get("lineup") or {}).get("status")},
-                "odds": (g.get("odds") or {}).get("close"),
-                "proj": (proj or {}).get("main"), "flags": short_flags(mkt), "mm": top_mm[:3], "edge": edge})
+                "proj": (proj or {}).get("main"), "flags": short_flags(mkt), "mm": top_mm[:3], "edge": edge,
+                "odds": (g.get("odds") or {}).get("close")})
         except Exception:  # noqa: BLE001
             WARN.append(f"game {gid}: {traceback.format_exc(limit=3)}")
 

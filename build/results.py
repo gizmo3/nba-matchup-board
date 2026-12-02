@@ -36,32 +36,36 @@ def _dec(a):
     return american_to_decimal(a) if a not in (None, "") else None
 
 
+def bet_price(b, close, h):
+    """(line, decimal price) for a team bet, from the closing odds block. None if not priced."""
+    if b["key"] == "spread":
+        sp = close.get("spread")
+        if sp is None:
+            return None
+        home_side = b["side"] == h
+        return (sp if home_side else -sp,
+                _dec(close.get("spread_odds") if home_side else close.get("away_spread_odds")) or DEFAULT_PRICE)
+    if b["key"] == "total":
+        if not close.get("total"):
+            return None
+        return close["total"], _dec(close.get("over_odds") if b["side"] == "Over" else close.get("under_odds")) or DEFAULT_PRICE
+    price = _dec(close.get("hml") if b["side"] == h else close.get("aml"))
+    return (None, price) if price else None
+
+
 def snapshot(g, teams, edge, props, proj=None):
     """Structured, gradeable picks for one upcoming game."""
     h, a = teams[g["home"]]["abbr"], teams[g["away"]]["abbr"]
     close = ((g.get("odds") or {}).get("close")) or {}
     picks = []
     for b in (edge or {}).get("bets", []):
-        if b["key"] == "spread":
-            sp = close.get("spread")
-            if sp is None:
-                continue
-            home_side = b["side"] == h
-            line = sp if home_side else -sp
-            price = _dec(close.get("spread_odds") if home_side else close.get("away_spread_odds")) or DEFAULT_PRICE
-        elif b["key"] == "total":
-            line = close.get("total")
-            if not line:
-                continue
-            price = _dec(close.get("over_odds") if b["side"] == "Over" else close.get("under_odds")) or DEFAULT_PRICE
-        else:
-            line = None
-            price = _dec(close.get("hml") if b["side"] == h else close.get("aml"))
-            if not price:
-                continue
+        lp = bet_price(b, close, h)
+        if not lp:
+            continue
+        line, price = lp
         picks.append({"uid": f"{g['id']}:{b['key']}:{b['side']}", "kind": "team", "market": b["market"],
                       "key": b["key"], "side": b["side"], "line": line, "price": round(price, 3),
-                      "our_p": b["prob"], "strength": b["strength"],
+                      "our_p": b["prob"], "strength": b["strength"], "units": b.get("units", 0),
                       "pick": f"{b['side']} {line:+g}" if b["key"] == "spread" else
                               f"{b['side']} {line:g}" if b["key"] == "total" else f"{b['side']} to win"})
     for x in props or []:
@@ -69,7 +73,7 @@ def snapshot(g, teams, edge, props, proj=None):
             continue
         picks.append({"uid": f"{g['id']}:prop:{x['id']}:{x['stat']}:{x['side']}", "kind": "player",
                       "market": f"Player {x['label']}", "key": x["stat"], "side": x["side"], "line": x["line"],
-                      "price": x["price"], "our_p": x["p_side"], "strength": x["strength"],
+                      "price": x["price"], "our_p": x["p_side"], "strength": x["strength"], "units": x.get("units", 0),
                       "player_id": x["id"], "player": x["name"], "team": x["team"], "proj": x["proj"],
                       "pick": f"{x['name']} {x['side']} {x['line']:g} {x['label']}"})
     preds = None
@@ -154,8 +158,61 @@ def update(root, cache_dir, slate, snapshots, boxes):
         if not box:
             continue
         res, profit, actual = _grade(e, box, e["home_id"], e["away_id"], e["home"])
-        e.update({"status": res, "profit": profit, "actual": actual, "graded": now})
+        e.update({"status": res, "profit": profit, "actual": actual, "graded": now,
+                  "profit_u": round(profit * (e.get("units") or 0), 3)})
     _save(pend_path, pending)
     log.sort(key=lambda x: (x["date"], x["uid"]))
     _save(log_path, log, pretty=True)
     return log
+
+
+
+def load_log(root):
+    return _load(os.path.join(root, "results", "picks.json"), [])
+
+
+def edge_from_log(gid, log, h_abbr):
+    """Rebuild a started game's edge box from the picks locked at tip-off (used when no frozen copy)."""
+    rows = [e for e in log if e["gid"] == gid]
+    if not rows:
+        return None
+    bets, players = [], []
+    for e in rows:
+        if e["kind"] == "team":
+            bets.append({"market": e["market"], "pick": e["pick"], "ours": "", "gap": 0, "gap_txt": "",
+                         "prob": e["our_p"], "strength": e["strength"], "key": e["key"], "side": e["side"],
+                         "price": e["price"], "units": e.get("units")})
+        elif e["strength"] == "Strong":
+            players.append({"id": e["player_id"], "name": e["player"], "team": e["team"], "stat": e["key"],
+                            "label": e["market"].replace("Player ", ""), "side": e["side"], "line": e["line"],
+                            "price": e["price"], "p_side": e["our_p"], "strength": e["strength"],
+                            "units": e.get("units"), "pick": e["pick"]})
+    return {"bets": bets, "players": players[:3], "has_edge": bool(bets),
+            "headline": "Edges locked at tip-off" if bets else "No edge: our numbers agreed with the bookies."}
+
+
+def attach_results(gid, edge, props, log):
+    """Add the graded result (win/loss/push/void/open) to each pick shown on the site."""
+    by = {e["uid"]: e for e in log if e["gid"] == gid}
+    for b in (edge or {}).get("bets", []):
+        e = by.get(f"{gid}:{b['key']}:{b['side']}")
+        if e:
+            b["result"], b["profit"], b["actual"] = e["status"], e.get("profit"), e.get("actual")
+    for x in list(props or []) + list((edge or {}).get("players", [])):
+        e = by.get(f"{gid}:prop:{x['id']}:{x['stat']}:{x['side']}")
+        if e:
+            x["result"], x["profit"], x["actual"] = e["status"], e.get("profit"), e.get("actual")
+
+
+def props_from_log(gid, log):
+    """Player-edge rows for a started game, rebuilt from the picks locked at tip-off."""
+    out = []
+    for e in log:
+        if e["gid"] != gid or e["kind"] != "player":
+            continue
+        out.append({"id": e["player_id"], "name": e["player"], "team": e["team"], "pos": "", "stat": e["key"],
+                    "label": e["market"].replace("Player ", ""), "line": e["line"], "open_line": None,
+                    "proj": e.get("proj"), "min": None, "dvp": 1.0, "side": e["side"], "price": e["price"],
+                    "p_side": e["our_p"], "mk_over": None, "ev": round(e["our_p"] * e["price"] - 1, 3),
+                    "hit10": "–", "strength": e["strength"], "units": e.get("units"), "pick": e["pick"]})
+    return out

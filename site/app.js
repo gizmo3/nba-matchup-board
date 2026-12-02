@@ -116,18 +116,23 @@ function seg(options, cur, onPick) {
   return wrap;
 }
 
+const unitsTxt = u => u == null ? '' : u > 0 ? `${+u.toFixed(2)}u` : 'pass';
+const resChip = r => r === 'win' ? chip('good', 'Won') : r === 'loss' ? chip('bad', 'Lost') : r === 'push' ? chip('neutral', 'Push') : r === 'void' ? chip('neutral', 'Void') : r === 'open' ? chip('warn', 'Waiting') : '';
+const pickTag = x => `${x.units != null ? ` <span class="units">${unitsTxt(x.units)}</span>` : ''}${x.result ? ' ' + resChip(x.result) : ''}`;
+
 function playerEdgeLine(e) {
   const P = (e && e.players) || [];
   if (!P.length) return '';
-  return `<div class="pedge"><b>Player edges (strong):</b> ${P.map(x => `<span class="pick">${esc(x.name)} ${esc(x.side)} ${x.line} ${esc(x.label)}</span> <span class="muted small">@ $${x.price.toFixed(2)}</span>`).join(' · ')}</div>`;
+  return `<div class="pedge"><b>Player edges (strong):</b> ${P.map(x => `<span class="pick">${esc(x.name)} ${esc(x.side)} ${x.line} ${esc(x.label)}</span> <span class="muted small">@ $${x.price.toFixed(2)}</span>${pickTag(x)}`).join(' · ')}</div>`;
 }
 
 function edgeBox(e, compact) {
   if (!e) return '';
-  if (!e.bets || !e.bets.length) return `<div class="edge none"><b>Our edge:</b> ${esc(e.headline)}${playerEdgeLine(e)}</div>`;
+  const lock = e.locked ? ` <span class="muted small">(locked at tip-off)</span>` : '';
+  if (!e.bets || !e.bets.length) return `<div class="edge none"><b>Our edge${lock}:</b> ${esc(e.locked && !(e.players || []).length ? 'No edge at tip-off.' : e.headline)}${playerEdgeLine(e)}</div>`;
   const strong = e.bets.some(b => b.strength === 'Strong');
-  const picks = e.bets.map(b => `<span class="pick">${esc(b.pick)}</span> <span class="muted small">(${b.strength.toLowerCase()})</span>`).join(' · ');
-  return `<div class="edge ${strong ? 'strong' : 'lean'}"><b>Our edge:</b> ${picks}${!compact && e.note ? `<div class="small">${esc(e.note)}</div>` : ''}${playerEdgeLine(e)}</div>`;
+  const picks = e.bets.map(b => `<span class="pick">${esc(b.pick)}</span> <span class="muted small">(${b.strength.toLowerCase()})</span>${pickTag(b)}`).join(' · ');
+  return `<div class="edge ${strong ? 'strong' : 'lean'}"><b>Our edge${lock}:</b> ${picks}${!compact && e.note ? `<div class="small">${esc(e.note)}</div>` : ''}${playerEdgeLine(e)}</div>`;
 }
 
 /* ------------------------------------------------------------------ games list */
@@ -269,9 +274,11 @@ function renderEdge(el, g, A, H) {
       <tr><td>${esc(H.abbr)} win chance</td><td class="n">${M.devig ? pct(M.devig.home, 0) : '–'}</td><td class="n">${pct(m.p_home, 0)}</td></tr></tbody></table></div>`;
   }
   if (e.bets && e.bets.length) {
-    h += `<h3>The bets</h3><div class="tbl-wrap"><table><thead><tr><th>Bet</th><th>Type</th><th>Our number</th><th>Gap to bookies</th><th class="n">Our chance it wins</th><th>Strength</th></tr></thead><tbody>
-      ${e.bets.map(b => `<tr><td><b>${esc(b.pick)}</b></td><td>${esc(b.market)}</td><td>${esc(b.ours)}</td><td>${esc(b.gap_txt)}</td><td class="n">${pct(b.prob, 0)}</td><td>${chip(b.strength === 'Strong' ? 'good' : 'warn', b.strength)}</td></tr>`).join('')}</tbody></table></div>`;
+    h += `<h3>The bets</h3><div class="tbl-wrap"><table><thead><tr><th>Bet</th><th>Type</th><th>Our number</th><th>Gap to bookies</th><th class="n">Our chance it wins</th><th>Strength</th><th class="n">Price</th><th class="n">Stake</th><th>Result</th></tr></thead><tbody>
+      ${e.bets.map(b => `<tr><td><b>${esc(b.pick)}</b></td><td>${esc(b.market)}</td><td>${esc(b.ours)}</td><td>${esc(b.gap_txt)}</td><td class="n">${pct(b.prob, 0)}</td><td>${chip(b.strength === 'Strong' ? 'good' : 'warn', b.strength)}</td><td class="n">${b.price ? '$' + b.price.toFixed(2) : '–'}</td><td class="n"><b>${b.units == null ? '–' : unitsTxt(b.units)}</b></td><td>${resChip(b.result)} <span class="small muted">${esc(b.actual || '')}</span></td></tr>`).join('')}</tbody></table></div>`;
   }
+  if (e.locked) h = `<p class="small"><b>Locked at tip-off.</b> The bookies' pre-game lines disappear once a game starts, so these are the edges and prices we had just before tip, with results once the game is graded.</p>` + h;
+  h += `<p class="note"><b>Stake:</b> suggested bet size in units, where <b>1 unit = 1% of your betting bankroll</b> (e.g. $1,000 bankroll → 1u = $10). Worked out with 1/8 Kelly after pulling our probability halfway back toward the bookies', because a simple model overstates its edges. Leans max 1u, Strong max 2.5u; "pass" = not worth a bet at this price.</p>`;
   h += `<p class="note"><b>How to read this:</b> "Our line" is this site's own estimate of the score, built from team ratings, pace, home court, rest and injuries. It ignores the bookies. An <b>edge</b> is only shown when our line differs from the bookies' by enough to matter (2+ pts on the line, 4+ pts on the total, or 4%+ on win chance). Lean = just over that; Strong = about double. It's a simple ratings model, not the full simulation, so treat an edge as a lead to check (late injuries, lineups) rather than a sure thing.</p>`;
   el.innerHTML = h;
 }
@@ -288,13 +295,15 @@ function renderProps(el, g, A, H) {
     { k: 'line', label: 'Line', n: true, html: x => `${x.line}${x.open_line != null && x.open_line !== x.line ? ` <span class="muted small">(open ${x.open_line})</span>` : ''}` },
     { k: 'proj', label: 'Our proj', n: true, html: x => f1(x.proj) },
     { k: 'min', label: 'Our min', n: true, html: x => f1(x.min) },
-    { k: 'dvp', label: 'Opp DvP', n: true, html: x => `<span style="${heatStyle(x.dvp)};padding:1px 4px;border-radius:4px">×${x.dvp.toFixed(2)}</span>` },
+    { k: 'dvp', label: 'Opp DvP', n: true, html: x => x.min == null ? '–' : `<span style="${heatStyle(x.dvp)};padding:1px 4px;border-radius:4px">×${x.dvp.toFixed(2)}</span>` },
     { k: 'pick', label: 'Bet', nosort: true, html: x => `${esc(x.side)} ${x.line} @ $${x.price.toFixed(2)}` },
     { k: 'p_side', label: 'Our chance', n: true, html: x => pct(x.p_side, 0) },
-    { k: 'mkt', label: 'Bookies (no-vig)', n: true, val: x => x.side === 'Over' ? x.mk_over : 1 - x.mk_over, html: x => pct(x.side === 'Over' ? x.mk_over : 1 - x.mk_over, 0) },
+    { k: 'mkt', label: 'Bookies (no-vig)', n: true, val: x => x.mk_over == null ? null : x.side === 'Over' ? x.mk_over : 1 - x.mk_over, html: x => x.mk_over == null ? '–' : pct(x.side === 'Over' ? x.mk_over : 1 - x.mk_over, 0) },
     { k: 'ev', label: 'Value', n: true, title: 'Expected return per $1 at this price', html: x => `<span class="${x.ev > 0 ? 'up' : 'down'}">${sgn(x.ev * 100)}%</span>` },
     { k: 'hit10', label: 'Hit last 10', n: true, val: x => +x.hit10.split('/')[0] / (+x.hit10.split('/')[1] || 1), html: x => esc(x.hit10) },
-    { k: 'strength', label: 'Edge', nosort: true, html: x => sc(x.strength) }];
+    { k: 'strength', label: 'Edge', nosort: true, html: x => sc(x.strength) },
+    { k: 'units', label: 'Stake', n: true, html: x => (x.strength === 'Strong' || x.strength === 'Lean') && x.units != null ? `<b>${unitsTxt(x.units)}</b>` : '' },
+    { k: 'result', label: 'Result', nosort: true, html: x => resChip(x.result) + (x.actual != null && x.result ? ` <span class="small muted">${esc(x.actual)}</span>` : '') }];
   const draw = () => {
     const rows = P.filter(x => filter === 'all' || (filter === 'edges' ? (x.strength === 'Strong' || x.strength === 'Lean') : x.team === filter));
     box._sort = box._sort || { k: 'ev', asc: false };
@@ -722,7 +731,7 @@ async function viewResults() {
   const all = data.picks || [];
   let strength = 'all';
   app.innerHTML = `<h1>Results</h1>
-    <div class="muted">Every edge the site flags (Strong and Lean, team bets and player props) is locked in at tip-off with the last pre-game price, then graded from the final box score. Profit assumes $1 on every bet.</div>
+    <div class="muted">Every edge the site flags (Strong and Lean, team bets and player props) is locked in at tip-off with the last pre-game price, then graded from the final box score. "Profit" assumes $1 on every bet; "Units P/L" is what you'd have made staking the suggested units (1u = 1% of bankroll). Units were added on 2 Dec, so earlier picks only count in the $1 columns.</div>
     <div class="card" id="rrev"></div>
     <div id="rctl" style="margin-top:12px"></div><div class="card" id="rsum"></div>
     <div class="card"><h2>Every pick</h2><div id="rlist"></div></div>`;
@@ -736,14 +745,17 @@ async function viewResults() {
       const L = P.filter(f), G = L.filter(x => ['win', 'loss', 'push'].includes(x.status));
       const w = G.filter(x => x.status === 'win').length, l = G.filter(x => x.status === 'loss').length, pu = G.filter(x => x.status === 'push').length;
       const profit = G.reduce((a, x) => a + (x.profit || 0), 0);
+      const GU = G.filter(x => x.units > 0);
+      const profitU = GU.reduce((a, x) => a + (x.profit_u || 0), 0), stakedU = GU.reduce((a, x) => a + x.units, 0);
       const expW = G.reduce((a, x) => a + (x.our_p || 0), 0);
       const avgP = G.length ? G.reduce((a, x) => a + x.price, 0) / G.length : null;
-      return { name, n: G.length, w, l, pu, open: L.filter(x => x.status === 'open').length, profit, roi: G.length ? profit / G.length : null,
+      return { name, profitU, stakedU, n: G.length, w, l, pu, open: L.filter(x => x.status === 'open').length, profit, roi: G.length ? profit / G.length : null,
         winp: (w + l) ? w / (w + l) : null, expW, avgP, top: !name.startsWith('  ') };
     });
-    $('#rsum').innerHTML = all.length ? `<div class="tbl-wrap"><table><thead><tr><th>Bet type</th><th class="n">Graded</th><th class="n">W-L-P</th><th class="n">Win %</th><th class="n" title="Wins our model expected">Expected wins</th><th class="n">Avg price</th><th class="n">Profit ($1 bets)</th><th class="n">ROI</th><th class="n">Waiting</th></tr></thead><tbody>
+    $('#rsum').innerHTML = all.length ? `<div class="tbl-wrap"><table><thead><tr><th>Bet type</th><th class="n">Graded</th><th class="n">W-L-P</th><th class="n">Win %</th><th class="n" title="Wins our model expected">Expected wins</th><th class="n">Avg price</th><th class="n">Profit ($1 bets)</th><th class="n">ROI</th><th class="n" title="Profit if you staked the suggested units">Units P/L</th><th class="n">Units ROI</th><th class="n">Waiting</th></tr></thead><tbody>
       ${rows.map(r => `<tr class="${r.top ? '' : 'sub'}"><td class="lbl">${r.top ? '<b>' + esc(r.name) + '</b>' : '&nbsp;&nbsp;' + esc(r.name.trim())}</td><td class="n">${r.n}</td><td class="n">${r.w}-${r.l}-${r.pu}</td><td class="n">${r.winp == null ? '–' : pct(r.winp, 0)}</td><td class="n">${r.n ? r.expW.toFixed(1) : '–'}</td><td class="n">${r.avgP ? '$' + r.avgP.toFixed(2) : '–'}</td>
-        <td class="n ${r.profit > 0 ? 'up' : r.profit < 0 ? 'down' : ''}">${r.n ? (r.profit >= 0 ? '+' : '−') + '$' + Math.abs(r.profit).toFixed(2) : '–'}</td><td class="n ${r.roi > 0 ? 'up' : r.roi < 0 ? 'down' : ''}">${r.roi == null ? '–' : sgn(r.roi * 100) + '%'}</td><td class="n">${r.open}</td></tr>`).join('')}
+        <td class="n ${r.profit > 0 ? 'up' : r.profit < 0 ? 'down' : ''}">${r.n ? (r.profit >= 0 ? '+' : '−') + '$' + Math.abs(r.profit).toFixed(2) : '–'}</td><td class="n ${r.roi > 0 ? 'up' : r.roi < 0 ? 'down' : ''}">${r.roi == null ? '–' : sgn(r.roi * 100) + '%'}</td>
+        <td class="n ${r.profitU > 0 ? 'up' : r.profitU < 0 ? 'down' : ''}">${r.stakedU ? sgn(r.profitU) + 'u' : '–'}</td><td class="n">${r.stakedU ? sgn(r.profitU / r.stakedU * 100) + '%' : '–'}</td><td class="n">${r.open}</td></tr>`).join('')}
       </tbody></table></div><p class="note">Win % excludes pushes and voids (player didn't play = stake back). "Expected wins" is what our own probabilities predicted: if actual wins keep falling short of it, the model is overconfident. Give it a few hundred bets before reading much into it.</p>`
       : '<p class="muted">No picks logged yet. Edges are locked in when each game tips off, so the first entries appear after today\'s games start, and results once they finish.</p>';
     const box = $('#rlist');
@@ -756,6 +768,7 @@ async function viewResults() {
       { k: 'market', label: 'Type', ascFirst: true },
       { k: 'strength', label: 'Edge', ascFirst: true, html: x => chip(x.strength === 'Strong' ? 'good' : 'warn', x.strength) },
       { k: 'price', label: 'Price', n: true, html: x => '$' + x.price.toFixed(2) },
+      { k: 'units', label: 'Stake', n: true, html: x => x.units == null ? '–' : unitsTxt(x.units) },
       { k: 'our_p', label: 'Our chance', n: true, html: x => pct(x.our_p, 0) },
       { k: 'actual', label: 'Actual', ascFirst: true, html: x => esc(x.actual || '') },
       { k: 'status', label: 'Result', ascFirst: true, html: res },

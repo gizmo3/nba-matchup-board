@@ -995,3 +995,23 @@ def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, 
             x["strength"] = "Check news"
     out.sort(key=lambda x: (-(x["strength"] == "Strong"), -(x["strength"] == "Lean"), -x["ev"]))
     return out
+
+
+
+# --------------------------------------------------------------------------- unit sizing
+
+def kelly_units(p, p_mkt, price, strength):
+    """Suggested stake in units (1 unit = 1% of your betting bankroll).
+    Our probability is first pulled halfway back toward the bookies' (no-vig) probability, since a
+    simple model overstates its edges; then 1/8 Kelly, rounded to 0.25u. Lean max 1u, Strong max 2.5u."""
+    if not p or not price or price <= 1 or strength not in ("Strong", "Lean"):
+        return 0.0
+    if p_mkt:
+        p = p_mkt + 0.5 * (p - p_mkt)
+    b = price - 1
+    f = (p * b - (1 - p)) / b
+    if f <= 0:
+        return 0.0
+    u = f * 100 / 8
+    cap = 2.5 if strength == "Strong" else 1.0
+    return max(0.25, min(cap, round(u * 4) / 4))
