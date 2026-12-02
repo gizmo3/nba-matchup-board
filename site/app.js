@@ -147,9 +147,19 @@ async function viewGames() {
   if (!curDay || !days[curDay]) curDay = keys.find(k => k >= today) || keys[keys.length - 1];
   app.innerHTML = `<h1>NBA games</h1><div class="muted">Every game in the window, in Sydney time. Click a game for the full breakdown.</div>
     <div class="daytabs">${keys.map(k => `<button data-k="${k}" class="${k === curDay ? 'on' : ''}">${dayLabel(k)} <span class="muted">(${days[k].length})</span></button>`).join('')}</div>
-    <div class="games" id="glist"></div>`;
+    <div id="stakebar"></div><div class="games" id="glist"></div>`;
   app.querySelectorAll('.daytabs button').forEach(b => b.onclick = () => { curDay = b.dataset.k; viewGames(); });
-  const draw = () => { $('#glist').innerHTML = (days[curDay] || []).map(gameCard).join('') || '<p class="muted">No games.</p>'; };
+  const draw = () => {
+    const G = days[curDay] || [];
+    const tot = G.reduce((a, g) => a + ((g.stake || {}).units || 0), 0), nb = G.reduce((a, g) => a + ((g.stake || {}).bets || 0), 0);
+    const st = G.reduce((a, g) => a + ((g.stake || {}).strong_units || 0), 0);
+    const sk = S.meta.staking || {};
+    const banner = tot ? `<div class="card small"><b>Suggested stakes for this day:</b> ${+tot.toFixed(2)}u across ${nb} bets (strong edges only: ${+st.toFixed(2)}u). 1u = 1% of your bankroll.
+      ${tot > 20 ? ` ${chip('warn', 'High exposure')} That's ${tot.toFixed(0)}% of your bankroll on one day. Results across one night are linked (same games, same model), so consider betting only the Strong edges or scaling every stake down to keep the day under ~20u.` : ''}
+      <div class="muted">Max stake per bet: <b>${sk.max_units || 2.5}u</b>${sk.proven ? ' (model has proven itself on the results log: 5u unlocked)' : ` while the model proves itself. 5u unlocks after ${sk.need || 300} graded staked bets with a positive units ROI and wins at or above what the model expected (${sk.n || 0}/${sk.need || 300} so far).`}</div></div>` : '';
+    $('#glist').innerHTML = (G.map(gameCard).join('') || '<p class="muted">No games.</p>');
+    $('#stakebar').innerHTML = banner;
+  };
   draw();
   const liveish = games.filter(g => g.state === 'in' || (g.state === 'pre' && new Date(g.date) - Date.now() < 3 * 36e5));
   if (liveish.length) {
@@ -278,7 +288,7 @@ function renderEdge(el, g, A, H) {
       ${e.bets.map(b => `<tr><td><b>${esc(b.pick)}</b></td><td>${esc(b.market)}</td><td>${esc(b.ours)}</td><td>${esc(b.gap_txt)}</td><td class="n">${pct(b.prob, 0)}</td><td>${chip(b.strength === 'Strong' ? 'good' : 'warn', b.strength)}</td><td class="n">${b.price ? '$' + b.price.toFixed(2) : '–'}</td><td class="n"><b>${b.units == null ? '–' : unitsTxt(b.units)}</b></td><td>${resChip(b.result)} <span class="small muted">${esc(b.actual || '')}</span></td></tr>`).join('')}</tbody></table></div>`;
   }
   if (e.locked) h = `<p class="small"><b>Locked at tip-off.</b> The bookies' pre-game lines disappear once a game starts, so these are the edges and prices we had just before tip, with results once the game is graded.</p>` + h;
-  h += `<p class="note"><b>Stake:</b> suggested bet size in units, where <b>1 unit = 1% of your betting bankroll</b> (e.g. $1,000 bankroll → 1u = $10). Worked out with 1/8 Kelly after pulling our probability halfway back toward the bookies', because a simple model overstates its edges. Leans max 1u, Strong max 2.5u; "pass" = not worth a bet at this price.</p>`;
+  h += `<p class="note"><b>Stake:</b> suggested bet size in units, where <b>1 unit = 1% of your betting bankroll</b> (e.g. $1,000 bankroll → 1u = $10). Worked out with ¼ Kelly after pulling our probability halfway back toward the bookies', because a simple model overstates its edges. Leans max 0.5u. Strong max ${S.meta.staking?.max_units || 2.5}u${S.meta.staking?.proven ? '' : ', rising to 5u once the model has proven itself on the Results page (300+ graded bets, positive ROI, wins at or above expectation)'}. "Pass" = not worth a bet at this price.</p>`;
   h += `<p class="note"><b>How to read this:</b> "Our line" is this site's own estimate of the score, built from team ratings, pace, home court, rest and injuries. It ignores the bookies. An <b>edge</b> is only shown when our line differs from the bookies' by enough to matter (2+ pts on the line, 4+ pts on the total, or 4%+ on win chance). Lean = just over that; Strong = about double. It's a simple ratings model, not the full simulation, so treat an edge as a lead to check (late injuries, lineups) rather than a sure thing.</p>`;
   el.innerHTML = h;
 }

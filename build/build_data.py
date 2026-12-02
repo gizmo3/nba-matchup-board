@@ -327,6 +327,8 @@ def main():
 
     # ---------------- per-game payloads
     RESULTS_LOG = R.load_log(ROOT)
+    PROVEN = C.proven_status(RESULTS_LOG)
+    MAXU = PROVEN["max_units"]
     os.makedirs(os.path.join(OUT, "games"), exist_ok=True)
     index = []
     snapshots = {}
@@ -364,10 +366,10 @@ def main():
                 b["price"] = round(lp[1], 3) if lp else None
                 dv = C.devig(close.get("hml"), close.get("aml"))
                 p_mkt = (dv["home"] if b["side"] == teams[h]["abbr"] else dv["away"]) if (b["key"] == "ml" and dv) else 0.5
-                b["units"] = C.kelly_units(b["prob"], p_mkt, b["price"], b["strength"]) if lp else 0.0
+                b["units"] = C.kelly_units(b["prob"], p_mkt, b["price"], b["strength"], MAXU) if lp else 0.0
             for x in pprops:
                 x["units"] = C.kelly_units(x["p_side"], x["mk_over"] if x["side"] == "Over" else 1 - x["mk_over"],
-                                           x["price"], x["strength"])
+                                           x["price"], x["strength"], MAXU)
             edge["players"] = [x for x in pprops if x["strength"] == "Strong"][:3]
             frozen_path = os.path.join(CACHE, "frozen", f"{gid}.json")
             if g["state"] == "pre":
@@ -433,7 +435,13 @@ def main():
                     "net": (ab.get("season") or {}).get("net"), "chips": chips(ab, hb),
                     "lineup": (ab.get("lineup") or {}).get("status")},
                 "proj": (proj or {}).get("main"), "flags": short_flags(mkt), "mm": top_mm[:3], "edge": edge,
-                "odds": (g.get("odds") or {}).get("close")})
+                "odds": (g.get("odds") or {}).get("close"),
+                "stake": {"units": round(sum(b.get("units") or 0 for b in edge.get("bets", []))
+                                         + sum(x.get("units") or 0 for x in pprops if x.get("strength") in ("Strong", "Lean")), 2),
+                          "bets": sum(1 for b in edge.get("bets", []) if b.get("units"))
+                                  + sum(1 for x in pprops if x.get("strength") in ("Strong", "Lean") and x.get("units")),
+                          "strong_units": round(sum(b.get("units") or 0 for b in edge.get("bets", []) if b["strength"] == "Strong")
+                                                + sum(x.get("units") or 0 for x in pprops if x.get("strength") == "Strong"), 2)}})
         except Exception:  # noqa: BLE001
             WARN.append(f"game {gid}: {traceback.format_exc(limit=3)}")
 
@@ -465,7 +473,7 @@ def main():
     meta = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(), "season": season,
             "season_label": f"{season - 1}-{str(season)[2:]}", "box_scores": len(boxes),
             "games_listed": len(index), "build_seconds": round(time.time() - t0, 1),
-            "metrics": league["metrics"], "lg": league["lg"], "warnings": WARN[:50]}
+            "metrics": league["metrics"], "lg": league["lg"], "warnings": WARN[:50], "staking": PROVEN}
     jdump(os.path.join(OUT, "meta.json"), meta)
     stamp_assets()
     log(f"done in {time.time() - t0:.1f}s; {len(index)} games; {len(WARN)} warnings")

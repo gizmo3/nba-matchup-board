@@ -1000,10 +1000,15 @@ def player_props(props, players_by_id, opp_of, dvp, team_pace, game_pace, prow, 
 
 # --------------------------------------------------------------------------- unit sizing
 
-def kelly_units(p, p_mkt, price, strength):
-    """Suggested stake in units (1 unit = 1% of your betting bankroll).
+MAX_UNITS_PROVEN = 5.0
+MAX_UNITS_UNPROVEN = 2.5
+
+
+def kelly_units(p, p_mkt, price, strength, max_units=MAX_UNITS_UNPROVEN):
+    """Suggested stake in units (1 unit = 1% of your betting bankroll), on a 0.25-5u scale.
     Our probability is first pulled halfway back toward the bookies' (no-vig) probability, since a
-    simple model overstates its edges; then 1/8 Kelly, rounded to 0.25u. Lean max 1u, Strong max 2.5u."""
+    simple model overstates its edges; then 1/4 Kelly, rounded to 0.25u.
+    Lean max 0.5u. Strong max 2.5u until the model has proven itself on the results log, then 5u."""
     if not p or not price or price <= 1 or strength not in ("Strong", "Lean"):
         return 0.0
     if p_mkt:
@@ -1012,6 +1017,21 @@ def kelly_units(p, p_mkt, price, strength):
     f = (p * b - (1 - p)) / b
     if f <= 0:
         return 0.0
-    u = f * 100 / 8
-    cap = 2.5 if strength == "Strong" else 1.0
+    u = f * 100 / 4
+    cap = max_units if strength == "Strong" else 0.5
     return max(0.25, min(cap, round(u * 4) / 4))
+
+
+def proven_status(log, need=300):
+    """Has the model earned bigger stakes? Needs `need` graded staked bets, positive units ROI and
+    actual wins >= 95% of the wins our own probabilities expected."""
+    g = [e for e in log if e.get("units") and e.get("status") in ("win", "loss", "push")]
+    n = len(g)
+    staked = sum(e["units"] for e in g)
+    pl = sum(e.get("profit_u") or 0 for e in g)
+    wins = sum(1 for e in g if e["status"] == "win")
+    exp_w = sum(e.get("our_p") or 0 for e in g)
+    roi = pl / staked if staked else 0.0
+    ok = n >= need and roi > 0 and (exp_w == 0 or wins >= 0.95 * exp_w)
+    return {"proven": ok, "n": n, "need": need, "roi": round(roi, 4), "wins": wins, "exp_wins": round(exp_w, 1),
+            "max_units": MAX_UNITS_PROVEN if ok else MAX_UNITS_UNPROVEN}
