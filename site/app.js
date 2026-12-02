@@ -402,6 +402,13 @@ function renderBuild(el, g, A, H) {
   const items = [];
   [a, h].forEach(t => P.adj[t].forEach(x => items.push({ t, ...x })));
   items.forEach(x => { rows += `<tr><td class="lbl">${esc(x.label)} <span class="muted small">${esc(x.why)}</span></td><td class="n">${x.t === a ? sgn(x.pts) : ''}</td><td class="n">${x.t === h ? sgn(x.pts) : ''}</td></tr>`; });
+  if (P.lineup) {
+    rows += `<tr><td class="lbl">Tonight's lineup vs usual rotation <span class="muted small">effect on this team's own score (its offence + the other team's defence)</span></td><td class="n">${sgn(P.lineup[a]?.pts)}</td><td class="n">${sgn(P.lineup[h]?.pts)}</td></tr>`;
+    [a, h].forEach(t => (P.lineup[t]?.players || []).forEach(x => {
+      const what = x.ds <= -0.2 && x.ds * 48 <= -8 ? 'out / fewer minutes' : x.ds < 0 ? 'fewer minutes' : 'more minutes / back';
+      rows += `<tr class="sub"><td class="lbl">&nbsp;&nbsp;${esc(x.name)} <span class="small">(effect on the margin)</span>: ${what} (${x.ds > 0 ? '+' : ''}${(x.ds * 48).toFixed(0)} min vs usual; impact ${sgn(x.impact)} per 48)</td><td class="n">${t === a ? sgn(x.pts) : ''}</td><td class="n">${t === h ? sgn(x.pts) : ''}</td></tr>`;
+    }));
+  }
   const qi = [];
   [a, h].forEach(t => (P.q_adj[t] || []).forEach(x => qi.push({ t, ...x })));
   qi.forEach(x => { rows += `<tr class="sub"><td class="lbl">If out: ${esc(x.label)} <span class="small">${esc(x.why)}</span></td><td class="n">${x.t === a ? sgn(x.pts) : ''}</td><td class="n">${x.t === h ? sgn(x.pts) : ''}</td></tr>`; });
@@ -411,7 +418,7 @@ function renderBuild(el, g, A, H) {
   }
   rows += tr('<b>Projected points</b>', `<b>${P.main.away_pts}</b>`, `<b>${P.main.home_pts}</b>`);
   el.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th></th><th class="n"><span class="dot away"></span>${esc(A.abbr)}</th><th class="n"><span class="dot home"></span>${esc(H.abbr)}</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="note">Base = game pace × (team ORtg × opponent DRtg ÷ league ORtg) ÷ 100, ratings regressed ${'30% (≤20 games) / 15%'} toward league average. Injury adjustment ≈ 0.15 × (PPG − 5), capped at 4, scaled by the share of games the player has played (if he has missed most games, the ratings already reflect it). Total adjustments capped at ±7 per team.</p>`;
+  <p class="note">Base = game pace × (team ORtg × opponent DRtg ÷ league ORtg) ÷ 100, ratings regressed 45% (≤20 games) / 22.5% toward league average. <b>Lineup:</b> every player has an impact rating (points per 48 minutes vs an average player, from his on/off plus-minus blended with a box-score model fitted on this season). The team's points move by each player's impact × the change in his minutes vs his usual share: a missing star costs his full share, a returning one adds it. Backtested on this season, half weight predicted best. Schedule adjustments capped at ±7, lineup at ±8 per team.</p>`;
 }
 
 function statusChip(st) {

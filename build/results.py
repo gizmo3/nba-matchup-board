@@ -59,6 +59,8 @@ def snapshot(g, teams, edge, props, proj=None):
     close = ((g.get("odds") or {}).get("close")) or {}
     picks = []
     for b in (edge or {}).get("bets", []):
+        if b.get("strength") not in ("Strong", "Lean"):
+            continue
         lp = bet_price(b, close, h)
         if not lp:
             continue

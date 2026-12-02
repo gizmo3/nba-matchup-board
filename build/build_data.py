@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compute as C  # noqa: E402
 import results as R  # noqa: E402
 import learn as LRN  # noqa: E402
+import impact as IMP  # noqa: E402
 import sources as S  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -325,6 +326,31 @@ def main():
                             "away": teams[g["away"]]["abbr"], "hs": g["hs"], "as": g["as"]})
         return out
 
+    # ---------------- player impact ratings (on/off + box model)
+    P_IMP, TEAM_MIN, TEAM_GAMES = IMP.player_seasons(boxes)
+    IMPACTS = IMP.fit_impacts(P_IMP)
+    log("player impact ratings:", len(IMPACTS))
+
+    def lineup_for_proj(tid, blk, l5ids):
+        names = {p["id"]: p["name"] for p in blk["players"]}
+        mins = C.project_minutes(blk, l5ids, prow)
+        o, d, items = IMP.lineup_adjustment(tid, mins, IMPACTS, TEAM_MIN, TEAM_GAMES)
+        # scenario where every questionable player sits
+        qids = [p["id"] for p in blk["players"] if p.get("inj") and C.inj_class(p["inj"]["status"]) == "q"]
+        q_items = []
+        if qids:
+            blk_q = {**blk, "players": [({**p, "inj": {**p["inj"], "status": "Out"}} if p["id"] in qids else p)
+                                        for p in blk["players"]]}
+            mq = C.project_minutes(blk_q, l5ids, prow)
+            oq, dq, _ = IMP.lineup_adjustment(tid, mq, IMPACTS, TEAM_MIN, TEAM_GAMES)
+            q_items = [{"label": f"{names.get(i, i)} sits", "pts": round(C.LINEUP_WEIGHT * ((oq - o)), 2),
+                        "why": f"impact {IMPACTS.get(i, {}).get('impact', 0):+.1f} per 48"} for i in qids if i in IMPACTS]
+        else:
+            oq, dq = o, d
+        pl = [{"name": names.get(x["id"], x["id"]), "ds": x["ds"], "pts": round(C.LINEUP_WEIGHT * x["pts"], 2),
+               "impact": IMPACTS.get(x["id"], {}).get("impact")} for x in items if abs(x["pts"]) >= 0.2]
+        return {"main": (o, d, pl), "q": (oq, dq, pl), "q_items": q_items}
+
     # ---------------- per-game payloads
     RESULTS_LOG = R.load_log(ROOT)
     PROVEN = C.proven_status(RESULTS_LOG)
@@ -341,8 +367,9 @@ def main():
             proj = mkt = None
             mm = {}
             if h in M and a in M:
-                proj = C.projection(h, a, M, lg, {h: hb["spot"], a: ab["spot"]},
-                                    {h: hb["injuries"], a: ab["injuries"]}, g["neutral"], teams)
+                l5ids = lambda t: {x["gid"] for x in rows.get(t, [])[-5:]}
+                lineup = {h: lineup_for_proj(h, hb, l5ids(h)), a: lineup_for_proj(a, ab, l5ids(a))}
+                proj = C.projection(h, a, M, lg, {h: hb["spot"], a: ab["spot"]}, lineup, g["neutral"], teams)
                 proj = C.apply_team_cal(proj, g.get("odds"), CAL)
                 mkt = C.market_compare(proj, g.get("odds"))
                 mm = {h: C.mismatches(h, a, M, lg, RK), a: C.mismatches(a, h, M, lg, RK)}

@@ -577,10 +577,18 @@ def devig(h_ml, a_ml):
     return {"home": ih / (ih + ia), "away": ia / (ih + ia), "overround": ih + ia - 1, "dec_home": dh, "dec_away": da}
 
 
-def projection(home, away, M, lg, spots, inj, neutral, teams):
+LINEUP_WEIGHT = 0.5   # backtested: full player-impact swings overreact; half strength fits best
+HOME_COURT = 1.0      # per side (2.0 total), backtested on this season
+LINEUP_CAP = 8.0
+
+
+def projection(home, away, M, lg, spots, lineup, neutral, teams):
+    """Expected points. lineup = {team: {"main": (off, def, items), "q": (off, def, items)}} from
+    impact.lineup_adjustment: how tonight's players differ from the team's usual rotation, in points
+    per 48 minutes (offence added to its own score, defence taken off the opponent's)."""
     def reg(t, k):
         m = M[t]
-        w = 0.30 if m["gp"] <= 20 else 0.15
+        w = 0.45 if m["gp"] <= 20 else 0.225
         return m[k] * (1 - w) + lg[k]["avg"] * w
     ph, pa = reg(home, "pace"), reg(away, "pace")
     pace = ph * pa / lg["pace"]["avg"]
@@ -589,8 +597,8 @@ def projection(home, away, M, lg, spots, inj, neutral, teams):
     base = {home: pace * (oh * da / lg_ortg) / 100, away: pace * (oa * dh / lg_ortg) / 100}
     adj = {home: [], away: []}
     if not neutral:
-        adj[home].append({"label": "Home court", "pts": 1.25, "why": "Skill B3: +1.25 home"})
-        adj[away].append({"label": "Road", "pts": -1.25, "why": "Skill B3: -1.25 away"})
+        adj[home].append({"label": "Home court", "pts": HOME_COURT, "why": "+1.0 home (backtested)"})
+        adj[away].append({"label": "Road", "pts": -HOME_COURT, "why": "-1.0 away (backtested)"})
     for t in (home, away):
         sp = spots.get(t) or {}
         if sp.get("b2b_second"):
@@ -600,40 +608,35 @@ def projection(home, away, M, lg, spots, inj, neutral, teams):
                            "why": "Skill B3: end of long road trip -0.5"})
         if sp.get("altitude"):
             adj[t].append({"label": "Altitude (visiting DEN/UTA)", "pts": -0.3, "why": "Small altitude tax"})
-    q_adj = {home: [], away: []}
-    stars_out = {home: 0, away: 0}
-    for t in (home, away):
-        for p in inj.get(t, []):
-            if not p.get("impact"):
-                continue
-            item = {"label": f"{p['name']} {p['status']}", "pts": round(p["impact"], 2),
-                    "why": f"{p['ppg']:.1f} ppg, played {p['gp']}/{M[t]['gp']} games"}
-            if p["cls"] == "out":
-                adj[t].append(item)
-                if p["ppg"] >= 20:
-                    stars_out[t] += 1
-            elif p["cls"] == "q":
-                q_adj[t].append(item)
+    other = {home: away, away: home}
 
-    def total(t, extra=()):
-        s = sum(a["pts"] for a in adj[t]) + sum(a["pts"] for a in extra)
-        cap = 7 if stars_out[t] < 2 else 12
-        return max(-cap, min(cap, s))
+    def lineup_pts(t, scen):
+        lu = (lineup or {}).get(t) or {}
+        lo = lu.get(scen) or lu.get("main")
+        lopp = ((lineup or {}).get(other[t]) or {}).get(scen) or ((lineup or {}).get(other[t]) or {}).get("main")
+        o = lo[0] if lo else 0.0
+        d_opp = lopp[1] if lopp else 0.0
+        return max(-LINEUP_CAP, min(LINEUP_CAP, LINEUP_WEIGHT * (o - d_opp)))
+    players = {t: ((lineup or {}).get(t) or {}).get("main", (0, 0, []))[2] for t in (home, away)}
+    q_items = {t: ((lineup or {}).get(t) or {}).get("q_items", []) for t in (home, away)}
     res = {}
-    for scen, use_q in (("main", False), ("q_out", True)):
-        hp = base[home] + total(home, q_adj[home] if use_q else ())
-        ap = base[away] + total(away, q_adj[away] if use_q else ())
-        margin = hp - ap
+    for scen in ("main", "q"):
+        pts = {}
+        for t in (home, away):
+            pts[t] = base[t] + max(-7, min(7, sum(a["pts"] for a in adj[t]))) + lineup_pts(t, scen)
+        margin = pts[home] - pts[away]
         p_home = phi(margin / MARGIN_SD)
-        res[scen] = {"home_pts": r(hp, 1), "away_pts": r(ap, 1), "total": r(hp + ap, 1),
-                     "home_spread": r(-margin, 1), "p_home": r(p_home, 3),
-                     "fair_home": r(1 / p_home, 2) if p_home > 0.01 else None,
-                     "fair_away": r(1 / (1 - p_home), 2) if p_home < 0.99 else None}
+        res["main" if scen == "main" else "q_out"] = {
+            "home_pts": r(pts[home], 1), "away_pts": r(pts[away], 1), "total": r(pts[home] + pts[away], 1),
+            "home_spread": r(-margin, 1), "p_home": r(p_home, 3),
+            "fair_home": r(1 / p_home, 2) if p_home > 0.01 else None,
+            "fair_away": r(1 / (1 - p_home), 2) if p_home < 0.99 else None}
     return {"pace": r(pace, 1), "pace_inputs": {home: r(ph, 1), away: r(pa, 1), "lg": r(lg["pace"]["avg"], 1)},
             "ratings": {home: {"ortg": r(oh, 1), "drtg": r(dh, 1)}, away: {"ortg": r(oa, 1), "drtg": r(da, 1)},
                         "lg_ortg": r(lg_ortg, 1)},
             "base": {home: r(base[home], 1), away: r(base[away], 1)},
-            "adj": adj, "q_adj": q_adj, "has_q": bool(q_adj[home] or q_adj[away]), **res}
+            "adj": adj, "lineup": {t: {"pts": r(lineup_pts(t, "main"), 2), "players": players[t][:8]} for t in (home, away)},
+            "q_adj": q_items, "has_q": bool(q_items[home] or q_items[away]), **res}
 
 
 def apply_team_cal(proj, odds, cal):
@@ -726,7 +729,7 @@ def _scenario_bets(sc, mkt, home, away):
             ours = f"{home} {sc['home_spread']:+.1f}" if sc["home_spread"] <= 0 else f"{away} {-sc['home_spread']:+.1f}"
             bets.append({"market": "Line", "pick": pick, "ours": ours, "gap": round(abs(d), 1),
                          "gap_txt": f"{abs(d):.1f} pts", "prob": round(p, 3),
-                         "strength": "Strong" if abs(d) >= 4 else "Lean", "key": "spread",
+                         "strength": "Check news" if abs(d) >= 6 else "Strong" if abs(d) >= 4 else "Lean", "key": "spread",
                          "side": home if d < 0 else away})
     tot = mkt.get("total")
     if tot:
@@ -736,9 +739,10 @@ def _scenario_bets(sc, mkt, home, away):
             bets.append({"market": "Total", "pick": f"{'Over' if d > 0 else 'Under'} {tot:g}",
                          "ours": f"{sc['total']:.1f}", "gap": round(abs(d), 1), "gap_txt": f"{abs(d):.1f} pts",
                          "prob": round(p_over if d > 0 else 1 - p_over, 3),
-                         "strength": "Strong" if abs(d) >= 7 else "Lean", "key": "total",
+                         "strength": "Check news" if abs(d) >= 12 else "Strong" if abs(d) >= 7 else "Lean", "key": "total",
                          "side": "Over" if d > 0 else "Under"})
     dv = devig(mkt.get("hml"), mkt.get("aml"))
+    big_gap = sp is not None and abs(sc["home_spread"] - sp) >= 6
     if dv:
         d = sc["p_home"] - dv["home"]
         if abs(d) >= 0.04:
@@ -748,7 +752,7 @@ def _scenario_bets(sc, mkt, home, away):
             bets.append({"market": "Head to head", "pick": f"{home if home_side else away} @ ${price:.2f}",
                          "ours": f"{p * 100:.0f}% (fair ${1 / p:.2f})",
                          "gap": round(abs(d) * 100, 1), "gap_txt": f"{abs(d) * 100:.0f}% more likely than the price says",
-                         "prob": round(p, 3), "strength": "Strong" if abs(d) >= 0.08 else "Lean", "key": "ml",
+                         "prob": round(p, 3), "strength": "Check news" if big_gap else "Strong" if abs(d) >= 0.08 else "Lean", "key": "ml",
                          "side": home if home_side else away})
     return bets
 
@@ -758,15 +762,18 @@ def edge_verdict(proj, mkt, home, away, q_names):
         return {"headline": "Not enough games played to rate this one.", "bets": [], "has_edge": False}
     if not mkt or (mkt.get("spread") is None and not mkt.get("total")):
         return {"headline": "No bookie prices yet, so no edge can be measured.", "bets": [], "has_edge": False}
-    bets = _scenario_bets(proj["main"], mkt, home, away)
-    out = {"bets": bets, "has_edge": bool(bets)}
+    allb = _scenario_bets(proj["main"], mkt, home, away)
+    bets = [b for b in allb if b["strength"] in ("Strong", "Lean")]
+    out = {"bets": bets, "has_edge": bool(bets), "news": [b for b in allb if b["strength"] == "Check news"]}
     if bets:
         best = max(bets, key=lambda b: (b["strength"] == "Strong", b["gap"] / (4 if b["key"] == "total" else 2 if b["key"] == "spread" else 4)))
         out["headline"] = f"{best['strength']}: {best['pick']}" + (f" (+{len(bets) - 1} more)" if len(bets) > 1 else "")
+    elif out["news"]:
+        out["headline"] = "No bet: our line is far from the bookies', which usually means news we don't have."
     else:
         out["headline"] = "No edge: our numbers agree with the bookies."
     if proj.get("has_q") and q_names:
-        alt = _scenario_bets(proj["q_out"], mkt, home, away)
+        alt = [b for b in _scenario_bets(proj["q_out"], mkt, home, away) if b["strength"] in ("Strong", "Lean")]
         a = {(b["key"], b["side"]) for b in bets}
         b2 = {(b["key"], b["side"]) for b in alt}
         if a != b2:
