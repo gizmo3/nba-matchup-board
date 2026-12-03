@@ -8406,8 +8406,12 @@
   "away": "MIN",
   "home_id": "12",
   "away_id": "16",
-  "status": "open",
-  "locked": "2026-12-03T03:43:54.704158+00:00"
+  "status": "win",
+  "locked": "2026-12-03T03:43:54.704158+00:00",
+  "profit": 0.588,
+  "actual": "final 124-122 (away-home)",
+  "graded": "2026-12-03T06:14:10.160440+00:00",
+  "profit_u": 1.176
  },
  {
   "uid": "401910084:spread:MIN",
@@ -8427,7 +8431,11 @@
   "away": "MIN",
   "home_id": "12",
   "away_id": "16",
-  "status": "open",
-  "locked": "2026-12-03T03:43:54.704158+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T03:43:54.704158+00:00",
+  "profit": -1.0,
+  "actual": "MIN by 2",
+  "graded": "2026-12-03T06:14:10.160440+00:00",
+  "profit_u": -1.25
  }
 ]
