@@ -7336,8 +7336,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "final 104-96 (away-home)",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -2.0
  },
  {
   "uid": "401910079:prop:4066320:reb:Under",
@@ -7361,8 +7365,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 1.24,
+  "actual": "2",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.62
  },
  {
   "uid": "401910079:prop:4277847:tpm:Under",
@@ -7386,8 +7394,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 1.3,
+  "actual": "0",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.65
  },
  {
   "uid": "401910079:prop:4432165:pra:Under",
@@ -7411,8 +7423,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.95,
+  "actual": "11",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.475
  },
  {
   "uid": "401910079:prop:4432165:pts:Under",
@@ -7436,8 +7452,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.92,
+  "actual": "4",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.46
  },
  {
   "uid": "401910079:prop:6442:pts:Under",
@@ -7461,8 +7481,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.84,
+  "actual": "15",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.42
  },
  {
   "uid": "401910079:prop:6442:tpm:Under",
@@ -7486,8 +7510,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 1.32,
+  "actual": "0",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.66
  },
  {
   "uid": "401910079:spread:DAL",
@@ -7507,8 +7535,12 @@
   "away": "ORL",
   "home_id": "6",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "DAL lost by 8",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910080:prop:5105623:reb:Under",
@@ -7557,8 +7589,12 @@
   "away": "LAL",
   "home_id": "3",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "final 129-123 (away-home)",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910081:prop:4066457:ast:Under",
@@ -7582,8 +7618,12 @@
   "away": "LAL",
   "home_id": "3",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 1.04,
+  "actual": "4",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.26
  },
  {
   "uid": "401910081:prop:4395628:pra:Under",
@@ -7607,8 +7647,12 @@
   "away": "LAL",
   "home_id": "3",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.93,
+  "actual": "28",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.465
  },
  {
   "uid": "401910081:prop:4395628:pts:Under",
@@ -7632,8 +7676,12 @@
   "away": "LAL",
   "home_id": "3",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.94,
+  "actual": "18",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.47
  },
  {
   "uid": "401910081:spread:NO",
@@ -7653,8 +7701,12 @@
   "away": "LAL",
   "home_id": "3",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.893,
+  "actual": "NO lost by 6",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.447
  },
  {
   "uid": "401910082:ml:BKN",
@@ -7674,8 +7726,12 @@
   "away": "BKN",
   "home_id": "25",
   "away_id": "17",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 4.27,
+  "actual": "final 119-111 (away-home)",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 2.135
  },
  {
   "uid": "401910082:prop:4278104:pra:Under",
@@ -7699,8 +7755,12 @@
   "away": "BKN",
   "home_id": "25",
   "away_id": "17",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "44",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910082:prop:4278104:pts:Under",
@@ -7724,8 +7784,12 @@
   "away": "BKN",
   "home_id": "25",
   "away_id": "17",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "35",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910082:prop:5101761:pra:Under",
@@ -7749,8 +7813,12 @@
   "away": "BKN",
   "home_id": "25",
   "away_id": "17",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "33",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910082:spread:BKN",
@@ -7770,8 +7838,12 @@
   "away": "BKN",
   "home_id": "25",
   "away_id": "17",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.893,
+  "actual": "BKN by 8",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.447
  },
  {
   "uid": "401910085:prop:4017837:pts:Under",
@@ -8110,8 +8182,12 @@
   "away": "TOR",
   "home_id": "24",
   "away_id": "28",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "2",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910088:prop:4432241:reb:Over",
@@ -8135,8 +8211,12 @@
   "away": "TOR",
   "home_id": "24",
   "away_id": "28",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "loss",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": -1.0,
+  "actual": "1",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910088:total:Over",
@@ -8156,8 +8236,12 @@
   "away": "TOR",
   "home_id": "24",
   "away_id": "28",
-  "status": "open",
-  "locked": "2026-12-03T01:13:27.078685+00:00"
+  "status": "win",
+  "locked": "2026-12-03T01:13:27.078685+00:00",
+  "profit": 0.909,
+  "actual": "229 pts",
+  "graded": "2026-12-03T03:43:54.704158+00:00",
+  "profit_u": 0.455
  },
  {
   "uid": "401910083:prop:4594327:ast:Under",
@@ -8283,5 +8367,47 @@
   "away_id": "23",
   "status": "open",
   "locked": "2026-12-03T02:13:42.672595+00:00"
+ },
+ {
+  "uid": "401910084:ml:MIN",
+  "kind": "team",
+  "market": "Head to head",
+  "key": "ml",
+  "side": "MIN",
+  "line": null,
+  "price": 1.588,
+  "our_p": 0.713,
+  "strength": "Strong",
+  "units": 2.0,
+  "pick": "MIN to win",
+  "gid": "401910084",
+  "date": "2026-12-03T03:30Z",
+  "home": "LAC",
+  "away": "MIN",
+  "home_id": "12",
+  "away_id": "16",
+  "status": "open",
+  "locked": "2026-12-03T03:43:54.704158+00:00"
+ },
+ {
+  "uid": "401910084:spread:MIN",
+  "kind": "team",
+  "market": "Line",
+  "key": "spread",
+  "side": "MIN",
+  "line": -3.5,
+  "price": 1.87,
+  "our_p": 0.619,
+  "strength": "Strong",
+  "units": 1.25,
+  "pick": "MIN -3.5",
+  "gid": "401910084",
+  "date": "2026-12-03T03:30Z",
+  "home": "LAC",
+  "away": "MIN",
+  "home_id": "12",
+  "away_id": "16",
+  "status": "open",
+  "locked": "2026-12-03T03:43:54.704158+00:00"
  }
 ]
