@@ -8456,8 +8456,12 @@
   "away": "WSH",
   "home_id": "14",
   "away_id": "27",
-  "status": "open",
-  "locked": "2026-12-04T00:50:43.440648+00:00"
+  "status": "loss",
+  "locked": "2026-12-04T00:50:43.440648+00:00",
+  "profit": -1.0,
+  "actual": "final 121-125 (away-home)",
+  "graded": "2026-12-04T03:20:58.642147+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910086:spread:WSH",
@@ -8477,8 +8481,12 @@
   "away": "WSH",
   "home_id": "14",
   "away_id": "27",
-  "status": "open",
-  "locked": "2026-12-04T00:50:43.440648+00:00"
+  "status": "win",
+  "locked": "2026-12-04T00:50:43.440648+00:00",
+  "profit": 0.87,
+  "actual": "WSH lost by 4",
+  "graded": "2026-12-04T03:20:58.642147+00:00",
+  "profit_u": 0.435
  },
  {
   "uid": "401910087:ml:CHI",
@@ -8521,5 +8529,47 @@
   "away_id": "5",
   "status": "open",
   "locked": "2026-12-04T01:20:44.510748+00:00"
+ },
+ {
+  "uid": "401910089:ml:UTAH",
+  "kind": "team",
+  "market": "Head to head",
+  "key": "ml",
+  "side": "UTAH",
+  "line": null,
+  "price": 4.31,
+  "our_p": 0.267,
+  "strength": "Lean",
+  "units": 0.5,
+  "pick": "UTAH to win",
+  "gid": "401910089",
+  "date": "2026-12-04T03:00Z",
+  "home": "POR",
+  "away": "UTAH",
+  "home_id": "22",
+  "away_id": "26",
+  "status": "open",
+  "locked": "2026-12-04T03:20:58.642147+00:00"
+ },
+ {
+  "uid": "401910089:spread:UTAH",
+  "kind": "team",
+  "market": "Line",
+  "key": "spread",
+  "side": "UTAH",
+  "line": 10.5,
+  "price": 1.926,
+  "our_p": 0.562,
+  "strength": "Lean",
+  "units": 0.5,
+  "pick": "UTAH +10.5",
+  "gid": "401910089",
+  "date": "2026-12-04T03:00Z",
+  "home": "POR",
+  "away": "UTAH",
+  "home_id": "22",
+  "away_id": "26",
+  "status": "open",
+  "locked": "2026-12-04T03:20:58.642147+00:00"
  }
 ]

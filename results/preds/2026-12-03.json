@@ -11,7 +11,10 @@
    "margin": 7.0,
    "proj_pace": 101.8,
    "mkt_spread": -10.5,
-   "mkt_total": 231.5
+   "mkt_total": 231.5,
+   "act_home": 125,
+   "act_away": 121,
+   "act_pace": 108.3
   },
   "props": [
    {
@@ -25,7 +28,9 @@
     "min": 28.4,
     "p_over_raw": 0.2503,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 45.0,
+    "act_min": 34.0
    },
    {
     "id": "3032977",
@@ -38,7 +43,9 @@
     "min": 28.4,
     "p_over_raw": 0.2834,
     "mk_over": 0.511,
-    "strength": null
+    "strength": null,
+    "act": 29.0,
+    "act_min": 34.0
    },
    {
     "id": "5238230",
@@ -51,7 +58,9 @@
     "min": 22.1,
     "p_over_raw": 0.6464,
     "mk_over": 0.47,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 22.0,
+    "act_min": 24.0
    },
    {
     "id": "3032977",
@@ -64,7 +73,9 @@
     "min": 28.4,
     "p_over_raw": 0.3372,
     "mk_over": 0.521,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 34.0
    },
    {
     "id": "5142718",
@@ -77,7 +88,9 @@
     "min": 30.9,
     "p_over_raw": 0.3458,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 35.0
    },
    {
     "id": "4278053",
@@ -90,7 +103,9 @@
     "min": 31.7,
     "p_over_raw": 0.4255,
     "mk_over": 0.576,
-    "strength": null
+    "strength": null,
+    "act": 2,
+    "act_min": 37.0
    },
    {
     "id": "5238230",
@@ -103,7 +118,9 @@
     "min": 22.1,
     "p_over_raw": 0.4622,
     "mk_over": 0.354,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 6,
+    "act_min": 24.0
    },
    {
     "id": "3032977",
@@ -116,7 +133,9 @@
     "min": 28.4,
     "p_over_raw": 0.3405,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 13.0,
+    "act_min": 34.0
    },
    {
     "id": "5104155",
@@ -129,7 +148,9 @@
     "min": 22.8,
     "p_over_raw": 0.3825,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 19.0
    },
    {
     "id": "4066261",
@@ -142,7 +163,9 @@
     "min": 30.8,
     "p_over_raw": 0.3753,
     "mk_over": 0.501,
-    "strength": null
+    "strength": null,
+    "act": 23.0,
+    "act_min": 35.0
    },
    {
     "id": "4601025",
@@ -155,7 +178,9 @@
     "min": 25.4,
     "p_over_raw": 0.3934,
     "mk_over": 0.525,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 17.0
    },
    {
     "id": "3059319",
@@ -168,7 +193,9 @@
     "min": 22.5,
     "p_over_raw": 0.4331,
     "mk_over": 0.556,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 18.0
    },
    {
     "id": "6583",
@@ -181,7 +208,9 @@
     "min": 30.5,
     "p_over_raw": 0.401,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 37.0
    },
    {
     "id": "5107157",
@@ -194,7 +223,9 @@
     "min": 21.4,
     "p_over_raw": 0.346,
     "mk_over": 0.472,
-    "strength": null
+    "strength": null,
+    "act": 13.0,
+    "act_min": 27.0
    },
    {
     "id": "6583",
@@ -207,7 +238,9 @@
     "min": 30.5,
     "p_over_raw": 0.3298,
     "mk_over": 0.467,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 37.0
    },
    {
     "id": "5160992",
@@ -220,7 +253,9 @@
     "min": 23.1,
     "p_over_raw": 0.3993,
     "mk_over": 0.508,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 29.0
    },
    {
     "id": "6583",
@@ -233,7 +268,9 @@
     "min": 30.5,
     "p_over_raw": 0.3856,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 37.0,
+    "act_min": 37.0
    },
    {
     "id": "5142718",
@@ -246,7 +283,9 @@
     "min": 30.9,
     "p_over_raw": 0.366,
     "mk_over": 0.48,
-    "strength": null
+    "strength": null,
+    "act": 42.0,
+    "act_min": 35.0
    },
    {
     "id": "4601025",
@@ -259,7 +298,9 @@
     "min": 25.4,
     "p_over_raw": 0.3053,
     "mk_over": 0.432,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 17.0
    },
    {
     "id": "4066261",
@@ -272,7 +313,9 @@
     "min": 30.8,
     "p_over_raw": 0.3988,
     "mk_over": 0.501,
-    "strength": null
+    "strength": null,
+    "act": 45.0,
+    "act_min": 35.0
    },
    {
     "id": "5107157",
@@ -285,7 +328,9 @@
     "min": 21.4,
     "p_over_raw": 0.3951,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 27.0
    },
    {
     "id": "4601025",
@@ -298,7 +343,9 @@
     "min": 25.4,
     "p_over_raw": 0.3936,
     "mk_over": 0.476,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 17.0
    },
    {
     "id": "5142718",
@@ -311,7 +358,9 @@
     "min": 30.9,
     "p_over_raw": 0.3234,
     "mk_over": 0.422,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 35.0
    },
    {
     "id": "5160992",
@@ -324,7 +373,9 @@
     "min": 23.1,
     "p_over_raw": 0.4077,
     "mk_over": 0.499,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 29.0
    },
    {
     "id": "5107157",
@@ -337,7 +388,9 @@
     "min": 21.4,
     "p_over_raw": 0.3632,
     "mk_over": 0.454,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 27.0
    },
    {
     "id": "4278053",
@@ -350,7 +403,9 @@
     "min": 31.7,
     "p_over_raw": 0.4414,
     "mk_over": 0.511,
-    "strength": null
+    "strength": null,
+    "act": 16.0,
+    "act_min": 37.0
    },
    {
     "id": "4278053",
@@ -363,7 +418,9 @@
     "min": 31.7,
     "p_over_raw": 0.4008,
     "mk_over": 0.481,
-    "strength": null
+    "strength": null,
+    "act": 30.0,
+    "act_min": 37.0
    },
    {
     "id": "4066261",
@@ -376,7 +433,9 @@
     "min": 30.8,
     "p_over_raw": 0.2398,
     "mk_over": 0.337,
-    "strength": null
+    "strength": null,
+    "act": 2,
+    "act_min": 35.0
    },
    {
     "id": "4278053",
@@ -389,7 +448,9 @@
     "min": 31.7,
     "p_over_raw": 0.3849,
     "mk_over": 0.463,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 37.0
    },
    {
     "id": "4277905",
@@ -402,7 +463,9 @@
     "min": 30.0,
     "p_over_raw": 0.3888,
     "mk_over": 0.464,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 30.0
    },
    {
     "id": "4278053",
@@ -415,7 +478,9 @@
     "min": 31.7,
     "p_over_raw": 0.4406,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 37.0
    },
    {
     "id": "6475",
@@ -428,7 +493,9 @@
     "min": 22.5,
     "p_over_raw": 0.4686,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 18.0,
+    "act_min": 29.0
    },
    {
     "id": "6475",
@@ -441,7 +508,9 @@
     "min": 22.5,
     "p_over_raw": 0.3272,
     "mk_over": 0.397,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 29.0
    },
    {
     "id": "3064482",
@@ -454,7 +523,9 @@
     "min": 21.7,
     "p_over_raw": 0.4472,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 14.0
    },
    {
     "id": "3059319",
@@ -467,7 +538,9 @@
     "min": 22.5,
     "p_over_raw": 0.4253,
     "mk_over": 0.461,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 18.0
    },
    {
     "id": "4601025",
@@ -480,7 +553,9 @@
     "min": 25.4,
     "p_over_raw": 0.3816,
     "mk_over": 0.437,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 17.0
    },
    {
     "id": "4277905",
@@ -493,7 +568,9 @@
     "min": 30.0,
     "p_over_raw": 0.4292,
     "mk_over": 0.481,
-    "strength": null
+    "strength": null,
+    "act": 24.0,
+    "act_min": 30.0
    },
    {
     "id": "4277905",
@@ -506,7 +583,9 @@
     "min": 30.0,
     "p_over_raw": 0.4366,
     "mk_over": 0.397,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 30.0
    },
    {
     "id": "5142718",
@@ -519,7 +598,9 @@
     "min": 30.9,
     "p_over_raw": 0.4929,
     "mk_over": 0.451,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 35.0
    },
    {
     "id": "4277905",
@@ -532,7 +613,9 @@
     "min": 30.0,
     "p_over_raw": 0.4534,
     "mk_over": 0.483,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 30.0
    },
    {
     "id": "4277905",
@@ -545,7 +628,9 @@
     "min": 30.0,
     "p_over_raw": 0.361,
     "mk_over": 0.404,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 30.0
    },
    {
     "id": "5142718",
@@ -558,7 +643,9 @@
     "min": 30.9,
     "p_over_raw": 0.452,
     "mk_over": 0.5,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 35.0
    },
    {
     "id": "6475",
@@ -571,7 +658,9 @@
     "min": 22.5,
     "p_over_raw": 0.4425,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 23.0,
+    "act_min": 29.0
    },
    {
     "id": "4066261",
@@ -584,7 +673,9 @@
     "min": 30.8,
     "p_over_raw": 0.405,
     "mk_over": 0.447,
-    "strength": null
+    "strength": null,
+    "act": 13.0,
+    "act_min": 35.0
    },
    {
     "id": "4066261",
@@ -597,7 +688,9 @@
     "min": 30.8,
     "p_over_raw": 0.4391,
     "mk_over": 0.472,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 35.0
    },
    {
     "id": "3059319",
@@ -610,7 +703,9 @@
     "min": 22.5,
     "p_over_raw": 0.3091,
     "mk_over": 0.345,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 18.0
    },
    {
     "id": "5174563",
@@ -623,7 +718,9 @@
     "min": 29.9,
     "p_over_raw": 0.5231,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 41.0,
+    "act_min": 30.0
    },
    {
     "id": "5174563",
@@ -636,7 +733,9 @@
     "min": 29.9,
     "p_over_raw": 0.5176,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 28.0,
+    "act_min": 30.0
    },
    {
     "id": "5174563",
@@ -649,7 +748,9 @@
     "min": 29.9,
     "p_over_raw": 0.4476,
     "mk_over": 0.434,
-    "strength": null
+    "strength": null,
+    "act": 7.0,
+    "act_min": 30.0
    },
    {
     "id": "6475",
@@ -662,7 +763,9 @@
     "min": 22.5,
     "p_over_raw": 0.4212,
     "mk_over": 0.433,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 29.0
    },
    {
     "id": "5174563",
@@ -675,7 +778,9 @@
     "min": 29.9,
     "p_over_raw": 0.4747,
     "mk_over": 0.465,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 30.0
    },
    {
     "id": "5174563",
@@ -688,7 +793,9 @@
     "min": 29.9,
     "p_over_raw": 0.4294,
     "mk_over": 0.439,
-    "strength": null
+    "strength": null,
+    "act": 5,
+    "act_min": 30.0
    },
    {
     "id": "4601025",
@@ -701,7 +808,9 @@
     "min": 25.4,
     "p_over_raw": 0.3537,
     "mk_over": 0.357,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 17.0
    },
    {
     "id": "3064482",
@@ -714,7 +823,9 @@
     "min": 21.7,
     "p_over_raw": 0.4641,
     "mk_over": 0.476,
-    "strength": null
+    "strength": null,
+    "act": 17.0,
+    "act_min": 14.0
    },
    {
     "id": "6475",
@@ -727,7 +838,9 @@
     "min": 22.5,
     "p_over_raw": 0.4026,
     "mk_over": 0.413,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 29.0
    },
    {
     "id": "5104155",
@@ -740,7 +853,9 @@
     "min": 22.8,
     "p_over_raw": 0.4493,
     "mk_over": 0.447,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 19.0
    },
    {
     "id": "3064482",
@@ -753,10 +868,12 @@
     "min": 21.7,
     "p_over_raw": 0.5569,
     "mk_over": 0.556,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 14.0
    }
   ],
-  "graded": false
+  "graded": true
  },
  "401910087": {
   "team": {
@@ -1681,6 +1798,739 @@
     "min": 22.9,
     "p_over_raw": 0.5165,
     "mk_over": 0.512,
+    "strength": null
+   }
+  ],
+  "graded": false
+ },
+ "401910089": {
+  "team": {
+   "home": "POR",
+   "away": "UTAH",
+   "home_id": "22",
+   "away_id": "26",
+   "raw_total": 221.0,
+   "raw_margin": 8.8,
+   "total": 222.6,
+   "margin": 8.4,
+   "proj_pace": 102.2,
+   "mkt_spread": -10.5,
+   "mkt_total": 226.5
+  },
+  "props": [
+   {
+    "id": "5105839",
+    "name": "Brice Sensabaugh",
+    "team": "UTAH",
+    "stat": "pra",
+    "line": 21.5,
+    "raw": 17.03,
+    "proj": 18.3,
+    "min": 26.3,
+    "p_over_raw": 0.3163,
+    "mk_over": 0.521,
+    "strength": null
+   },
+   {
+    "id": "5105839",
+    "name": "Brice Sensabaugh",
+    "team": "UTAH",
+    "stat": "pts",
+    "line": 15.5,
+    "raw": 11.35,
+    "proj": 12.5,
+    "min": 26.3,
+    "p_over_raw": 0.2898,
+    "mk_over": 0.483,
+    "strength": null
+   },
+   {
+    "id": "4873138",
+    "name": "Ace Bailey",
+    "team": "UTAH",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.47,
+    "proj": 1.5,
+    "min": 32.6,
+    "p_over_raw": 0.3914,
+    "mk_over": 0.561,
+    "strength": null
+   },
+   {
+    "id": "4873138",
+    "name": "Ace Bailey",
+    "team": "UTAH",
+    "stat": "pts",
+    "line": 13.5,
+    "raw": 12.3,
+    "proj": 12.6,
+    "min": 32.6,
+    "p_over_raw": 0.3776,
+    "mk_over": 0.532,
+    "strength": null
+   },
+   {
+    "id": "4873138",
+    "name": "Ace Bailey",
+    "team": "UTAH",
+    "stat": "pra",
+    "line": 21.5,
+    "raw": 18.44,
+    "proj": 19.3,
+    "min": 32.6,
+    "p_over_raw": 0.3445,
+    "mk_over": 0.503,
+    "strength": null
+   },
+   {
+    "id": "3995",
+    "name": "Jrue Holiday",
+    "team": "POR",
+    "stat": "pra",
+    "line": 22.5,
+    "raw": 28.74,
+    "proj": 26.7,
+    "min": 33.3,
+    "p_over_raw": 0.6479,
+    "mk_over": 0.492,
+    "strength": "Check news"
+   },
+   {
+    "id": "3995",
+    "name": "Jrue Holiday",
+    "team": "POR",
+    "stat": "pts",
+    "line": 13.5,
+    "raw": 18.5,
+    "proj": 16.9,
+    "min": 33.3,
+    "p_over_raw": 0.6621,
+    "mk_over": 0.515,
+    "strength": "Check news"
+   },
+   {
+    "id": "5041955",
+    "name": "Darryn Peterson",
+    "team": "UTAH",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.05,
+    "proj": 1.9,
+    "min": 32.6,
+    "p_over_raw": 0.5018,
+    "mk_over": 0.62,
+    "strength": "Check news"
+   },
+   {
+    "id": "4683678",
+    "name": "Scoot Henderson",
+    "team": "POR",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 3.97,
+    "proj": 3.5,
+    "min": 27.9,
+    "p_over_raw": 0.6111,
+    "mk_over": 0.468,
+    "strength": null
+   },
+   {
+    "id": "4683021",
+    "name": "Deni Avdija",
+    "team": "POR",
+    "stat": "pra",
+    "line": 37.5,
+    "raw": 34.27,
+    "proj": 35.1,
+    "min": 32.5,
+    "p_over_raw": 0.3731,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "4683021",
+    "name": "Deni Avdija",
+    "team": "POR",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.82,
+    "proj": 1.7,
+    "min": 32.5,
+    "p_over_raw": 0.4417,
+    "mk_over": 0.57,
+    "strength": null
+   },
+   {
+    "id": "4433627",
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "stat": "pra",
+    "line": 29.5,
+    "raw": 26.88,
+    "proj": 27.5,
+    "min": 32.6,
+    "p_over_raw": 0.3784,
+    "mk_over": 0.516,
+    "strength": null
+   },
+   {
+    "id": "3995",
+    "name": "Jrue Holiday",
+    "team": "POR",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.91,
+    "proj": 2.8,
+    "min": 33.3,
+    "p_over_raw": 0.494,
+    "mk_over": 0.391,
+    "strength": "Check news"
+   },
+   {
+    "id": "4873138",
+    "name": "Ace Bailey",
+    "team": "UTAH",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.61,
+    "proj": 1.6,
+    "min": 32.6,
+    "p_over_raw": 0.4337,
+    "mk_over": 0.556,
+    "strength": null
+   },
+   {
+    "id": "4683021",
+    "name": "Deni Avdija",
+    "team": "POR",
+    "stat": "pts",
+    "line": 24.5,
+    "raw": 22.67,
+    "proj": 23.1,
+    "min": 32.5,
+    "p_over_raw": 0.3856,
+    "mk_over": 0.505,
+    "strength": null
+   },
+   {
+    "id": "4683021",
+    "name": "Deni Avdija",
+    "team": "POR",
+    "stat": "ast",
+    "line": 5.5,
+    "raw": 4.64,
+    "proj": 4.9,
+    "min": 32.5,
+    "p_over_raw": 0.3637,
+    "mk_over": 0.493,
+    "strength": null
+   },
+   {
+    "id": "4683678",
+    "name": "Scoot Henderson",
+    "team": "POR",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.52,
+    "proj": 1.5,
+    "min": 27.9,
+    "p_over_raw": 0.4012,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "4433627",
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "stat": "pts",
+    "line": 20.5,
+    "raw": 19.43,
+    "proj": 19.6,
+    "min": 32.6,
+    "p_over_raw": 0.4021,
+    "mk_over": 0.508,
+    "strength": null
+   },
+   {
+    "id": "4433627",
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "stat": "ast",
+    "line": 5.5,
+    "raw": 4.36,
+    "proj": 4.7,
+    "min": 32.6,
+    "p_over_raw": 0.3409,
+    "mk_over": 0.454,
+    "strength": null
+   },
+   {
+    "id": "4397077",
+    "name": "Jaxson Hayes",
+    "team": "UTAH",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 7.83,
+    "proj": 7.0,
+    "min": 23.5,
+    "p_over_raw": 0.6331,
+    "mk_over": 0.528,
+    "strength": "Check news"
+   },
+   {
+    "id": "5041955",
+    "name": "Darryn Peterson",
+    "team": "UTAH",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 4.73,
+    "proj": 4.4,
+    "min": 32.6,
+    "p_over_raw": 0.5968,
+    "mk_over": 0.503,
+    "strength": "Check news"
+   },
+   {
+    "id": "5105839",
+    "name": "Brice Sensabaugh",
+    "team": "UTAH",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.02,
+    "proj": 2.1,
+    "min": 26.3,
+    "p_over_raw": 0.3391,
+    "mk_over": 0.444,
+    "strength": null
+   },
+   {
+    "id": "5041955",
+    "name": "Darryn Peterson",
+    "team": "UTAH",
+    "stat": "pra",
+    "line": 26.5,
+    "raw": 31.38,
+    "proj": 29.8,
+    "min": 32.6,
+    "p_over_raw": 0.5946,
+    "mk_over": 0.499,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397077",
+    "name": "Jaxson Hayes",
+    "team": "UTAH",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 10.94,
+    "proj": 10.1,
+    "min": 23.5,
+    "p_over_raw": 0.5429,
+    "mk_over": 0.477,
+    "strength": "Check news"
+   },
+   {
+    "id": "5041955",
+    "name": "Darryn Peterson",
+    "team": "UTAH",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 21.27,
+    "proj": 20.0,
+    "min": 32.6,
+    "p_over_raw": 0.589,
+    "mk_over": 0.524,
+    "strength": "Check news"
+   },
+   {
+    "id": "4683021",
+    "name": "Deni Avdija",
+    "team": "POR",
+    "stat": "reb",
+    "line": 7.5,
+    "raw": 6.93,
+    "proj": 7.0,
+    "min": 32.5,
+    "p_over_raw": 0.3933,
+    "mk_over": 0.476,
+    "strength": null
+   },
+   {
+    "id": "5105565",
+    "name": "Donovan Clingan",
+    "team": "POR",
+    "stat": "reb",
+    "line": 11.5,
+    "raw": 13.82,
+    "proj": 12.9,
+    "min": 30.4,
+    "p_over_raw": 0.6013,
+    "mk_over": 0.531,
+    "strength": null
+   },
+   {
+    "id": "4279888",
+    "name": "Ja Morant",
+    "team": "POR",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 5.75,
+    "proj": 6.0,
+    "min": 28.4,
+    "p_over_raw": 0.3865,
+    "mk_over": 0.456,
+    "strength": null
+   },
+   {
+    "id": "4873138",
+    "name": "Ace Bailey",
+    "team": "UTAH",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 5.1,
+    "proj": 5.1,
+    "min": 32.6,
+    "p_over_raw": 0.3967,
+    "mk_over": 0.471,
+    "strength": null
+   },
+   {
+    "id": "5105839",
+    "name": "Brice Sensabaugh",
+    "team": "UTAH",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 3.78,
+    "proj": 3.9,
+    "min": 26.3,
+    "p_over_raw": 0.3558,
+    "mk_over": 0.43,
+    "strength": null
+   },
+   {
+    "id": "4431736",
+    "name": "Toumani Camara",
+    "team": "POR",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.56,
+    "proj": 2.5,
+    "min": 31.9,
+    "p_over_raw": 0.4273,
+    "mk_over": 0.492,
+    "strength": null
+   },
+   {
+    "id": "4431736",
+    "name": "Toumani Camara",
+    "team": "POR",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 4.82,
+    "proj": 4.6,
+    "min": 31.9,
+    "p_over_raw": 0.4676,
+    "mk_over": 0.525,
+    "strength": null
+   },
+   {
+    "id": "5041955",
+    "name": "Darryn Peterson",
+    "team": "UTAH",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 5.42,
+    "proj": 5.0,
+    "min": 32.6,
+    "p_over_raw": 0.5354,
+    "mk_over": 0.479,
+    "strength": "Check news"
+   },
+   {
+    "id": "5105839",
+    "name": "Brice Sensabaugh",
+    "team": "UTAH",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 2.21,
+    "proj": 2.3,
+    "min": 26.3,
+    "p_over_raw": 0.3831,
+    "mk_over": 0.443,
+    "strength": null
+   },
+   {
+    "id": "4433627",
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.4,
+    "proj": 2.4,
+    "min": 32.6,
+    "p_over_raw": 0.3951,
+    "mk_over": 0.457,
+    "strength": null
+   },
+   {
+    "id": "5105565",
+    "name": "Donovan Clingan",
+    "team": "POR",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 2.76,
+    "proj": 2.7,
+    "min": 30.4,
+    "p_over_raw": 0.4733,
+    "mk_over": 0.433,
+    "strength": null
+   },
+   {
+    "id": "3995",
+    "name": "Jrue Holiday",
+    "team": "POR",
+    "stat": "ast",
+    "line": 4.5,
+    "raw": 5.25,
+    "proj": 5.0,
+    "min": 33.3,
+    "p_over_raw": 0.5019,
+    "mk_over": 0.457,
+    "strength": "Check news"
+   },
+   {
+    "id": "5081727",
+    "name": "Sidy Cissoko",
+    "team": "POR",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.75,
+    "proj": 3.6,
+    "min": 29.1,
+    "p_over_raw": 0.4703,
+    "mk_over": 0.516,
+    "strength": null
+   },
+   {
+    "id": "5081727",
+    "name": "Sidy Cissoko",
+    "team": "POR",
+    "stat": "pra",
+    "line": 13.5,
+    "raw": 13.92,
+    "proj": 13.7,
+    "min": 29.1,
+    "p_over_raw": 0.444,
+    "mk_over": 0.484,
+    "strength": null
+   },
+   {
+    "id": "4433627",
+    "name": "Keyonte George",
+    "team": "UTAH",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.54,
+    "proj": 3.5,
+    "min": 32.6,
+    "p_over_raw": 0.4269,
+    "mk_over": 0.463,
+    "strength": null
+   },
+   {
+    "id": "5105565",
+    "name": "Donovan Clingan",
+    "team": "POR",
+    "stat": "pra",
+    "line": 26.5,
+    "raw": 29.62,
+    "proj": 28.5,
+    "min": 30.4,
+    "p_over_raw": 0.5366,
+    "mk_over": 0.499,
+    "strength": null
+   },
+   {
+    "id": "4683678",
+    "name": "Scoot Henderson",
+    "team": "POR",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 2.43,
+    "proj": 2.5,
+    "min": 27.9,
+    "p_over_raw": 0.411,
+    "mk_over": 0.447,
+    "strength": null
+   },
+   {
+    "id": "4279888",
+    "name": "Ja Morant",
+    "team": "POR",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.32,
+    "proj": 3.3,
+    "min": 28.4,
+    "p_over_raw": 0.3981,
+    "mk_over": 0.429,
+    "strength": null
+   },
+   {
+    "id": "5081727",
+    "name": "Sidy Cissoko",
+    "team": "POR",
+    "stat": "pts",
+    "line": 7.5,
+    "raw": 8.92,
+    "proj": 8.4,
+    "min": 29.1,
+    "p_over_raw": 0.4735,
+    "mk_over": 0.492,
+    "strength": null
+   },
+   {
+    "id": "5081727",
+    "name": "Sidy Cissoko",
+    "team": "POR",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.36,
+    "proj": 1.4,
+    "min": 29.1,
+    "p_over_raw": 0.3705,
+    "mk_over": 0.4,
+    "strength": null
+   },
+   {
+    "id": "4279888",
+    "name": "Ja Morant",
+    "team": "POR",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 20.2,
+    "proj": 19.3,
+    "min": 28.4,
+    "p_over_raw": 0.5393,
+    "mk_over": 0.523,
+    "strength": null
+   },
+   {
+    "id": "4431736",
+    "name": "Toumani Camara",
+    "team": "POR",
+    "stat": "pra",
+    "line": 18.5,
+    "raw": 19.51,
+    "proj": 19.1,
+    "min": 31.9,
+    "p_over_raw": 0.4714,
+    "mk_over": 0.501,
+    "strength": null
+   },
+   {
+    "id": "3995",
+    "name": "Jrue Holiday",
+    "team": "POR",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.97,
+    "proj": 4.4,
+    "min": 33.3,
+    "p_over_raw": 0.5845,
+    "mk_over": 0.561,
+    "strength": "Check news"
+   },
+   {
+    "id": "4683678",
+    "name": "Scoot Henderson",
+    "team": "POR",
+    "stat": "pra",
+    "line": 18.5,
+    "raw": 21.33,
+    "proj": 20.4,
+    "min": 27.9,
+    "p_over_raw": 0.5207,
+    "mk_over": 0.503,
+    "strength": null
+   },
+   {
+    "id": "4431736",
+    "name": "Toumani Camara",
+    "team": "POR",
+    "stat": "pts",
+    "line": 11.5,
+    "raw": 13.39,
+    "proj": 12.7,
+    "min": 31.9,
+    "p_over_raw": 0.5078,
+    "mk_over": 0.512,
+    "strength": null
+   },
+   {
+    "id": "4683678",
+    "name": "Scoot Henderson",
+    "team": "POR",
+    "stat": "pts",
+    "line": 13.5,
+    "raw": 15.23,
+    "proj": 14.6,
+    "min": 27.9,
+    "p_over_raw": 0.5017,
+    "mk_over": 0.495,
+    "strength": null
+   },
+   {
+    "id": "5105565",
+    "name": "Donovan Clingan",
+    "team": "POR",
+    "stat": "pts",
+    "line": 11.5,
+    "raw": 13.18,
+    "proj": 12.6,
+    "min": 30.4,
+    "p_over_raw": 0.5044,
+    "mk_over": 0.511,
+    "strength": null
+   },
+   {
+    "id": "4065663",
+    "name": "Josh Okogie",
+    "team": "UTAH",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 3.93,
+    "proj": 3.4,
+    "min": 24.3,
+    "p_over_raw": 0.5818,
+    "mk_over": 0.57,
+    "strength": null
+   },
+   {
+    "id": "4279888",
+    "name": "Ja Morant",
+    "team": "POR",
+    "stat": "pra",
+    "line": 27.5,
+    "raw": 29.38,
+    "proj": 28.7,
+    "min": 28.4,
+    "p_over_raw": 0.4952,
+    "mk_over": 0.507,
+    "strength": null
+   },
+   {
+    "id": "4279888",
+    "name": "Ja Morant",
+    "team": "POR",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.64,
+    "proj": 1.6,
+    "min": 28.4,
+    "p_over_raw": 0.4201,
+    "mk_over": 0.427,
     "strength": null
    }
   ],
