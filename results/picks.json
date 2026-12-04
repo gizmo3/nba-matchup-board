@@ -8506,8 +8506,12 @@
   "away": "CLE",
   "home_id": "4",
   "away_id": "5",
-  "status": "open",
-  "locked": "2026-12-04T01:20:44.510748+00:00"
+  "status": "loss",
+  "locked": "2026-12-04T01:20:44.510748+00:00",
+  "profit": -1.0,
+  "actual": "final 116-104 (away-home)",
+  "graded": "2026-12-04T03:35:59.019007+00:00",
+  "profit_u": -1.0
  },
  {
   "uid": "401910087:spread:CHI",
@@ -8527,8 +8531,12 @@
   "away": "CLE",
   "home_id": "4",
   "away_id": "5",
-  "status": "open",
-  "locked": "2026-12-04T01:20:44.510748+00:00"
+  "status": "loss",
+  "locked": "2026-12-04T01:20:44.510748+00:00",
+  "profit": -1.0,
+  "actual": "CHI lost by 12",
+  "graded": "2026-12-04T03:35:59.019007+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910089:ml:UTAH",
