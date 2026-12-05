@@ -8685,8 +8685,12 @@
   "away": "SA",
   "home_id": "6",
   "away_id": "24",
-  "status": "open",
-  "locked": "2026-12-05T02:54:39.496195+00:00"
+  "status": "loss",
+  "locked": "2026-12-05T02:54:39.496195+00:00",
+  "profit": -1.0,
+  "actual": "final 129-122 (away-home)",
+  "graded": "2026-12-05T05:24:58.026973+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401909451:prop:4066259:tpm:Under",
@@ -8710,8 +8714,12 @@
   "away": "SA",
   "home_id": "6",
   "away_id": "24",
-  "status": "open",
-  "locked": "2026-12-05T02:54:39.496195+00:00"
+  "status": "loss",
+  "locked": "2026-12-05T02:54:39.496195+00:00",
+  "profit": -1.0,
+  "actual": "1",
+  "graded": "2026-12-05T05:24:58.026973+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401909451:spread:DAL",
@@ -8731,7 +8739,11 @@
   "away": "SA",
   "home_id": "6",
   "away_id": "24",
-  "status": "open",
-  "locked": "2026-12-05T02:54:39.496195+00:00"
+  "status": "win",
+  "locked": "2026-12-05T02:54:39.496195+00:00",
+  "profit": 0.909,
+  "actual": "DAL lost by 7",
+  "graded": "2026-12-05T05:24:58.026973+00:00",
+  "profit_u": 0.455
  }
 ]
