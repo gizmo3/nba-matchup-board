@@ -8606,8 +8606,12 @@
   "away": "PHI",
   "home_id": "1",
   "away_id": "20",
-  "status": "open",
-  "locked": "2026-12-05T00:24:18.844710+00:00"
+  "status": "win",
+  "locked": "2026-12-05T00:24:18.844710+00:00",
+  "profit": 0.971,
+  "actual": "final 98-107 (away-home)",
+  "graded": "2026-12-05T02:39:37.902033+00:00",
+  "profit_u": 0.485
  },
  {
   "uid": "401909450:prop:3059318:tpm:Under",
@@ -8631,8 +8635,12 @@
   "away": "PHI",
   "home_id": "1",
   "away_id": "20",
-  "status": "open",
-  "locked": "2026-12-05T00:24:18.844710+00:00"
+  "status": "loss",
+  "locked": "2026-12-05T00:24:18.844710+00:00",
+  "profit": -1.0,
+  "actual": "2",
+  "graded": "2026-12-05T02:39:37.902033+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401909450:spread:ATL",
@@ -8652,7 +8660,11 @@
   "away": "PHI",
   "home_id": "1",
   "away_id": "20",
-  "status": "open",
-  "locked": "2026-12-05T00:24:18.844710+00:00"
+  "status": "win",
+  "locked": "2026-12-05T00:24:18.844710+00:00",
+  "profit": 0.87,
+  "actual": "ATL by 9",
+  "graded": "2026-12-05T02:39:37.902033+00:00",
+  "profit_u": 0.435
  }
 ]
