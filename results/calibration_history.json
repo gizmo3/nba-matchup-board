@@ -100,5 +100,22 @@
   "total_trust": 0.682,
   "n_props": 1652,
   "n_games": 28
+ },
+ {
+  "day": "2026-12-06",
+  "prop_bias": {
+   "pts": 1.0004,
+   "reb": 0.9842,
+   "ast": 1.0099,
+   "tpm": 0.9956,
+   "pra": 1.0032
+  },
+  "prop_trust": 0.253,
+  "total_bias": 0.16,
+  "margin_bias": -0.96,
+  "spread_trust": 0.866,
+  "total_trust": 0.667,
+  "n_props": 1769,
+  "n_games": 30
  }
 ]

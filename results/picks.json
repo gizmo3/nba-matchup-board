@@ -8864,8 +8864,12 @@
   "away": "PHX",
   "home_id": "10",
   "away_id": "21",
-  "status": "open",
-  "locked": "2026-12-06T20:50:33.598870+00:00"
+  "status": "loss",
+  "locked": "2026-12-06T20:50:33.598870+00:00",
+  "profit": -1.0,
+  "actual": "final 110-121 (away-home)",
+  "graded": "2026-12-06T23:05:42.957483+00:00",
+  "profit_u": -1.5
  },
  {
   "uid": "401937096:spread:PHX",
@@ -8885,8 +8889,12 @@
   "away": "PHX",
   "home_id": "10",
   "away_id": "21",
-  "status": "open",
-  "locked": "2026-12-06T20:50:33.598870+00:00"
+  "status": "loss",
+  "locked": "2026-12-06T20:50:33.598870+00:00",
+  "profit": -1.0,
+  "actual": "PHX lost by 11",
+  "graded": "2026-12-06T23:05:42.957483+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401937096:total:Over",
@@ -8906,8 +8914,12 @@
   "away": "PHX",
   "home_id": "10",
   "away_id": "21",
-  "status": "open",
-  "locked": "2026-12-06T20:50:33.598870+00:00"
+  "status": "win",
+  "locked": "2026-12-06T20:50:33.598870+00:00",
+  "profit": 0.926,
+  "actual": "231 pts",
+  "graded": "2026-12-06T23:05:42.957483+00:00",
+  "profit_u": 0.463
  },
  {
   "uid": "401937097:ml:UTAH",
