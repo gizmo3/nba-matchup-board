@@ -8941,5 +8941,26 @@
   "away_id": "15",
   "status": "open",
   "locked": "2026-12-06T22:20:39.022751+00:00"
+ },
+ {
+  "uid": "401937098:ml:CLE",
+  "kind": "team",
+  "market": "Head to head",
+  "key": "ml",
+  "side": "CLE",
+  "line": null,
+  "price": 1.826,
+  "our_p": 0.593,
+  "strength": "Lean",
+  "units": 0.5,
+  "pick": "CLE to win",
+  "gid": "401937098",
+  "date": "2026-12-06T23:00Z",
+  "home": "CLE",
+  "away": "ORL",
+  "home_id": "5",
+  "away_id": "19",
+  "status": "open",
+  "locked": "2026-12-06T23:20:44.951364+00:00"
  }
 ]
