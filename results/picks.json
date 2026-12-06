@@ -8814,8 +8814,12 @@
   "away": "MEM",
   "home_id": "22",
   "away_id": "29",
-  "status": "open",
-  "locked": "2026-12-06T03:19:23.263299+00:00"
+  "status": "win",
+  "locked": "2026-12-06T03:19:23.263299+00:00",
+  "profit": 1.42,
+  "actual": "final 102-88 (away-home)",
+  "graded": "2026-12-06T05:34:21.499273+00:00",
+  "profit_u": 2.485
  },
  {
   "uid": "401909453:spread:MEM",
@@ -8835,7 +8839,11 @@
   "away": "MEM",
   "home_id": "22",
   "away_id": "29",
-  "status": "open",
-  "locked": "2026-12-06T03:19:23.263299+00:00"
+  "status": "win",
+  "locked": "2026-12-06T03:19:23.263299+00:00",
+  "profit": 0.962,
+  "actual": "MEM by 14",
+  "graded": "2026-12-06T05:34:21.499273+00:00",
+  "profit_u": 2.405
  }
 ]
