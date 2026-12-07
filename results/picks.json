@@ -8989,8 +8989,12 @@
   "away": "LAC",
   "home_id": "16",
   "away_id": "12",
-  "status": "open",
-  "locked": "2026-12-07T00:20:52.380417+00:00"
+  "status": "win",
+  "locked": "2026-12-07T00:20:52.380417+00:00",
+  "profit": 0.463,
+  "actual": "final 104-105 (away-home)",
+  "graded": "2026-12-07T02:48:05.053877+00:00",
+  "profit_u": 0.232
  },
  {
   "uid": "401937100:spread:MIN",
@@ -9010,8 +9014,12 @@
   "away": "LAC",
   "home_id": "16",
   "away_id": "12",
-  "status": "open",
-  "locked": "2026-12-07T00:20:52.380417+00:00"
+  "status": "loss",
+  "locked": "2026-12-07T00:20:52.380417+00:00",
+  "profit": -1.0,
+  "actual": "MIN by 1",
+  "graded": "2026-12-07T02:48:05.053877+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401937102:ml:SAC",
