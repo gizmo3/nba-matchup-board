@@ -9039,8 +9039,12 @@
   "away": "SAC",
   "home_id": "7",
   "away_id": "23",
-  "status": "open",
-  "locked": "2026-12-07T02:21:09.401173+00:00"
+  "status": "loss",
+  "locked": "2026-12-07T02:21:09.401173+00:00",
+  "profit": -1.0,
+  "actual": "final 102-115 (away-home)",
+  "graded": "2026-12-07T04:21:20.709837+00:00",
+  "profit_u": -1.75
  },
  {
   "uid": "401937102:spread:SAC",
@@ -9060,7 +9064,11 @@
   "away": "SAC",
   "home_id": "7",
   "away_id": "23",
-  "status": "open",
-  "locked": "2026-12-07T02:21:09.401173+00:00"
+  "status": "win",
+  "locked": "2026-12-07T02:21:09.401173+00:00",
+  "profit": 0.893,
+  "actual": "SAC lost by 13",
+  "graded": "2026-12-07T04:21:20.709837+00:00",
+  "profit_u": 2.232
  }
 ]
