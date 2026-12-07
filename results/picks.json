@@ -8939,8 +8939,12 @@
   "away": "MIL",
   "home_id": "26",
   "away_id": "15",
-  "status": "open",
-  "locked": "2026-12-06T22:20:39.022751+00:00"
+  "status": "win",
+  "locked": "2026-12-06T22:20:39.022751+00:00",
+  "profit": 0.763,
+  "actual": "final 109-136 (away-home)",
+  "graded": "2026-12-07T00:35:50.705822+00:00",
+  "profit_u": 0.382
  },
  {
   "uid": "401937098:ml:CLE",
