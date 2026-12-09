@@ -11,7 +11,10 @@
    "margin": -3.1,
    "proj_pace": 101.1,
    "mkt_spread": 5.5,
-   "mkt_total": 217.5
+   "mkt_total": 217.5,
+   "act_home": 97,
+   "act_away": 111,
+   "act_pace": 100.3
   },
   "props": [
    {
@@ -25,7 +28,9 @@
     "min": 21.6,
     "p_over_raw": 0.2195,
     "mk_over": 0.127,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 27.0
    },
    {
     "id": "4431680",
@@ -38,7 +43,9 @@
     "min": 30.6,
     "p_over_raw": 0.3527,
     "mk_over": 0.592,
-    "strength": null
+    "strength": null,
+    "act": 5,
+    "act_min": 37.0
    },
    {
     "id": "5149077",
@@ -51,7 +58,9 @@
     "min": 24.9,
     "p_over_raw": 0.2898,
     "mk_over": 0.538,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 25.0
    },
    {
     "id": "3078576",
@@ -64,7 +73,9 @@
     "min": 26.3,
     "p_over_raw": 0.3891,
     "mk_over": 0.608,
-    "strength": null
+    "strength": null,
+    "act": 2,
+    "act_min": 32.0
    },
    {
     "id": "5149077",
@@ -77,7 +88,9 @@
     "min": 24.9,
     "p_over_raw": 0.2142,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 25.0
    },
    {
     "id": "4066354",
@@ -90,7 +103,9 @@
     "min": 28.2,
     "p_over_raw": 0.4004,
     "mk_over": 0.583,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 33.0
    },
    {
     "id": "4593841",
@@ -103,7 +118,9 @@
     "min": 22.6,
     "p_over_raw": 0.6912,
     "mk_over": 0.492,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 19.0
    },
    {
     "id": "5149077",
@@ -116,7 +133,9 @@
     "min": 24.9,
     "p_over_raw": 0.3259,
     "mk_over": 0.521,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 25.0
    },
    {
     "id": "3078576",
@@ -129,7 +148,9 @@
     "min": 26.3,
     "p_over_raw": 0.3303,
     "mk_over": 0.508,
-    "strength": null
+    "strength": null,
+    "act": 16.0,
+    "act_min": 32.0
    },
    {
     "id": "4280151",
@@ -142,7 +163,9 @@
     "min": 18.7,
     "p_over_raw": 0.6526,
     "mk_over": 0.472,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 19.0,
+    "act_min": 24.0
    },
    {
     "id": "4593841",
@@ -155,7 +178,9 @@
     "min": 22.6,
     "p_over_raw": 0.7403,
     "mk_over": 0.533,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 6.0,
+    "act_min": 19.0
    },
    {
     "id": "4593841",
@@ -168,7 +193,9 @@
     "min": 22.6,
     "p_over_raw": 0.651,
     "mk_over": 0.481,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 19.0
    },
    {
     "id": "4065648",
@@ -181,7 +208,9 @@
     "min": 30.9,
     "p_over_raw": 0.3508,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 33.0,
+    "act_min": 37.0
    },
    {
     "id": "4066354",
@@ -194,7 +223,9 @@
     "min": 28.2,
     "p_over_raw": 0.3764,
     "mk_over": 0.528,
-    "strength": null
+    "strength": null,
+    "act": 20.0,
+    "act_min": 33.0
    },
    {
     "id": "4065648",
@@ -207,7 +238,9 @@
     "min": 30.9,
     "p_over_raw": 0.3256,
     "mk_over": 0.504,
-    "strength": null
+    "strength": null,
+    "act": 46.0,
+    "act_min": 37.0
    },
    {
     "id": "4431680",
@@ -220,7 +253,9 @@
     "min": 30.6,
     "p_over_raw": 0.323,
     "mk_over": 0.471,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 37.0
    },
    {
     "id": "3078576",
@@ -233,7 +268,9 @@
     "min": 26.3,
     "p_over_raw": 0.3188,
     "mk_over": 0.484,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 32.0
    },
    {
     "id": "5106262",
@@ -246,7 +283,9 @@
     "min": 19.0,
     "p_over_raw": 0.6324,
     "mk_over": 0.484,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 1.0,
+    "act_min": 11.0
    },
    {
     "id": "4431680",
@@ -259,7 +298,9 @@
     "min": 30.6,
     "p_over_raw": 0.3551,
     "mk_over": 0.507,
-    "strength": null
+    "strength": null,
+    "act": 41.0,
+    "act_min": 37.0
    },
    {
     "id": "4280151",
@@ -272,7 +313,9 @@
     "min": 18.7,
     "p_over_raw": 0.6386,
     "mk_over": 0.505,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 11.0,
+    "act_min": 24.0
    },
    {
     "id": "4066354",
@@ -285,7 +328,9 @@
     "min": 28.2,
     "p_over_raw": 0.3091,
     "mk_over": 0.463,
-    "strength": null
+    "strength": null,
+    "act": 2,
+    "act_min": 33.0
    },
    {
     "id": "4066354",
@@ -298,7 +343,9 @@
     "min": 28.2,
     "p_over_raw": 0.3735,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 27.0,
+    "act_min": 33.0
    },
    {
     "id": "4251",
@@ -311,7 +358,9 @@
     "min": 27.1,
     "p_over_raw": 0.414,
     "mk_over": 0.537,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 34.0
    },
    {
     "id": "4397183",
@@ -324,7 +373,9 @@
     "min": 31.8,
     "p_over_raw": 0.6213,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 16.0,
+    "act_min": 34.0
    },
    {
     "id": "4397183",
@@ -337,7 +388,9 @@
     "min": 31.8,
     "p_over_raw": 0.6536,
     "mk_over": 0.521,
-    "strength": null
+    "strength": null,
+    "act": 4,
+    "act_min": 34.0
    },
    {
     "id": "4065648",
@@ -350,7 +403,9 @@
     "min": 30.9,
     "p_over_raw": 0.3908,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 37.0
    },
    {
     "id": "4065804",
@@ -363,7 +418,9 @@
     "min": 23.1,
     "p_over_raw": 0.6698,
     "mk_over": 0.56,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 3.0,
+    "act_min": 13.0
    },
    {
     "id": "4065648",
@@ -376,7 +433,9 @@
     "min": 30.9,
     "p_over_raw": 0.3916,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 37.0
    },
    {
     "id": "4065804",
@@ -389,7 +448,9 @@
     "min": 23.1,
     "p_over_raw": 0.6468,
     "mk_over": 0.525,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 6.0,
+    "act_min": 13.0
    },
    {
     "id": "4280151",
@@ -402,7 +463,9 @@
     "min": 18.7,
     "p_over_raw": 0.4625,
     "mk_over": 0.377,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 0.0,
+    "act_min": 24.0
    },
    {
     "id": "4065648",
@@ -415,7 +478,9 @@
     "min": 30.9,
     "p_over_raw": 0.3642,
     "mk_over": 0.484,
-    "strength": null
+    "strength": null,
+    "act": 7,
+    "act_min": 37.0
    },
    {
     "id": "4701230",
@@ -428,7 +493,9 @@
     "min": 33.6,
     "p_over_raw": 0.3959,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 37.0
    },
    {
     "id": "4701230",
@@ -441,7 +508,9 @@
     "min": 33.6,
     "p_over_raw": 0.3446,
     "mk_over": 0.454,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 37.0
    },
    {
     "id": "3078576",
@@ -454,7 +523,9 @@
     "min": 26.3,
     "p_over_raw": 0.4512,
     "mk_over": 0.535,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 32.0
    },
    {
     "id": "4431680",
@@ -467,7 +538,9 @@
     "min": 30.6,
     "p_over_raw": 0.5485,
     "mk_over": 0.619,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 37.0
    },
    {
     "id": "4397183",
@@ -480,7 +553,9 @@
     "min": 31.8,
     "p_over_raw": 0.6111,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 18.0,
+    "act_min": 34.0
    },
    {
     "id": "5106262",
@@ -493,7 +568,9 @@
     "min": 19.0,
     "p_over_raw": 0.624,
     "mk_over": 0.524,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 11.0
    },
    {
     "id": "4431680",
@@ -506,7 +583,9 @@
     "min": 30.6,
     "p_over_raw": 0.3521,
     "mk_over": 0.447,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 37.0
    },
    {
     "id": "4869342",
@@ -519,7 +598,9 @@
     "min": 33.6,
     "p_over_raw": 0.3755,
     "mk_over": 0.469,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 36.0
    },
    {
     "id": "3078576",
@@ -532,7 +613,9 @@
     "min": 26.3,
     "p_over_raw": 0.3497,
     "mk_over": 0.448,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 32.0
    },
    {
     "id": "4278039",
@@ -545,7 +628,9 @@
     "min": 31.1,
     "p_over_raw": 0.4523,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": 20.0,
+    "act_min": 36.0
    },
    {
     "id": "4351852",
@@ -558,7 +643,9 @@
     "min": 17.6,
     "p_over_raw": 0.4658,
     "mk_over": 0.521,
-    "strength": null
+    "strength": null,
+    "act": 7.0,
+    "act_min": 21.0
    },
    {
     "id": "4251",
@@ -571,7 +658,9 @@
     "min": 27.1,
     "p_over_raw": 0.4135,
     "mk_over": 0.477,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 34.0
    },
    {
     "id": "4065804",
@@ -584,7 +673,9 @@
     "min": 23.1,
     "p_over_raw": 0.5812,
     "mk_over": 0.505,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 1,
+    "act_min": 13.0
    },
    {
     "id": "5149077",
@@ -597,7 +688,9 @@
     "min": 24.9,
     "p_over_raw": 0.3872,
     "mk_over": 0.463,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 25.0
    },
    {
     "id": "4869342",
@@ -610,7 +703,9 @@
     "min": 33.6,
     "p_over_raw": 0.5607,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 36.0
    },
    {
     "id": "4278039",
@@ -623,7 +718,9 @@
     "min": 31.1,
     "p_over_raw": 0.4421,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 30.0,
+    "act_min": 36.0
    },
    {
     "id": "5106262",
@@ -636,7 +733,9 @@
     "min": 19.0,
     "p_over_raw": 0.5745,
     "mk_over": 0.529,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 1.0,
+    "act_min": 11.0
    },
    {
     "id": "4593841",
@@ -649,7 +748,9 @@
     "min": 22.6,
     "p_over_raw": 0.6371,
     "mk_over": 0.573,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 0,
+    "act_min": 19.0
    },
    {
     "id": "4251",
@@ -662,7 +763,9 @@
     "min": 27.1,
     "p_over_raw": 0.424,
     "mk_over": 0.481,
-    "strength": null
+    "strength": null,
+    "act": 17.0,
+    "act_min": 34.0
    },
    {
     "id": "4397424",
@@ -675,7 +778,9 @@
     "min": 21.6,
     "p_over_raw": 0.5012,
     "mk_over": 0.471,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 27.0
    },
    {
     "id": "4251",
@@ -688,7 +793,9 @@
     "min": 27.1,
     "p_over_raw": 0.3826,
     "mk_over": 0.441,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 34.0
    },
    {
     "id": "4278039",
@@ -701,7 +808,9 @@
     "min": 31.1,
     "p_over_raw": 0.5242,
     "mk_over": 0.564,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 36.0
    },
    {
     "id": "4869342",
@@ -714,7 +823,9 @@
     "min": 33.6,
     "p_over_raw": 0.5924,
     "mk_over": 0.541,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 36.0
    },
    {
     "id": "4278039",
@@ -727,7 +838,9 @@
     "min": 31.1,
     "p_over_raw": 0.4305,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 36.0
    },
    {
     "id": "4397424",
@@ -740,7 +853,9 @@
     "min": 21.6,
     "p_over_raw": 0.5205,
     "mk_over": 0.558,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 27.0
    },
    {
     "id": "4065804",
@@ -753,7 +868,9 @@
     "min": 23.1,
     "p_over_raw": 0.5654,
     "mk_over": 0.512,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 13.0
    },
    {
     "id": "5149077",
@@ -766,7 +883,9 @@
     "min": 24.9,
     "p_over_raw": 0.4021,
     "mk_over": 0.442,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 25.0
    },
    {
     "id": "4278039",
@@ -779,7 +898,9 @@
     "min": 31.1,
     "p_over_raw": 0.3992,
     "mk_over": 0.447,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 36.0
    },
    {
     "id": "4280151",
@@ -792,7 +913,9 @@
     "min": 18.7,
     "p_over_raw": 0.59,
     "mk_over": 0.544,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 1,
+    "act_min": 24.0
    },
    {
     "id": "5106262",
@@ -805,7 +928,9 @@
     "min": 19.0,
     "p_over_raw": 0.4546,
     "mk_over": 0.419,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 0,
+    "act_min": 11.0
    },
    {
     "id": "4251",
@@ -818,7 +943,9 @@
     "min": 27.1,
     "p_over_raw": 0.4451,
     "mk_over": 0.487,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 34.0
    },
    {
     "id": "4869342",
@@ -831,7 +958,9 @@
     "min": 33.6,
     "p_over_raw": 0.5507,
     "mk_over": 0.504,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 36.0
    },
    {
     "id": "4869342",
@@ -844,7 +973,9 @@
     "min": 33.6,
     "p_over_raw": 0.4947,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 11.0,
+    "act_min": 36.0
    },
    {
     "id": "4351852",
@@ -857,7 +988,9 @@
     "min": 17.6,
     "p_over_raw": 0.4399,
     "mk_over": 0.481,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 21.0
    },
    {
     "id": "5106262",
@@ -870,7 +1003,9 @@
     "min": 19.0,
     "p_over_raw": 0.4333,
     "mk_over": 0.405,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 0.0,
+    "act_min": 11.0
    },
    {
     "id": "4351852",
@@ -883,7 +1018,9 @@
     "min": 17.6,
     "p_over_raw": 0.4125,
     "mk_over": 0.45,
-    "strength": null
+    "strength": null,
+    "act": 15.0,
+    "act_min": 21.0
    },
    {
     "id": "4397424",
@@ -896,7 +1033,9 @@
     "min": 21.6,
     "p_over_raw": 0.5363,
     "mk_over": 0.499,
-    "strength": null
+    "strength": null,
+    "act": 17.0,
+    "act_min": 27.0
    },
    {
     "id": "4701230",
@@ -909,7 +1048,9 @@
     "min": 33.6,
     "p_over_raw": 0.5372,
     "mk_over": 0.508,
-    "strength": null
+    "strength": null,
+    "act": 7.0,
+    "act_min": 37.0
    },
    {
     "id": "4397424",
@@ -922,7 +1063,9 @@
     "min": 21.6,
     "p_over_raw": 0.4773,
     "mk_over": 0.456,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 27.0
    },
    {
     "id": "4701230",
@@ -935,7 +1078,9 @@
     "min": 33.6,
     "p_over_raw": 0.5185,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 37.0
    },
    {
     "id": "4397183",
@@ -948,7 +1093,9 @@
     "min": 31.8,
     "p_over_raw": 0.5195,
     "mk_over": 0.493,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 34.0
    },
    {
     "id": "4066354",
@@ -961,7 +1108,9 @@
     "min": 28.2,
     "p_over_raw": 0.4523,
     "mk_over": 0.476,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 33.0
    },
    {
     "id": "4701230",
@@ -974,7 +1123,9 @@
     "min": 33.6,
     "p_over_raw": 0.5073,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 37.0
    },
    {
     "id": "4397183",
@@ -987,6 +1138,871 @@
     "min": 31.8,
     "p_over_raw": 0.6114,
     "mk_over": 0.612,
+    "strength": null,
+    "act": 2.0,
+    "act_min": 34.0
+   }
+  ],
+  "graded": true
+ },
+ "401937080": {
+  "team": {
+   "home": "MEM",
+   "away": "SA",
+   "home_id": "29",
+   "away_id": "24",
+   "raw_total": 222.5,
+   "raw_margin": -3.4,
+   "total": 220.7,
+   "margin": -5.9,
+   "proj_pace": 100.4,
+   "mkt_spread": 9.5,
+   "mkt_total": 217.5
+  },
+  "props": [
+   {
+    "id": "4066259",
+    "name": "De'Aaron Fox",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 0.94,
+    "proj": 0.8,
+    "min": 32.3,
+    "p_over_raw": 0.4791,
+    "mk_over": 0.656,
+    "strength": null
+   },
+   {
+    "id": "5112087",
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.83,
+    "proj": 4.4,
+    "min": 29.6,
+    "p_over_raw": 0.5949,
+    "mk_over": 0.423,
+    "strength": "Check news"
+   },
+   {
+    "id": "4903027",
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 7.5,
+    "raw": 10.59,
+    "proj": 9.6,
+    "min": 33.2,
+    "p_over_raw": 0.6877,
+    "mk_over": 0.485,
+    "strength": "Check news"
+   },
+   {
+    "id": "4395630",
+    "name": "Devin Vassell",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.59,
+    "proj": 1.5,
+    "min": 33.0,
+    "p_over_raw": 0.3983,
+    "mk_over": 0.57,
+    "strength": null
+   },
+   {
+    "id": "4432810",
+    "name": "Isaiah Stewart",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 9.5,
+    "raw": 13.49,
+    "proj": 12.3,
+    "min": 19.9,
+    "p_over_raw": 0.6281,
+    "mk_over": 0.474,
+    "strength": "Check news"
+   },
+   {
+    "id": "4594326",
+    "name": "Kris Murray",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 5.73,
+    "proj": 5.3,
+    "min": 32.0,
+    "p_over_raw": 0.558,
+    "mk_over": 0.422,
+    "strength": null
+   },
+   {
+    "id": "4433083",
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 27.5,
+    "raw": 33.17,
+    "proj": 31.5,
+    "min": 33.3,
+    "p_over_raw": 0.6277,
+    "mk_over": 0.481,
+    "strength": "Check news"
+   },
+   {
+    "id": "5104157",
+    "name": "Victor Wembanyama",
+    "team": "SA",
+    "stat": "pra",
+    "line": 46.5,
+    "raw": 54.92,
+    "proj": 52.4,
+    "min": 36.0,
+    "p_over_raw": 0.6321,
+    "mk_over": 0.487,
+    "strength": null
+   },
+   {
+    "id": "4433083",
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 16.5,
+    "raw": 20.18,
+    "proj": 19.1,
+    "min": 33.3,
+    "p_over_raw": 0.5916,
+    "mk_over": 0.48,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433083",
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 3.04,
+    "proj": 2.8,
+    "min": 33.3,
+    "p_over_raw": 0.522,
+    "mk_over": 0.409,
+    "strength": "Check news"
+   },
+   {
+    "id": "4594326",
+    "name": "Kris Murray",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 12.5,
+    "raw": 16.78,
+    "proj": 15.5,
+    "min": 32.0,
+    "p_over_raw": 0.6155,
+    "mk_over": 0.487,
+    "strength": null
+   },
+   {
+    "id": "4432810",
+    "name": "Isaiah Stewart",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 14.5,
+    "raw": 19.11,
+    "proj": 17.7,
+    "min": 19.9,
+    "p_over_raw": 0.6178,
+    "mk_over": 0.491,
+    "strength": "Check news"
+   },
+   {
+    "id": "5104157",
+    "name": "Victor Wembanyama",
+    "team": "SA",
+    "stat": "pts",
+    "line": 30.5,
+    "raw": 36.49,
+    "proj": 34.6,
+    "min": 36.0,
+    "p_over_raw": 0.6009,
+    "mk_over": 0.501,
+    "strength": null
+   },
+   {
+    "id": "4594326",
+    "name": "Kris Murray",
+    "team": "MEM",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 2.87,
+    "proj": 2.5,
+    "min": 32.0,
+    "p_over_raw": 0.6547,
+    "mk_over": 0.533,
+    "strength": null
+   },
+   {
+    "id": "4395723",
+    "name": "Keldon Johnson",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 0.47,
+    "proj": 0.5,
+    "min": 22.5,
+    "p_over_raw": 0.3073,
+    "mk_over": 0.434,
+    "strength": null
+   },
+   {
+    "id": "4845367",
+    "name": "Stephon Castle",
+    "team": "SA",
+    "stat": "pts",
+    "line": 16.5,
+    "raw": 19.83,
+    "proj": 18.8,
+    "min": 34.5,
+    "p_over_raw": 0.5614,
+    "mk_over": 0.483,
+    "strength": null
+   },
+   {
+    "id": "4684806",
+    "name": "Taylor Hendricks",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.54,
+    "proj": 3.5,
+    "min": 20.3,
+    "p_over_raw": 0.4092,
+    "mk_over": 0.515,
+    "strength": null
+   },
+   {
+    "id": "5037871",
+    "name": "Dylan Harper",
+    "team": "SA",
+    "stat": "pts",
+    "line": 19.5,
+    "raw": 22.28,
+    "proj": 21.4,
+    "min": 33.5,
+    "p_over_raw": 0.5537,
+    "mk_over": 0.477,
+    "strength": null
+   },
+   {
+    "id": "4592479",
+    "name": "Julian Champagnie",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.54,
+    "proj": 2.2,
+    "min": 29.3,
+    "p_over_raw": 0.5406,
+    "mk_over": 0.609,
+    "strength": null
+   },
+   {
+    "id": "5104157",
+    "name": "Victor Wembanyama",
+    "team": "SA",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 3.82,
+    "proj": 3.7,
+    "min": 36.0,
+    "p_over_raw": 0.4903,
+    "mk_over": 0.413,
+    "strength": null
+   },
+   {
+    "id": "4845367",
+    "name": "Stephon Castle",
+    "team": "SA",
+    "stat": "pra",
+    "line": 28.5,
+    "raw": 33.39,
+    "proj": 31.9,
+    "min": 34.5,
+    "p_over_raw": 0.5841,
+    "mk_over": 0.491,
+    "strength": null
+   },
+   {
+    "id": "4903027",
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 27.5,
+    "raw": 32.08,
+    "proj": 30.7,
+    "min": 33.2,
+    "p_over_raw": 0.602,
+    "mk_over": 0.511,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433083",
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.94,
+    "proj": 4.5,
+    "min": 33.3,
+    "p_over_raw": 0.5916,
+    "mk_over": 0.501,
+    "strength": "Check news"
+   },
+   {
+    "id": "4395723",
+    "name": "Keldon Johnson",
+    "team": "SA",
+    "stat": "pts",
+    "line": 7.5,
+    "raw": 7.5,
+    "proj": 7.5,
+    "min": 22.5,
+    "p_over_raw": 0.4099,
+    "mk_over": 0.471,
+    "strength": null
+   },
+   {
+    "id": "4594326",
+    "name": "Kris Murray",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 6.5,
+    "raw": 8.31,
+    "proj": 7.8,
+    "min": 32.0,
+    "p_over_raw": 0.5256,
+    "mk_over": 0.471,
+    "strength": null
+   },
+   {
+    "id": "4845367",
+    "name": "Stephon Castle",
+    "team": "SA",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 6.42,
+    "proj": 6.1,
+    "min": 34.5,
+    "p_over_raw": 0.5302,
+    "mk_over": 0.46,
+    "strength": null
+   },
+   {
+    "id": "4600663",
+    "name": "Zach Edey",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 10.93,
+    "proj": 10.2,
+    "min": 21.1,
+    "p_over_raw": 0.5526,
+    "mk_over": 0.505,
+    "strength": null
+   },
+   {
+    "id": "5037871",
+    "name": "Dylan Harper",
+    "team": "SA",
+    "stat": "pra",
+    "line": 28.5,
+    "raw": 31.73,
+    "proj": 30.8,
+    "min": 33.5,
+    "p_over_raw": 0.5557,
+    "mk_over": 0.495,
+    "strength": null
+   },
+   {
+    "id": "4066259",
+    "name": "De'Aaron Fox",
+    "team": "SA",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.22,
+    "proj": 4.0,
+    "min": 32.3,
+    "p_over_raw": 0.4952,
+    "mk_over": 0.546,
+    "strength": null
+   },
+   {
+    "id": "4684806",
+    "name": "Taylor Hendricks",
+    "team": "MEM",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 1.32,
+    "proj": 1.1,
+    "min": 20.3,
+    "p_over_raw": 0.5828,
+    "mk_over": 0.621,
+    "strength": null
+   },
+   {
+    "id": "5037871",
+    "name": "Dylan Harper",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 0.95,
+    "proj": 1.1,
+    "min": 33.5,
+    "p_over_raw": 0.2921,
+    "mk_over": 0.359,
+    "strength": null
+   },
+   {
+    "id": "5112087",
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 14.5,
+    "raw": 18.26,
+    "proj": 17.1,
+    "min": 29.6,
+    "p_over_raw": 0.5746,
+    "mk_over": 0.509,
+    "strength": "Check news"
+   },
+   {
+    "id": "4594326",
+    "name": "Kris Murray",
+    "team": "MEM",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 0.74,
+    "proj": 0.7,
+    "min": 32.0,
+    "p_over_raw": 0.4644,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "4432810",
+    "name": "Isaiah Stewart",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 4.86,
+    "proj": 4.7,
+    "min": 19.9,
+    "p_over_raw": 0.4845,
+    "mk_over": 0.443,
+    "strength": "Check news"
+   },
+   {
+    "id": "5112087",
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 9.5,
+    "raw": 12.19,
+    "proj": 11.4,
+    "min": 29.6,
+    "p_over_raw": 0.5526,
+    "mk_over": 0.526,
+    "strength": "Check news"
+   },
+   {
+    "id": "5104157",
+    "name": "Victor Wembanyama",
+    "team": "SA",
+    "stat": "reb",
+    "line": 11.5,
+    "raw": 14.11,
+    "proj": 13.2,
+    "min": 36.0,
+    "p_over_raw": 0.6034,
+    "mk_over": 0.549,
+    "strength": null
+   },
+   {
+    "id": "4395630",
+    "name": "Devin Vassell",
+    "team": "SA",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 3.25,
+    "proj": 3.0,
+    "min": 33.0,
+    "p_over_raw": 0.509,
+    "mk_over": 0.467,
+    "strength": null
+   },
+   {
+    "id": "4395630",
+    "name": "Devin Vassell",
+    "team": "SA",
+    "stat": "pts",
+    "line": 11.5,
+    "raw": 11.97,
+    "proj": 11.8,
+    "min": 33.0,
+    "p_over_raw": 0.4541,
+    "mk_over": 0.484,
+    "strength": null
+   },
+   {
+    "id": "4684806",
+    "name": "Taylor Hendricks",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 12.5,
+    "raw": 13.03,
+    "proj": 12.9,
+    "min": 20.3,
+    "p_over_raw": 0.441,
+    "mk_over": 0.484,
+    "strength": null
+   },
+   {
+    "id": "4592479",
+    "name": "Julian Champagnie",
+    "team": "SA",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 10.78,
+    "proj": 10.1,
+    "min": 29.3,
+    "p_over_raw": 0.5032,
+    "mk_over": 0.485,
+    "strength": null
+   },
+   {
+    "id": "4903027",
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 3.75,
+    "proj": 3.7,
+    "min": 33.2,
+    "p_over_raw": 0.4817,
+    "mk_over": 0.452,
+    "strength": "Check news"
+   },
+   {
+    "id": "4684806",
+    "name": "Taylor Hendricks",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 7.5,
+    "raw": 8.85,
+    "proj": 8.4,
+    "min": 20.3,
+    "p_over_raw": 0.4833,
+    "mk_over": 0.496,
+    "strength": null
+   },
+   {
+    "id": "4066259",
+    "name": "De'Aaron Fox",
+    "team": "SA",
+    "stat": "ast",
+    "line": 5.5,
+    "raw": 5.56,
+    "proj": 5.6,
+    "min": 32.3,
+    "p_over_raw": 0.4466,
+    "mk_over": 0.488,
+    "strength": null
+   },
+   {
+    "id": "4845367",
+    "name": "Stephon Castle",
+    "team": "SA",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 6.9,
+    "proj": 6.8,
+    "min": 34.5,
+    "p_over_raw": 0.4899,
+    "mk_over": 0.457,
+    "strength": null
+   },
+   {
+    "id": "4592479",
+    "name": "Julian Champagnie",
+    "team": "SA",
+    "stat": "pra",
+    "line": 13.5,
+    "raw": 17.21,
+    "proj": 16.1,
+    "min": 29.3,
+    "p_over_raw": 0.558,
+    "mk_over": 0.525,
+    "strength": null
+   },
+   {
+    "id": "4903027",
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "stat": "pts",
+    "line": 16.5,
+    "raw": 18.35,
+    "proj": 17.8,
+    "min": 33.2,
+    "p_over_raw": 0.5222,
+    "mk_over": 0.505,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433083",
+    "name": "Cam Spencer",
+    "team": "MEM",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 8.19,
+    "proj": 7.7,
+    "min": 33.3,
+    "p_over_raw": 0.5869,
+    "mk_over": 0.549,
+    "strength": "Check news"
+   },
+   {
+    "id": "4600663",
+    "name": "Zach Edey",
+    "team": "MEM",
+    "stat": "pra",
+    "line": 17.5,
+    "raw": 19.88,
+    "proj": 19.2,
+    "min": 21.1,
+    "p_over_raw": 0.527,
+    "mk_over": 0.491,
+    "strength": null
+   },
+   {
+    "id": "5112087",
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.41,
+    "proj": 1.4,
+    "min": 29.6,
+    "p_over_raw": 0.3857,
+    "mk_over": 0.416,
+    "strength": "Check news"
+   },
+   {
+    "id": "4395630",
+    "name": "Devin Vassell",
+    "team": "SA",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.83,
+    "proj": 3.7,
+    "min": 33.0,
+    "p_over_raw": 0.4843,
+    "mk_over": 0.508,
+    "strength": null
+   },
+   {
+    "id": "4903027",
+    "name": "Cedric Coward",
+    "team": "MEM",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.58,
+    "proj": 2.2,
+    "min": 33.2,
+    "p_over_raw": 0.5908,
+    "mk_over": 0.605,
+    "strength": "Check news"
+   },
+   {
+    "id": "4066259",
+    "name": "De'Aaron Fox",
+    "team": "SA",
+    "stat": "pts",
+    "line": 13.5,
+    "raw": 14.59,
+    "proj": 14.2,
+    "min": 32.3,
+    "p_over_raw": 0.4861,
+    "mk_over": 0.488,
+    "strength": null
+   },
+   {
+    "id": "4592479",
+    "name": "Julian Champagnie",
+    "team": "SA",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.7,
+    "proj": 4.3,
+    "min": 29.3,
+    "p_over_raw": 0.5598,
+    "mk_over": 0.574,
+    "strength": null
+   },
+   {
+    "id": "4600663",
+    "name": "Zach Edey",
+    "team": "MEM",
+    "stat": "reb",
+    "line": 7.5,
+    "raw": 7.55,
+    "proj": 7.5,
+    "min": 21.1,
+    "p_over_raw": 0.4487,
+    "mk_over": 0.468,
+    "strength": null
+   },
+   {
+    "id": "5112087",
+    "name": "Jaylen Wells",
+    "team": "MEM",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.29,
+    "proj": 2.0,
+    "min": 29.6,
+    "p_over_raw": 0.5527,
+    "mk_over": 0.528,
+    "strength": "Check news"
+   },
+   {
+    "id": "4845367",
+    "name": "Stephon Castle",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.38,
+    "proj": 2.4,
+    "min": 34.5,
+    "p_over_raw": 0.4032,
+    "mk_over": 0.392,
+    "strength": null
+   },
+   {
+    "id": "4395723",
+    "name": "Keldon Johnson",
+    "team": "SA",
+    "stat": "pra",
+    "line": 13.5,
+    "raw": 13.89,
+    "proj": 13.8,
+    "min": 22.5,
+    "p_over_raw": 0.4506,
+    "mk_over": 0.476,
+    "strength": null
+   },
+   {
+    "id": "4395723",
+    "name": "Keldon Johnson",
+    "team": "SA",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 4.59,
+    "proj": 4.5,
+    "min": 22.5,
+    "p_over_raw": 0.4466,
+    "mk_over": 0.43,
+    "strength": null
+   },
+   {
+    "id": "4432810",
+    "name": "Isaiah Stewart",
+    "team": "MEM",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 1.23,
+    "proj": 1.0,
+    "min": 19.9,
+    "p_over_raw": 0.5682,
+    "mk_over": 0.558,
+    "strength": "Check news"
+   },
+   {
+    "id": "4592479",
+    "name": "Julian Champagnie",
+    "team": "SA",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.74,
+    "proj": 1.7,
+    "min": 29.3,
+    "p_over_raw": 0.448,
+    "mk_over": 0.439,
+    "strength": null
+   },
+   {
+    "id": "5037871",
+    "name": "Dylan Harper",
+    "team": "SA",
+    "stat": "ast",
+    "line": 4.5,
+    "raw": 4.26,
+    "proj": 4.4,
+    "min": 33.5,
+    "p_over_raw": 0.4156,
+    "mk_over": 0.426,
+    "strength": null
+   },
+   {
+    "id": "5104157",
+    "name": "Victor Wembanyama",
+    "team": "SA",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.36,
+    "proj": 2.4,
+    "min": 36.0,
+    "p_over_raw": 0.4055,
+    "mk_over": 0.416,
+    "strength": null
+   },
+   {
+    "id": "4066259",
+    "name": "De'Aaron Fox",
+    "team": "SA",
+    "stat": "pra",
+    "line": 23.5,
+    "raw": 24.63,
+    "proj": 24.3,
+    "min": 32.3,
+    "p_over_raw": 0.4765,
+    "mk_over": 0.48,
+    "strength": null
+   },
+   {
+    "id": "5037871",
+    "name": "Dylan Harper",
+    "team": "SA",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 5.13,
+    "proj": 4.9,
+    "min": 33.5,
+    "p_over_raw": 0.517,
+    "mk_over": 0.521,
+    "strength": null
+   },
+   {
+    "id": "4395630",
+    "name": "Devin Vassell",
+    "team": "SA",
+    "stat": "pra",
+    "line": 17.5,
+    "raw": 19.13,
+    "proj": 18.7,
+    "min": 33.0,
+    "p_over_raw": 0.5063,
+    "mk_over": 0.512,
     "strength": null
    }
   ],
