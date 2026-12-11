@@ -9564,8 +9564,12 @@
   "away": "OKC",
   "home_id": "21",
   "away_id": "25",
-  "status": "open",
-  "locked": "2026-12-11T02:22:39.690540+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T02:22:39.690540+00:00",
+  "profit": -1.0,
+  "actual": "final 123-104 (away-home)",
+  "graded": "2026-12-11T04:38:02.581114+00:00",
+  "profit_u": -1.25
  },
  {
   "uid": "401937113:spread:PHX",
@@ -9585,8 +9589,12 @@
   "away": "OKC",
   "home_id": "21",
   "away_id": "25",
-  "status": "open",
-  "locked": "2026-12-11T02:22:39.690540+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T02:22:39.690540+00:00",
+  "profit": -1.0,
+  "actual": "PHX lost by 19",
+  "graded": "2026-12-11T04:38:02.581114+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401937114:ml:GS",
