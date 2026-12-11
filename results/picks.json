@@ -9614,8 +9614,12 @@
   "away": "DEN",
   "home_id": "9",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "win",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": 1.1,
+  "actual": "final 117-142 (away-home)",
+  "graded": "2026-12-11T05:38:06.353476+00:00",
+  "profit_u": 2.475
  },
  {
   "uid": "401937114:spread:GS",
@@ -9635,8 +9639,12 @@
   "away": "DEN",
   "home_id": "9",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "win",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": 0.943,
+  "actual": "GS by 25",
+  "graded": "2026-12-11T05:38:06.353476+00:00",
+  "profit_u": 2.357
  },
  {
   "uid": "401937114:total:Under",
@@ -9656,8 +9664,12 @@
   "away": "DEN",
   "home_id": "9",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": -1.0,
+  "actual": "259 pts",
+  "graded": "2026-12-11T05:38:06.353476+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401937115:ml:UTAH",
@@ -9719,8 +9731,12 @@
   "away": "MIN",
   "home_id": "23",
   "away_id": "16",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": -1.0,
+  "actual": "final 106-109 (away-home)",
+  "graded": "2026-12-11T05:38:06.353476+00:00",
+  "profit_u": -0.0
  },
  {
   "uid": "401937116:spread:MIN",
@@ -9740,7 +9756,11 @@
   "away": "MIN",
   "home_id": "23",
   "away_id": "16",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": -1.0,
+  "actual": "MIN lost by 3",
+  "graded": "2026-12-11T05:38:06.353476+00:00",
+  "profit_u": -0.5
  }
 ]
