@@ -9448,8 +9448,12 @@
   "away": "DET",
   "home_id": "20",
   "away_id": "8",
-  "status": "open",
-  "locked": "2026-12-11T00:22:31.964402+00:00"
+  "status": "win",
+  "locked": "2026-12-11T00:22:31.964402+00:00",
+  "profit": 1.59,
+  "actual": "final 110-93 (away-home)",
+  "graded": "2026-12-11T02:22:39.690540+00:00",
+  "profit_u": 3.18
  },
  {
   "uid": "401938680:spread:DET",
@@ -9469,8 +9473,12 @@
   "away": "DET",
   "home_id": "20",
   "away_id": "8",
-  "status": "open",
-  "locked": "2026-12-11T00:22:31.964402+00:00"
+  "status": "win",
+  "locked": "2026-12-11T00:22:31.964402+00:00",
+  "profit": 0.909,
+  "actual": "DET by 17",
+  "graded": "2026-12-11T02:22:39.690540+00:00",
+  "profit_u": 1.818
  },
  {
   "uid": "401938765:ml:POR",
@@ -9513,5 +9521,47 @@
   "away_id": "22",
   "status": "open",
   "locked": "2026-12-11T01:22:40.626935+00:00"
+ },
+ {
+  "uid": "401937113:ml:PHX",
+  "kind": "team",
+  "market": "Head to head",
+  "key": "ml",
+  "side": "PHX",
+  "line": null,
+  "price": 2.4,
+  "our_p": 0.486,
+  "strength": "Strong",
+  "units": 1.25,
+  "pick": "PHX to win",
+  "gid": "401937113",
+  "date": "2026-12-11T02:00Z",
+  "home": "PHX",
+  "away": "OKC",
+  "home_id": "21",
+  "away_id": "25",
+  "status": "open",
+  "locked": "2026-12-11T02:22:39.690540+00:00"
+ },
+ {
+  "uid": "401937113:spread:PHX",
+  "kind": "team",
+  "market": "Line",
+  "key": "spread",
+  "side": "PHX",
+  "line": 3.5,
+  "price": 1.952,
+  "our_p": 0.588,
+  "strength": "Lean",
+  "units": 0.5,
+  "pick": "PHX +3.5",
+  "gid": "401937113",
+  "date": "2026-12-11T02:00Z",
+  "home": "PHX",
+  "away": "OKC",
+  "home_id": "21",
+  "away_id": "25",
+  "status": "open",
+  "locked": "2026-12-11T02:22:39.690540+00:00"
  }
 ]
