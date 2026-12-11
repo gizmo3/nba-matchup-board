@@ -9364,8 +9364,12 @@
   "away": "NY",
   "home_id": "30",
   "away_id": "18",
-  "status": "open",
-  "locked": "2026-12-11T00:22:31.964402+00:00"
+  "status": "win",
+  "locked": "2026-12-11T00:22:31.964402+00:00",
+  "profit": 0.556,
+  "actual": "final 114-103 (away-home)",
+  "graded": "2026-12-11T02:37:43.009213+00:00",
+  "profit_u": 0.0
  },
  {
   "uid": "401937107:spread:NY",
@@ -9385,8 +9389,12 @@
   "away": "NY",
   "home_id": "30",
   "away_id": "18",
-  "status": "open",
-  "locked": "2026-12-11T00:22:31.964402+00:00"
+  "status": "win",
+  "locked": "2026-12-11T00:22:31.964402+00:00",
+  "profit": 0.855,
+  "actual": "NY by 11",
+  "graded": "2026-12-11T02:37:43.009213+00:00",
+  "profit_u": 0.0
  },
  {
   "uid": "401937108:ml:CHI",
@@ -9406,8 +9414,12 @@
   "away": "CHI",
   "home_id": "19",
   "away_id": "4",
-  "status": "open",
-  "locked": "2026-12-11T00:22:31.964402+00:00"
+  "status": "win",
+  "locked": "2026-12-11T00:22:31.964402+00:00",
+  "profit": 2.81,
+  "actual": "final 106-101 (away-home)",
+  "graded": "2026-12-11T02:37:43.009213+00:00",
+  "profit_u": 4.918
  },
  {
   "uid": "401937108:spread:CHI",
@@ -9427,8 +9439,12 @@
   "away": "CHI",
   "home_id": "19",
   "away_id": "4",
-  "status": "open",
-  "locked": "2026-12-11T00:22:31.964402+00:00"
+  "status": "win",
+  "locked": "2026-12-11T00:22:31.964402+00:00",
+  "profit": 0.952,
+  "actual": "CHI by 5",
+  "graded": "2026-12-11T02:37:43.009213+00:00",
+  "profit_u": 2.38
  },
  {
   "uid": "401938680:ml:DET",
