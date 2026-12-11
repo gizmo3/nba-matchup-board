@@ -9689,8 +9689,12 @@
   "away": "UTAH",
   "home_id": "13",
   "away_id": "26",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "win",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": 2.0,
+  "actual": "final 120-119 (away-home)",
+  "graded": "2026-12-11T05:53:10.158995+00:00",
+  "profit_u": 1.0
  },
  {
   "uid": "401937115:spread:UTAH",
@@ -9710,8 +9714,12 @@
   "away": "UTAH",
   "home_id": "13",
   "away_id": "26",
-  "status": "open",
-  "locked": "2026-12-11T03:22:46.272824+00:00"
+  "status": "win",
+  "locked": "2026-12-11T03:22:46.272824+00:00",
+  "profit": 0.877,
+  "actual": "UTAH by 1",
+  "graded": "2026-12-11T05:53:10.158995+00:00",
+  "profit_u": 0.219
  },
  {
   "uid": "401937116:ml:MIN",
