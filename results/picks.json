@@ -9514,8 +9514,12 @@
   "away": "POR",
   "home_id": "6",
   "away_id": "22",
-  "status": "open",
-  "locked": "2026-12-11T01:22:40.626935+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T01:22:40.626935+00:00",
+  "profit": -1.0,
+  "actual": "final 95-129 (away-home)",
+  "graded": "2026-12-11T03:52:52.341563+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401938765:spread:POR",
@@ -9535,8 +9539,12 @@
   "away": "POR",
   "home_id": "6",
   "away_id": "22",
-  "status": "open",
-  "locked": "2026-12-11T01:22:40.626935+00:00"
+  "status": "loss",
+  "locked": "2026-12-11T01:22:40.626935+00:00",
+  "profit": -1.0,
+  "actual": "POR lost by 34",
+  "graded": "2026-12-11T03:52:52.341563+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401937113:ml:PHX",

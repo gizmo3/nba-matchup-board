@@ -6878,7 +6878,10 @@
    "margin": -1.1,
    "proj_pace": 102.3,
    "mkt_spread": -1.5,
-   "mkt_total": 226.5
+   "mkt_total": 226.5,
+   "act_home": 129,
+   "act_away": 95,
+   "act_pace": 105.8
   },
   "props": [
    {
@@ -6892,7 +6895,9 @@
     "min": 22.0,
     "p_over_raw": 0.3039,
     "mk_over": 0.584,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 15.0
    },
    {
     "id": "5041939",
@@ -6905,7 +6910,9 @@
     "min": 31.1,
     "p_over_raw": 0.2318,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": 43.0,
+    "act_min": 37.0
    },
    {
     "id": "6442",
@@ -6918,7 +6925,9 @@
     "min": 27.1,
     "p_over_raw": 0.34,
     "mk_over": 0.567,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 35.0
    },
    {
     "id": "5041939",
@@ -6931,7 +6940,9 @@
     "min": 31.1,
     "p_over_raw": 0.2285,
     "mk_over": 0.48,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 37.0
    },
    {
     "id": "6442",
@@ -6944,7 +6955,9 @@
     "min": 27.1,
     "p_over_raw": 0.3104,
     "mk_over": 0.544,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 35.0
    },
    {
     "id": "5211175",
@@ -6957,7 +6970,9 @@
     "min": 22.0,
     "p_over_raw": 0.3387,
     "mk_over": 0.542,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 15.0
    },
    {
     "id": "6442",
@@ -6970,7 +6985,9 @@
     "min": 27.1,
     "p_over_raw": 0.2659,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 18.0,
+    "act_min": 35.0
    },
    {
     "id": "6442",
@@ -6983,7 +7000,9 @@
     "min": 27.1,
     "p_over_raw": 0.2467,
     "mk_over": 0.493,
-    "strength": null
+    "strength": null,
+    "act": 28.0,
+    "act_min": 35.0
    },
    {
     "id": "4278078",
@@ -6996,7 +7015,9 @@
     "min": 27.5,
     "p_over_raw": 0.3185,
     "mk_over": 0.508,
-    "strength": null
+    "strength": null,
+    "act": 15.0,
+    "act_min": 28.0
    },
    {
     "id": "5041939",
@@ -7009,7 +7030,9 @@
     "min": 31.1,
     "p_over_raw": 0.2996,
     "mk_over": 0.499,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 37.0
    },
    {
     "id": "4278078",
@@ -7022,7 +7045,9 @@
     "min": 27.5,
     "p_over_raw": 0.4355,
     "mk_over": 0.592,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 28.0
    },
    {
     "id": "6442",
@@ -7035,7 +7060,9 @@
     "min": 27.1,
     "p_over_raw": 0.3678,
     "mk_over": 0.545,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 35.0
    },
    {
     "id": "5041939",
@@ -7048,7 +7075,9 @@
     "min": 31.1,
     "p_over_raw": 0.3056,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 37.0
    },
    {
     "id": "4278078",
@@ -7061,7 +7090,9 @@
     "min": 27.5,
     "p_over_raw": 0.319,
     "mk_over": 0.509,
-    "strength": null
+    "strength": null,
+    "act": 20.0,
+    "act_min": 28.0
    },
    {
     "id": "4683678",
@@ -7074,7 +7105,9 @@
     "min": 31.1,
     "p_over_raw": 0.4575,
     "mk_over": 0.6,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 21.0
    },
    {
     "id": "5041939",
@@ -7087,7 +7120,9 @@
     "min": 31.1,
     "p_over_raw": 0.3922,
     "mk_over": 0.54,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 37.0
    },
    {
     "id": "4431736",
@@ -7100,7 +7135,9 @@
     "min": 32.9,
     "p_over_raw": 0.4132,
     "mk_over": 0.549,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 32.0
    },
    {
     "id": "5211175",
@@ -7113,7 +7150,9 @@
     "min": 22.0,
     "p_over_raw": 0.3119,
     "mk_over": 0.469,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 15.0
    },
    {
     "id": "5211175",
@@ -7126,7 +7165,9 @@
     "min": 22.0,
     "p_over_raw": 0.4177,
     "mk_over": 0.544,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 15.0
    },
    {
     "id": "4279888",
@@ -7139,7 +7180,9 @@
     "min": 29.4,
     "p_over_raw": 0.4184,
     "mk_over": 0.524,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 32.0
    },
    {
     "id": "4278078",
@@ -7152,7 +7195,9 @@
     "min": 27.5,
     "p_over_raw": 0.2947,
     "mk_over": 0.437,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 28.0
    },
    {
     "id": "4278049",
@@ -7165,7 +7210,9 @@
     "min": 21.7,
     "p_over_raw": 0.3918,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 31.0
    },
    {
     "id": "4431736",
@@ -7178,7 +7225,9 @@
     "min": 32.9,
     "p_over_raw": 0.4639,
     "mk_over": 0.571,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 32.0
    },
    {
     "id": "4873153",
@@ -7191,7 +7240,9 @@
     "min": 20.0,
     "p_over_raw": 0.6198,
     "mk_over": 0.511,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 9.0,
+    "act_min": 18.0
    },
    {
     "id": "4683678",
@@ -7204,7 +7255,9 @@
     "min": 31.1,
     "p_over_raw": 0.4004,
     "mk_over": 0.497,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 21.0
    },
    {
     "id": "4066211",
@@ -7217,7 +7270,9 @@
     "min": 21.4,
     "p_over_raw": 0.6806,
     "mk_over": 0.559,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 10.0,
+    "act_min": 19.0
    },
    {
     "id": "4278049",
@@ -7230,7 +7285,9 @@
     "min": 21.7,
     "p_over_raw": 0.4519,
     "mk_over": 0.532,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 31.0
    },
    {
     "id": "4279888",
@@ -7243,7 +7300,9 @@
     "min": 29.4,
     "p_over_raw": 0.4031,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 15.0,
+    "act_min": 32.0
    },
    {
     "id": "4279888",
@@ -7256,7 +7315,9 @@
     "min": 29.4,
     "p_over_raw": 0.3808,
     "mk_over": 0.479,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 32.0
    },
    {
     "id": "5081727",
@@ -7269,7 +7330,9 @@
     "min": 28.1,
     "p_over_raw": 0.5544,
     "mk_over": 0.469,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 27.0
    },
    {
     "id": "4278078",
@@ -7282,7 +7345,9 @@
     "min": 27.5,
     "p_over_raw": 0.3664,
     "mk_over": 0.454,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 28.0
    },
    {
     "id": "5081727",
@@ -7295,7 +7360,9 @@
     "min": 28.1,
     "p_over_raw": 0.5012,
     "mk_over": 0.561,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 27.0
    },
    {
     "id": "4683678",
@@ -7308,7 +7375,9 @@
     "min": 31.1,
     "p_over_raw": 0.51,
     "mk_over": 0.564,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 21.0
    },
    {
     "id": "4278049",
@@ -7321,7 +7390,9 @@
     "min": 21.7,
     "p_over_raw": 0.436,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 32.0,
+    "act_min": 31.0
    },
    {
     "id": "4683678",
@@ -7334,7 +7405,9 @@
     "min": 31.1,
     "p_over_raw": 0.4462,
     "mk_over": 0.511,
-    "strength": null
+    "strength": null,
+    "act": 15.0,
+    "act_min": 21.0
    },
    {
     "id": "5081727",
@@ -7347,7 +7420,9 @@
     "min": 28.1,
     "p_over_raw": 0.469,
     "mk_over": 0.511,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 27.0
    },
    {
     "id": "4431736",
@@ -7360,7 +7435,9 @@
     "min": 32.9,
     "p_over_raw": 0.5234,
     "mk_over": 0.475,
-    "strength": null
+    "strength": null,
+    "act": 4,
+    "act_min": 32.0
    },
    {
     "id": "3138160",
@@ -7373,7 +7450,9 @@
     "min": 19.5,
     "p_over_raw": 0.5007,
     "mk_over": 0.476,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 7.0,
+    "act_min": 16.0
    },
    {
     "id": "4066211",
@@ -7386,7 +7465,9 @@
     "min": 21.4,
     "p_over_raw": 0.4848,
     "mk_over": 0.512,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 3.0,
+    "act_min": 19.0
    },
    {
     "id": "5081727",
@@ -7399,7 +7480,9 @@
     "min": 28.1,
     "p_over_raw": 0.372,
     "mk_over": 0.427,
-    "strength": null
+    "strength": null,
+    "act": 4,
+    "act_min": 27.0
    },
    {
     "id": "4683021",
@@ -7412,7 +7495,9 @@
     "min": 32.3,
     "p_over_raw": 0.4609,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 27.0,
+    "act_min": 33.0
    },
    {
     "id": "3138160",
@@ -7425,7 +7510,9 @@
     "min": 19.5,
     "p_over_raw": 0.5273,
     "mk_over": 0.484,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 12.0,
+    "act_min": 16.0
    },
    {
     "id": "4431736",
@@ -7438,7 +7525,9 @@
     "min": 32.9,
     "p_over_raw": 0.4765,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 24.0,
+    "act_min": 32.0
    },
    {
     "id": "3138160",
@@ -7451,7 +7540,9 @@
     "min": 19.5,
     "p_over_raw": 0.4689,
     "mk_over": 0.439,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 16.0
    },
    {
     "id": "5105565",
@@ -7464,7 +7555,9 @@
     "min": 30.0,
     "p_over_raw": 0.4902,
     "mk_over": 0.523,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 27.0
    },
    {
     "id": "5105565",
@@ -7477,7 +7570,9 @@
     "min": 30.0,
     "p_over_raw": 0.5004,
     "mk_over": 0.481,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 27.0
    },
    {
     "id": "4683021",
@@ -7490,7 +7585,9 @@
     "min": 32.3,
     "p_over_raw": 0.4453,
     "mk_over": 0.479,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 33.0
    },
    {
     "id": "4279888",
@@ -7503,7 +7600,9 @@
     "min": 29.4,
     "p_over_raw": 0.3767,
     "mk_over": 0.413,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 32.0
    },
    {
     "id": "4683021",
@@ -7516,7 +7615,9 @@
     "min": 32.3,
     "p_over_raw": 0.404,
     "mk_over": 0.385,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 33.0
    },
    {
     "id": "4683021",
@@ -7529,7 +7630,9 @@
     "min": 32.3,
     "p_over_raw": 0.4857,
     "mk_over": 0.508,
-    "strength": null
+    "strength": null,
+    "act": 40.0,
+    "act_min": 33.0
    },
    {
     "id": "5081727",
@@ -7542,7 +7645,9 @@
     "min": 28.1,
     "p_over_raw": 0.5041,
     "mk_over": 0.479,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 27.0
    },
    {
     "id": "4431736",
@@ -7555,7 +7660,9 @@
     "min": 32.9,
     "p_over_raw": 0.5031,
     "mk_over": 0.505,
-    "strength": null
+    "strength": null,
+    "act": 17.0,
+    "act_min": 32.0
    },
    {
     "id": "4683021",
@@ -7568,7 +7675,9 @@
     "min": 32.3,
     "p_over_raw": 0.4999,
     "mk_over": 0.483,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 33.0
    },
    {
     "id": "4873153",
@@ -7581,7 +7690,9 @@
     "min": 20.0,
     "p_over_raw": 0.5766,
     "mk_over": 0.562,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 18.0
    },
    {
     "id": "4279888",
@@ -7594,7 +7705,9 @@
     "min": 29.4,
     "p_over_raw": 0.5426,
     "mk_over": 0.531,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 32.0
    },
    {
     "id": "4278049",
@@ -7607,7 +7720,9 @@
     "min": 21.7,
     "p_over_raw": 0.5326,
     "mk_over": 0.543,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 31.0
    },
    {
     "id": "3138160",
@@ -7620,7 +7735,9 @@
     "min": 19.5,
     "p_over_raw": 0.4681,
     "mk_over": 0.457,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 3.0,
+    "act_min": 16.0
    },
    {
     "id": "4683678",
@@ -7633,7 +7750,9 @@
     "min": 31.1,
     "p_over_raw": 0.5954,
     "mk_over": 0.592,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 21.0
    },
    {
     "id": "5105565",
@@ -7646,7 +7765,9 @@
     "min": 30.0,
     "p_over_raw": 0.3974,
     "mk_over": 0.401,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 27.0
    },
    {
     "id": "5105565",
@@ -7659,10 +7780,12 @@
     "min": 30.0,
     "p_over_raw": 0.5086,
     "mk_over": 0.507,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 27.0
    }
   ],
-  "graded": false
+  "graded": true
  },
  "401937113": {
   "team": {
@@ -10786,6 +10909,895 @@
     "min": 23.2,
     "p_over_raw": 0.5184,
     "mk_over": 0.519,
+    "strength": null
+   }
+  ],
+  "graded": false
+ },
+ "401937117": {
+  "team": {
+   "home": "LAC",
+   "away": "HOU",
+   "home_id": "12",
+   "away_id": "10",
+   "raw_total": 224.7,
+   "raw_margin": -8.0,
+   "total": 222.7,
+   "margin": -9.2,
+   "proj_pace": 99.5,
+   "mkt_spread": 9.5,
+   "mkt_total": 220.5
+  },
+  "props": [
+   {
+    "id": "4433192",
+    "name": "Tari Eason",
+    "team": "HOU",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 0.95,
+    "proj": 0.8,
+    "min": 27.2,
+    "p_over_raw": 0.4507,
+    "mk_over": 0.621,
+    "strength": "Check news"
+   },
+   {
+    "id": "4432639",
+    "name": "Jabari Smith Jr.",
+    "team": "HOU",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.54,
+    "proj": 1.5,
+    "min": 28.9,
+    "p_over_raw": 0.407,
+    "mk_over": 0.592,
+    "strength": null
+   },
+   {
+    "id": "3913176",
+    "name": "Brandon Ingram",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 20.5,
+    "raw": 16.61,
+    "proj": 17.6,
+    "min": 26.8,
+    "p_over_raw": 0.3062,
+    "mk_over": 0.508,
+    "strength": null
+   },
+   {
+    "id": "4684740",
+    "name": "Amen Thompson",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 6.5,
+    "raw": 5.25,
+    "proj": 5.6,
+    "min": 29.5,
+    "p_over_raw": 0.3381,
+    "mk_over": 0.531,
+    "strength": null
+   },
+   {
+    "id": "3913176",
+    "name": "Brandon Ingram",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 29.5,
+    "raw": 24.85,
+    "proj": 26.1,
+    "min": 26.8,
+    "p_over_raw": 0.3272,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "4396907",
+    "name": "Darius Garland",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 15.17,
+    "proj": 15.7,
+    "min": 27.4,
+    "p_over_raw": 0.3487,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "4066648",
+    "name": "Rui Hachimura",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 12.5,
+    "raw": 11.61,
+    "proj": 11.8,
+    "min": 26.9,
+    "p_over_raw": 0.3855,
+    "mk_over": 0.53,
+    "strength": null
+   },
+   {
+    "id": "4432639",
+    "name": "Jabari Smith Jr.",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 13.5,
+    "raw": 12.06,
+    "proj": 12.4,
+    "min": 28.9,
+    "p_over_raw": 0.3664,
+    "mk_over": 0.52,
+    "strength": null
+   },
+   {
+    "id": "4396907",
+    "name": "Darius Garland",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 26.5,
+    "raw": 22.18,
+    "proj": 23.4,
+    "min": 27.4,
+    "p_over_raw": 0.3195,
+    "mk_over": 0.501,
+    "strength": null
+   },
+   {
+    "id": "2991230",
+    "name": "Fred VanVleet",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 1.96,
+    "proj": 2.1,
+    "min": 26.4,
+    "p_over_raw": 0.3425,
+    "mk_over": 0.509,
+    "strength": null
+   },
+   {
+    "id": "4432639",
+    "name": "Jabari Smith Jr.",
+    "team": "HOU",
+    "stat": "pra",
+    "line": 21.5,
+    "raw": 19.21,
+    "proj": 19.8,
+    "min": 28.9,
+    "p_over_raw": 0.369,
+    "mk_over": 0.52,
+    "strength": null
+   },
+   {
+    "id": "5254165",
+    "name": "Keaton Wagler",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 12.57,
+    "proj": 11.2,
+    "min": 23.3,
+    "p_over_raw": 0.6101,
+    "mk_over": 0.477,
+    "strength": "Check news"
+   },
+   {
+    "id": "3913176",
+    "name": "Brandon Ingram",
+    "team": "LAC",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.25,
+    "proj": 1.3,
+    "min": 26.8,
+    "p_over_raw": 0.3456,
+    "mk_over": 0.503,
+    "strength": null
+   },
+   {
+    "id": "2991230",
+    "name": "Fred VanVleet",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 11.5,
+    "raw": 10.77,
+    "proj": 10.9,
+    "min": 26.4,
+    "p_over_raw": 0.3876,
+    "mk_over": 0.517,
+    "strength": null
+   },
+   {
+    "id": "2991230",
+    "name": "Fred VanVleet",
+    "team": "HOU",
+    "stat": "ast",
+    "line": 4.5,
+    "raw": 4.58,
+    "proj": 4.5,
+    "min": 26.4,
+    "p_over_raw": 0.4419,
+    "mk_over": 0.571,
+    "strength": null
+   },
+   {
+    "id": "4066648",
+    "name": "Rui Hachimura",
+    "team": "LAC",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.55,
+    "proj": 1.5,
+    "min": 26.9,
+    "p_over_raw": 0.4142,
+    "mk_over": 0.556,
+    "strength": null
+   },
+   {
+    "id": "3202",
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "stat": "pra",
+    "line": 28.5,
+    "raw": 26.2,
+    "proj": 26.8,
+    "min": 29.4,
+    "p_over_raw": 0.3835,
+    "mk_over": 0.523,
+    "strength": null
+   },
+   {
+    "id": "4711272",
+    "name": "Reed Sheppard",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 11.74,
+    "proj": 10.7,
+    "min": 22.8,
+    "p_over_raw": 0.571,
+    "mk_over": 0.459,
+    "strength": "Check news"
+   },
+   {
+    "id": "2991230",
+    "name": "Fred VanVleet",
+    "team": "HOU",
+    "stat": "pra",
+    "line": 19.5,
+    "raw": 17.43,
+    "proj": 18.0,
+    "min": 26.4,
+    "p_over_raw": 0.3688,
+    "mk_over": 0.509,
+    "strength": null
+   },
+   {
+    "id": "3202",
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 19.5,
+    "raw": 19.21,
+    "proj": 19.1,
+    "min": 29.4,
+    "p_over_raw": 0.4314,
+    "mk_over": 0.526,
+    "strength": null
+   },
+   {
+    "id": "4684740",
+    "name": "Amen Thompson",
+    "team": "HOU",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 2.76,
+    "proj": 3.0,
+    "min": 29.5,
+    "p_over_raw": 0.342,
+    "mk_over": 0.463,
+    "strength": null
+   },
+   {
+    "id": "3202",
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 4.09,
+    "proj": 4.5,
+    "min": 29.4,
+    "p_over_raw": 0.3122,
+    "mk_over": 0.433,
+    "strength": null
+   },
+   {
+    "id": "4684740",
+    "name": "Amen Thompson",
+    "team": "HOU",
+    "stat": "pra",
+    "line": 26.5,
+    "raw": 24.38,
+    "proj": 24.9,
+    "min": 29.5,
+    "p_over_raw": 0.3835,
+    "mk_over": 0.499,
+    "strength": null
+   },
+   {
+    "id": "4066648",
+    "name": "Rui Hachimura",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 19.5,
+    "raw": 18.78,
+    "proj": 18.9,
+    "min": 26.9,
+    "p_over_raw": 0.4122,
+    "mk_over": 0.516,
+    "strength": null
+   },
+   {
+    "id": "2991139",
+    "name": "Kris Dunn",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 3.06,
+    "proj": 2.9,
+    "min": 22.9,
+    "p_over_raw": 0.4958,
+    "mk_over": 0.581,
+    "strength": null
+   },
+   {
+    "id": "4433192",
+    "name": "Tari Eason",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 6.8,
+    "proj": 6.1,
+    "min": 27.2,
+    "p_over_raw": 0.6392,
+    "mk_over": 0.538,
+    "strength": "Check news"
+   },
+   {
+    "id": "3913176",
+    "name": "Brandon Ingram",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 4.6,
+    "proj": 4.8,
+    "min": 26.8,
+    "p_over_raw": 0.3561,
+    "mk_over": 0.463,
+    "strength": null
+   },
+   {
+    "id": "3448",
+    "name": "Brook Lopez",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 9.5,
+    "raw": 11.18,
+    "proj": 10.6,
+    "min": 21.5,
+    "p_over_raw": 0.4606,
+    "mk_over": 0.529,
+    "strength": null
+   },
+   {
+    "id": "3936099",
+    "name": "Derrick Jones Jr.",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 0.76,
+    "proj": 1.0,
+    "min": 24.5,
+    "p_over_raw": 0.2443,
+    "mk_over": 0.353,
+    "strength": null
+   },
+   {
+    "id": "4396907",
+    "name": "Darius Garland",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 1.53,
+    "proj": 1.8,
+    "min": 27.4,
+    "p_over_raw": 0.2746,
+    "mk_over": 0.394,
+    "strength": null
+   },
+   {
+    "id": "3913176",
+    "name": "Brandon Ingram",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 3.61,
+    "proj": 3.6,
+    "min": 26.8,
+    "p_over_raw": 0.4355,
+    "mk_over": 0.524,
+    "strength": null
+   },
+   {
+    "id": "4065778",
+    "name": "Max Strus",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 7.5,
+    "raw": 8.23,
+    "proj": 7.9,
+    "min": 25.2,
+    "p_over_raw": 0.4446,
+    "mk_over": 0.504,
+    "strength": null
+   },
+   {
+    "id": "2991230",
+    "name": "Fred VanVleet",
+    "team": "HOU",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.14,
+    "proj": 2.2,
+    "min": 26.4,
+    "p_over_raw": 0.3802,
+    "mk_over": 0.465,
+    "strength": null
+   },
+   {
+    "id": "3202",
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 3.18,
+    "proj": 3.3,
+    "min": 29.4,
+    "p_over_raw": 0.3916,
+    "mk_over": 0.485,
+    "strength": null
+   },
+   {
+    "id": "2991139",
+    "name": "Kris Dunn",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 4.5,
+    "raw": 5.59,
+    "proj": 5.2,
+    "min": 22.9,
+    "p_over_raw": 0.4553,
+    "mk_over": 0.504,
+    "strength": null
+   },
+   {
+    "id": "3448",
+    "name": "Brook Lopez",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.47,
+    "proj": 1.5,
+    "min": 21.5,
+    "p_over_raw": 0.3561,
+    "mk_over": 0.444,
+    "strength": null
+   },
+   {
+    "id": "2990992",
+    "name": "Marcus Smart",
+    "team": "HOU",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.02,
+    "proj": 1.2,
+    "min": 25.4,
+    "p_over_raw": 0.2782,
+    "mk_over": 0.368,
+    "strength": null
+   },
+   {
+    "id": "3448",
+    "name": "Brook Lopez",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 4.61,
+    "proj": 4.5,
+    "min": 21.5,
+    "p_over_raw": 0.4424,
+    "mk_over": 0.508,
+    "strength": null
+   },
+   {
+    "id": "3936099",
+    "name": "Derrick Jones Jr.",
+    "team": "LAC",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 10.95,
+    "proj": 10.1,
+    "min": 24.5,
+    "p_over_raw": 0.5427,
+    "mk_over": 0.495,
+    "strength": null
+   },
+   {
+    "id": "4432639",
+    "name": "Jabari Smith Jr.",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 6.5,
+    "raw": 5.43,
+    "proj": 5.7,
+    "min": 28.9,
+    "p_over_raw": 0.3532,
+    "mk_over": 0.43,
+    "strength": null
+   },
+   {
+    "id": "2990992",
+    "name": "Marcus Smart",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 6.5,
+    "raw": 6.77,
+    "proj": 6.6,
+    "min": 25.4,
+    "p_over_raw": 0.404,
+    "mk_over": 0.454,
+    "strength": null
+   },
+   {
+    "id": "4396907",
+    "name": "Darius Garland",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 5.66,
+    "proj": 5.9,
+    "min": 27.4,
+    "p_over_raw": 0.3782,
+    "mk_over": 0.451,
+    "strength": null
+   },
+   {
+    "id": "3936099",
+    "name": "Derrick Jones Jr.",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.82,
+    "proj": 3.7,
+    "min": 24.5,
+    "p_over_raw": 0.4663,
+    "mk_over": 0.52,
+    "strength": null
+   },
+   {
+    "id": "4065778",
+    "name": "Max Strus",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 3.08,
+    "proj": 2.9,
+    "min": 25.2,
+    "p_over_raw": 0.5111,
+    "mk_over": 0.455,
+    "strength": null
+   },
+   {
+    "id": "3202",
+    "name": "Kevin Durant",
+    "team": "HOU",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.62,
+    "proj": 1.6,
+    "min": 29.4,
+    "p_over_raw": 0.4336,
+    "mk_over": 0.496,
+    "strength": null
+   },
+   {
+    "id": "3448",
+    "name": "Brook Lopez",
+    "team": "LAC",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.26,
+    "proj": 1.3,
+    "min": 21.5,
+    "p_over_raw": 0.3464,
+    "mk_over": 0.417,
+    "strength": null
+   },
+   {
+    "id": "2990992",
+    "name": "Marcus Smart",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 2.49,
+    "proj": 2.5,
+    "min": 25.4,
+    "p_over_raw": 0.4369,
+    "mk_over": 0.4,
+    "strength": null
+   },
+   {
+    "id": "4684740",
+    "name": "Amen Thompson",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 16.5,
+    "raw": 16.38,
+    "proj": 16.3,
+    "min": 29.5,
+    "p_over_raw": 0.4341,
+    "mk_over": 0.466,
+    "strength": null
+   },
+   {
+    "id": "4396907",
+    "name": "Darius Garland",
+    "team": "LAC",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.07,
+    "proj": 2.2,
+    "min": 27.4,
+    "p_over_raw": 0.3649,
+    "mk_over": 0.416,
+    "strength": null
+   },
+   {
+    "id": "4871144",
+    "name": "Alperen Sengun",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 20.5,
+    "raw": 21.84,
+    "proj": 21.2,
+    "min": 30.5,
+    "p_over_raw": 0.4825,
+    "mk_over": 0.508,
+    "strength": null
+   },
+   {
+    "id": "4066648",
+    "name": "Rui Hachimura",
+    "team": "LAC",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.91,
+    "proj": 1.8,
+    "min": 26.9,
+    "p_over_raw": 0.4349,
+    "mk_over": 0.477,
+    "strength": null
+   },
+   {
+    "id": "4871144",
+    "name": "Alperen Sengun",
+    "team": "HOU",
+    "stat": "reb",
+    "line": 9.5,
+    "raw": 8.75,
+    "proj": 8.9,
+    "min": 30.5,
+    "p_over_raw": 0.4,
+    "mk_over": 0.447,
+    "strength": null
+   },
+   {
+    "id": "4065778",
+    "name": "Max Strus",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.0,
+    "proj": 3.8,
+    "min": 25.2,
+    "p_over_raw": 0.5012,
+    "mk_over": 0.532,
+    "strength": null
+   },
+   {
+    "id": "3448",
+    "name": "Brook Lopez",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 16.5,
+    "raw": 17.2,
+    "proj": 16.9,
+    "min": 21.5,
+    "p_over_raw": 0.4414,
+    "mk_over": 0.484,
+    "strength": null
+   },
+   {
+    "id": "4433192",
+    "name": "Tari Eason",
+    "team": "HOU",
+    "stat": "pts",
+    "line": 7.5,
+    "raw": 10.01,
+    "proj": 9.2,
+    "min": 27.2,
+    "p_over_raw": 0.5403,
+    "mk_over": 0.519,
+    "strength": "Check news"
+   },
+   {
+    "id": "2991139",
+    "name": "Kris Dunn",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.46,
+    "proj": 3.4,
+    "min": 22.9,
+    "p_over_raw": 0.4333,
+    "mk_over": 0.412,
+    "strength": null
+   },
+   {
+    "id": "4871144",
+    "name": "Alperen Sengun",
+    "team": "HOU",
+    "stat": "pra",
+    "line": 36.5,
+    "raw": 37.68,
+    "proj": 37.2,
+    "min": 30.5,
+    "p_over_raw": 0.4813,
+    "mk_over": 0.515,
+    "strength": null
+   },
+   {
+    "id": "5254165",
+    "name": "Keaton Wagler",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 2.82,
+    "proj": 2.7,
+    "min": 23.3,
+    "p_over_raw": 0.4631,
+    "mk_over": 0.443,
+    "strength": "Check news"
+   },
+   {
+    "id": "4066648",
+    "name": "Rui Hachimura",
+    "team": "LAC",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 5.19,
+    "proj": 5.2,
+    "min": 26.9,
+    "p_over_raw": 0.4069,
+    "mk_over": 0.43,
+    "strength": null
+   },
+   {
+    "id": "4711272",
+    "name": "Reed Sheppard",
+    "team": "HOU",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.49,
+    "proj": 2.2,
+    "min": 22.8,
+    "p_over_raw": 0.5737,
+    "mk_over": 0.557,
+    "strength": "Check news"
+   },
+   {
+    "id": "2990992",
+    "name": "Marcus Smart",
+    "team": "HOU",
+    "stat": "pra",
+    "line": 11.5,
+    "raw": 12.5,
+    "proj": 12.1,
+    "min": 25.4,
+    "p_over_raw": 0.4605,
+    "mk_over": 0.475,
+    "strength": null
+   },
+   {
+    "id": "2991139",
+    "name": "Kris Dunn",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 10.5,
+    "raw": 12.39,
+    "proj": 11.8,
+    "min": 22.9,
+    "p_over_raw": 0.5168,
+    "mk_over": 0.528,
+    "strength": null
+   },
+   {
+    "id": "3936099",
+    "name": "Derrick Jones Jr.",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 13.5,
+    "raw": 15.39,
+    "proj": 14.8,
+    "min": 24.5,
+    "p_over_raw": 0.5052,
+    "mk_over": 0.497,
+    "strength": null
+   },
+   {
+    "id": "4065778",
+    "name": "Max Strus",
+    "team": "LAC",
+    "stat": "pra",
+    "line": 13.5,
+    "raw": 15.57,
+    "proj": 14.9,
+    "min": 25.2,
+    "p_over_raw": 0.5126,
+    "mk_over": 0.529,
+    "strength": null
+   },
+   {
+    "id": "2990992",
+    "name": "Marcus Smart",
+    "team": "HOU",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 3.04,
+    "proj": 2.9,
+    "min": 25.4,
+    "p_over_raw": 0.5025,
+    "mk_over": 0.515,
+    "strength": null
+   },
+   {
+    "id": "4871144",
+    "name": "Alperen Sengun",
+    "team": "HOU",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 6.96,
+    "proj": 6.8,
+    "min": 30.5,
+    "p_over_raw": 0.4905,
+    "mk_over": 0.484,
+    "strength": null
+   },
+   {
+    "id": "4065778",
+    "name": "Max Strus",
+    "team": "LAC",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.04,
+    "proj": 1.9,
+    "min": 25.2,
+    "p_over_raw": 0.4912,
+    "mk_over": 0.488,
     "strength": null
    }
   ],
