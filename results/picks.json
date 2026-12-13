@@ -10064,8 +10064,12 @@
   "away": "BOS",
   "home_id": "17",
   "away_id": "2",
-  "status": "open",
-  "locked": "2026-12-13T20:18:42.793463+00:00"
+  "status": "win",
+  "locked": "2026-12-13T20:18:42.793463+00:00",
+  "profit": 0.337,
+  "actual": "final 115-105 (away-home)",
+  "graded": "2026-12-13T22:43:59.200670+00:00",
+  "profit_u": 0.0
  },
  {
   "uid": "401910098:spread:BOS",
@@ -10085,8 +10089,12 @@
   "away": "BOS",
   "home_id": "17",
   "away_id": "2",
-  "status": "open",
-  "locked": "2026-12-13T20:18:42.793463+00:00"
+  "status": "win",
+  "locked": "2026-12-13T20:18:42.793463+00:00",
+  "profit": 0.87,
+  "actual": "BOS by 10",
+  "graded": "2026-12-13T22:43:59.200670+00:00",
+  "profit_u": 0.0
  },
  {
   "uid": "401910100:ml:DET",
