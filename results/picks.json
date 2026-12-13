@@ -9839,8 +9839,12 @@
   "away": "CHA",
   "home_id": "27",
   "away_id": "30",
-  "status": "open",
-  "locked": "2026-12-13T00:26:17.280778+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T00:26:17.280778+00:00",
+  "profit": -1.0,
+  "actual": "final 96-90 (away-home)",
+  "graded": "2026-12-13T02:41:28.447006+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910091:spread:WSH",
@@ -9860,8 +9864,12 @@
   "away": "CHA",
   "home_id": "27",
   "away_id": "30",
-  "status": "open",
-  "locked": "2026-12-13T00:26:17.280778+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T00:26:17.280778+00:00",
+  "profit": -1.0,
+  "actual": "WSH lost by 6",
+  "graded": "2026-12-13T02:41:28.447006+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910092:ml:PHI",
