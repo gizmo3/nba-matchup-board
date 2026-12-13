@@ -9862,5 +9862,26 @@
   "away_id": "30",
   "status": "open",
   "locked": "2026-12-13T00:26:17.280778+00:00"
+ },
+ {
+  "uid": "401910092:ml:PHI",
+  "kind": "team",
+  "market": "Head to head",
+  "key": "ml",
+  "side": "PHI",
+  "line": null,
+  "price": 1.8,
+  "our_p": 0.594,
+  "strength": "Lean",
+  "units": 0.5,
+  "pick": "PHI to win",
+  "gid": "401910092",
+  "date": "2026-12-13T00:30Z",
+  "home": "PHI",
+  "away": "ORL",
+  "home_id": "20",
+  "away_id": "19",
+  "status": "open",
+  "locked": "2026-12-13T00:41:15.990984+00:00"
  }
 ]
