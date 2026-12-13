@@ -9889,8 +9889,12 @@
   "away": "ORL",
   "home_id": "20",
   "away_id": "19",
-  "status": "open",
-  "locked": "2026-12-13T00:41:15.990984+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T00:41:15.990984+00:00",
+  "profit": -1.0,
+  "actual": "final 118-100 (away-home)",
+  "graded": "2026-12-13T03:11:37.571037+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910093:ml:GS",
