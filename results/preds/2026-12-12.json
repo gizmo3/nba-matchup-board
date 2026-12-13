@@ -5357,7 +5357,10 @@
    "margin": 0.3,
    "proj_pace": 101.2,
    "mkt_spread": 5.5,
-   "mkt_total": 236.5
+   "mkt_total": 236.5,
+   "act_home": 123,
+   "act_away": 137,
+   "act_pace": 108.7
   },
   "props": [
    {
@@ -5371,7 +5374,9 @@
     "min": 25.2,
     "p_over_raw": 0.4055,
     "mk_over": 0.645,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 26.0
    },
    {
     "id": "3112335",
@@ -5384,7 +5389,9 @@
     "min": 32.2,
     "p_over_raw": 0.3261,
     "mk_over": 0.523,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 30.0
    },
    {
     "id": "3112335",
@@ -5397,7 +5404,9 @@
     "min": 32.2,
     "p_over_raw": 0.2906,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 34.0,
+    "act_min": 30.0
    },
    {
     "id": "3064290",
@@ -5410,7 +5419,9 @@
     "min": 25.2,
     "p_over_raw": 0.3172,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 26.0
    },
    {
     "id": "4432181",
@@ -5423,7 +5434,9 @@
     "min": 21.8,
     "p_over_raw": 0.7224,
     "mk_over": 0.523,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 17.0,
+    "act_min": 16.0
    },
    {
     "id": "3138196",
@@ -5436,7 +5449,9 @@
     "min": 25.5,
     "p_over_raw": 0.4415,
     "mk_over": 0.604,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 23.0
    },
    {
     "id": "3112335",
@@ -5449,7 +5464,9 @@
     "min": 32.2,
     "p_over_raw": 0.3653,
     "mk_over": 0.537,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 30.0
    },
    {
     "id": "3138196",
@@ -5462,7 +5479,9 @@
     "min": 25.5,
     "p_over_raw": 0.3835,
     "mk_over": 0.532,
-    "strength": null
+    "strength": null,
+    "act": 13.0,
+    "act_min": 23.0
    },
    {
     "id": "3138196",
@@ -5475,7 +5494,9 @@
     "min": 25.5,
     "p_over_raw": 0.4626,
     "mk_over": 0.6,
-    "strength": null
+    "strength": null,
+    "act": 2,
+    "act_min": 23.0
    },
    {
     "id": "5041955",
@@ -5488,7 +5509,9 @@
     "min": 31.3,
     "p_over_raw": 0.379,
     "mk_over": 0.52,
-    "strength": null
+    "strength": null,
+    "act": 11.0,
+    "act_min": 34.0
    },
    {
     "id": "3978",
@@ -5501,7 +5524,9 @@
     "min": 25.4,
     "p_over_raw": 0.4374,
     "mk_over": 0.574,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 21.0
    },
    {
     "id": "5041955",
@@ -5514,7 +5539,9 @@
     "min": 31.3,
     "p_over_raw": 0.3449,
     "mk_over": 0.505,
-    "strength": null
+    "strength": null,
+    "act": 16.0,
+    "act_min": 34.0
    },
    {
     "id": "3102530",
@@ -5527,7 +5554,9 @@
     "min": 19.0,
     "p_over_raw": 0.3814,
     "mk_over": 0.512,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 15.0,
+    "act_min": 25.0
    },
    {
     "id": "3102530",
@@ -5540,7 +5569,9 @@
     "min": 19.0,
     "p_over_raw": 0.6804,
     "mk_over": 0.519,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 6.0,
+    "act_min": 25.0
    },
    {
     "id": "3936299",
@@ -5553,7 +5584,9 @@
     "min": 31.9,
     "p_over_raw": 0.413,
     "mk_over": 0.552,
-    "strength": null
+    "strength": null,
+    "act": 5,
+    "act_min": 32.0
    },
    {
     "id": "3936299",
@@ -5566,7 +5599,9 @@
     "min": 31.9,
     "p_over_raw": 0.3118,
     "mk_over": 0.463,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 32.0
    },
    {
     "id": "3064290",
@@ -5579,7 +5614,9 @@
     "min": 25.2,
     "p_over_raw": 0.3189,
     "mk_over": 0.476,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 26.0
    },
    {
     "id": "5105839",
@@ -5592,7 +5629,9 @@
     "min": 24.5,
     "p_over_raw": 0.6186,
     "mk_over": 0.517,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 35.0,
+    "act_min": 30.0
    },
    {
     "id": "5041955",
@@ -5605,7 +5644,9 @@
     "min": 31.3,
     "p_over_raw": 0.3184,
     "mk_over": 0.457,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 34.0
    },
    {
     "id": "3112335",
@@ -5618,7 +5659,9 @@
     "min": 32.2,
     "p_over_raw": 0.3278,
     "mk_over": 0.456,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 30.0
    },
    {
     "id": "3064290",
@@ -5631,7 +5674,9 @@
     "min": 25.2,
     "p_over_raw": 0.4264,
     "mk_over": 0.537,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 26.0
    },
    {
     "id": "3138196",
@@ -5644,7 +5689,9 @@
     "min": 25.5,
     "p_over_raw": 0.3594,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 26.0,
+    "act_min": 23.0
    },
    {
     "id": "3936299",
@@ -5657,7 +5704,9 @@
     "min": 31.9,
     "p_over_raw": 0.4021,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": 40.0,
+    "act_min": 32.0
    },
    {
     "id": "4066336",
@@ -5670,7 +5719,9 @@
     "min": 29.2,
     "p_over_raw": 0.688,
     "mk_over": 0.567,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 23.0
    },
    {
     "id": "3102530",
@@ -5683,7 +5734,9 @@
     "min": 19.0,
     "p_over_raw": 0.4494,
     "mk_over": 0.543,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 11.0,
+    "act_min": 25.0
    },
    {
     "id": "3936299",
@@ -5696,7 +5749,9 @@
     "min": 31.9,
     "p_over_raw": 0.415,
     "mk_over": 0.483,
-    "strength": null
+    "strength": null,
+    "act": 31.0,
+    "act_min": 32.0
    },
    {
     "id": "5041955",
@@ -5709,7 +5764,9 @@
     "min": 31.3,
     "p_over_raw": 0.4007,
     "mk_over": 0.501,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 34.0
    },
    {
     "id": "4066336",
@@ -5722,7 +5779,9 @@
     "min": 29.2,
     "p_over_raw": 0.5748,
     "mk_over": 0.505,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 23.0
    },
    {
     "id": "4066336",
@@ -5735,7 +5794,9 @@
     "min": 29.2,
     "p_over_raw": 0.432,
     "mk_over": 0.521,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 23.0
    },
    {
     "id": "3102530",
@@ -5748,7 +5809,9 @@
     "min": 19.0,
     "p_over_raw": 0.3465,
     "mk_over": 0.433,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 1,
+    "act_min": 25.0
    },
    {
     "id": "4873138",
@@ -5761,7 +5824,9 @@
     "min": 30.7,
     "p_over_raw": 0.4936,
     "mk_over": 0.561,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 18.0
    },
    {
     "id": "5041955",
@@ -5774,7 +5839,9 @@
     "min": 31.3,
     "p_over_raw": 0.3494,
     "mk_over": 0.433,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 34.0
    },
    {
     "id": "4397077",
@@ -5787,7 +5854,9 @@
     "min": 22.6,
     "p_over_raw": 0.4285,
     "mk_over": 0.48,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 19.0
    },
    {
     "id": "4431767",
@@ -5800,7 +5869,9 @@
     "min": 29.4,
     "p_over_raw": 0.4654,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 29.0
    },
    {
     "id": "5105839",
@@ -5813,7 +5884,9 @@
     "min": 24.5,
     "p_over_raw": 0.5394,
     "mk_over": 0.467,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 6,
+    "act_min": 30.0
    },
    {
     "id": "3112335",
@@ -5826,7 +5899,9 @@
     "min": 32.2,
     "p_over_raw": 0.3677,
     "mk_over": 0.443,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 30.0
    },
    {
     "id": "4431767",
@@ -5839,7 +5914,9 @@
     "min": 29.4,
     "p_over_raw": 0.3231,
     "mk_over": 0.405,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 29.0
    },
    {
     "id": "3978",
@@ -5852,7 +5929,9 @@
     "min": 25.4,
     "p_over_raw": 0.4516,
     "mk_over": 0.5,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 21.0
    },
    {
     "id": "4431767",
@@ -5865,7 +5944,9 @@
     "min": 29.4,
     "p_over_raw": 0.4288,
     "mk_over": 0.501,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 29.0
    },
    {
     "id": "3102530",
@@ -5878,7 +5959,9 @@
     "min": 19.0,
     "p_over_raw": 0.4525,
     "mk_over": 0.519,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 32.0,
+    "act_min": 25.0
    },
    {
     "id": "4873138",
@@ -5891,7 +5974,9 @@
     "min": 30.7,
     "p_over_raw": 0.5292,
     "mk_over": 0.581,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 18.0
    },
    {
     "id": "4397077",
@@ -5904,7 +5989,9 @@
     "min": 22.6,
     "p_over_raw": 0.5022,
     "mk_over": 0.559,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 19.0
    },
    {
     "id": "4873138",
@@ -5917,7 +6004,9 @@
     "min": 30.7,
     "p_over_raw": 0.5173,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 18.0
    },
    {
     "id": "3978",
@@ -5930,7 +6019,9 @@
     "min": 25.4,
     "p_over_raw": 0.4549,
     "mk_over": 0.511,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 21.0
    },
    {
     "id": "3138196",
@@ -5943,7 +6034,9 @@
     "min": 25.5,
     "p_over_raw": 0.3489,
     "mk_over": 0.405,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 23.0
    },
    {
     "id": "4066336",
@@ -5956,7 +6049,9 @@
     "min": 29.2,
     "p_over_raw": 0.5539,
     "mk_over": 0.501,
-    "strength": null
+    "strength": null,
+    "act": 15.0,
+    "act_min": 23.0
    },
    {
     "id": "4433627",
@@ -5969,7 +6064,9 @@
     "min": 33.2,
     "p_over_raw": 0.5324,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 32.0
    },
    {
     "id": "3936299",
@@ -5982,7 +6079,9 @@
     "min": 31.9,
     "p_over_raw": 0.3873,
     "mk_over": 0.438,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 32.0
    },
    {
     "id": "4432181",
@@ -5995,7 +6094,9 @@
     "min": 21.8,
     "p_over_raw": 0.4891,
     "mk_over": 0.456,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2,
+    "act_min": 16.0
    },
    {
     "id": "4431767",
@@ -6008,7 +6109,9 @@
     "min": 29.4,
     "p_over_raw": 0.4447,
     "mk_over": 0.477,
-    "strength": null
+    "strength": null,
+    "act": 23.0,
+    "act_min": 29.0
    },
    {
     "id": "4433627",
@@ -6021,7 +6124,9 @@
     "min": 33.2,
     "p_over_raw": 0.524,
     "mk_over": 0.491,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 32.0
    },
    {
     "id": "4873138",
@@ -6034,7 +6139,9 @@
     "min": 30.7,
     "p_over_raw": 0.5346,
     "mk_over": 0.501,
-    "strength": null
+    "strength": null,
+    "act": 11.0,
+    "act_min": 18.0
    },
    {
     "id": "3064290",
@@ -6047,7 +6154,9 @@
     "min": 25.2,
     "p_over_raw": 0.3755,
     "mk_over": 0.405,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 26.0
    },
    {
     "id": "4066336",
@@ -6060,7 +6169,9 @@
     "min": 29.2,
     "p_over_raw": 0.567,
     "mk_over": 0.54,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 23.0
    },
    {
     "id": "4433627",
@@ -6073,7 +6184,9 @@
     "min": 33.2,
     "p_over_raw": 0.5142,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 32.0
    },
    {
     "id": "4873138",
@@ -6086,7 +6199,9 @@
     "min": 30.7,
     "p_over_raw": 0.439,
     "mk_over": 0.433,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 18.0
    },
    {
     "id": "5105839",
@@ -6099,7 +6214,9 @@
     "min": 24.5,
     "p_over_raw": 0.4179,
     "mk_over": 0.427,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 9.0,
+    "act_min": 30.0
    },
    {
     "id": "4431767",
@@ -6112,7 +6229,9 @@
     "min": 29.4,
     "p_over_raw": 0.4641,
     "mk_over": 0.457,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 29.0
    },
    {
     "id": "4433627",
@@ -6125,7 +6244,9 @@
     "min": 33.2,
     "p_over_raw": 0.4094,
     "mk_over": 0.417,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 32.0
    },
    {
     "id": "4433627",
@@ -6138,10 +6259,12 @@
     "min": 33.2,
     "p_over_raw": 0.4844,
     "mk_over": 0.5,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 32.0
    }
   ],
-  "graded": false
+  "graded": true
  },
  "401910097": {
   "team": {

@@ -9989,8 +9989,12 @@
   "away": "DEN",
   "home_id": "26",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-13T02:56:35.001120+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T02:56:35.001120+00:00",
+  "profit": -1.0,
+  "actual": "final 137-123 (away-home)",
+  "graded": "2026-12-13T05:01:51.991945+00:00",
+  "profit_u": -2.5
  },
  {
   "uid": "401910096:spread:UTAH",
@@ -10010,8 +10014,12 @@
   "away": "DEN",
   "home_id": "26",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-13T02:56:35.001120+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T02:56:35.001120+00:00",
+  "profit": -1.0,
+  "actual": "UTAH lost by 14",
+  "graded": "2026-12-13T05:01:51.991945+00:00",
+  "profit_u": -2.5
  },
  {
   "uid": "401910096:total:Under",
@@ -10031,7 +10039,11 @@
   "away": "DEN",
   "home_id": "26",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-13T02:56:35.001120+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T02:56:35.001120+00:00",
+  "profit": -1.0,
+  "actual": "260 pts",
+  "graded": "2026-12-13T05:01:51.991945+00:00",
+  "profit_u": -0.5
  }
 ]
