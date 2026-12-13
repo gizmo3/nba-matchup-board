@@ -9914,8 +9914,12 @@
   "away": "GS",
   "home_id": "5",
   "away_id": "9",
-  "status": "open",
-  "locked": "2026-12-13T01:26:22.354457+00:00"
+  "status": "win",
+  "locked": "2026-12-13T01:26:22.354457+00:00",
+  "profit": 1.24,
+  "actual": "final 116-106 (away-home)",
+  "graded": "2026-12-13T03:41:41.294457+00:00",
+  "profit_u": 2.17
  },
  {
   "uid": "401910093:spread:GS",
@@ -9935,8 +9939,12 @@
   "away": "GS",
   "home_id": "5",
   "away_id": "9",
-  "status": "open",
-  "locked": "2026-12-13T01:26:22.354457+00:00"
+  "status": "win",
+  "locked": "2026-12-13T01:26:22.354457+00:00",
+  "profit": 0.87,
+  "actual": "GS by 10",
+  "graded": "2026-12-13T03:41:41.294457+00:00",
+  "profit_u": 1.74
  },
  {
   "uid": "401910095:ml:MIN",
