@@ -9925,5 +9925,26 @@
   "away_id": "9",
   "status": "open",
   "locked": "2026-12-13T01:26:22.354457+00:00"
+ },
+ {
+  "uid": "401910095:ml:MIN",
+  "kind": "team",
+  "market": "Head to head",
+  "key": "ml",
+  "side": "MIN",
+  "line": null,
+  "price": 1.901,
+  "our_p": 0.588,
+  "strength": "Strong",
+  "units": 1.0,
+  "pick": "MIN to win",
+  "gid": "401910095",
+  "date": "2026-12-13T02:00Z",
+  "home": "PHX",
+  "away": "MIN",
+  "home_id": "21",
+  "away_id": "16",
+  "status": "open",
+  "locked": "2026-12-13T02:11:27.761731+00:00"
  }
 ]
