@@ -11,7 +11,10 @@
    "margin": 10.8,
    "proj_pace": 101.3,
    "mkt_spread": -8.5,
-   "mkt_total": 227.5
+   "mkt_total": 227.5,
+   "act_home": 136,
+   "act_away": 103,
+   "act_pace": 103.0
   },
   "props": [
    {
@@ -25,7 +28,9 @@
     "min": 18.1,
     "p_over_raw": 0.3404,
     "mk_over": 0.505,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 23.0
    },
    {
     "id": "4903027",
@@ -38,7 +43,9 @@
     "min": 28.5,
     "p_over_raw": 0.3359,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 30.0
    },
    {
     "id": "5082206",
@@ -51,7 +58,9 @@
     "min": 26.9,
     "p_over_raw": 0.5765,
     "mk_over": 0.442,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 25.0
    },
    {
     "id": "4684806",
@@ -64,7 +73,9 @@
     "min": 21.3,
     "p_over_raw": 0.6128,
     "mk_over": 0.481,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 6.0,
+    "act_min": 21.0
    },
    {
     "id": "5112087",
@@ -77,7 +88,9 @@
     "min": 24.7,
     "p_over_raw": 0.3642,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 20.0
    },
    {
     "id": "4997526",
@@ -90,7 +103,9 @@
     "min": 21.4,
     "p_over_raw": 0.4173,
     "mk_over": 0.524,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 17.0
    },
    {
     "id": "4395725",
@@ -103,7 +118,9 @@
     "min": 32.5,
     "p_over_raw": 0.4376,
     "mk_over": 0.553,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 32.0
    },
    {
     "id": "4600663",
@@ -116,7 +133,9 @@
     "min": 18.1,
     "p_over_raw": 0.3485,
     "mk_over": 0.477,
-    "strength": null
+    "strength": null,
+    "act": 29.0,
+    "act_min": 23.0
    },
    {
     "id": "4903027",
@@ -129,7 +148,9 @@
     "min": 28.5,
     "p_over_raw": 0.3963,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": 43.0,
+    "act_min": 30.0
    },
    {
     "id": "5112087",
@@ -142,7 +163,9 @@
     "min": 24.7,
     "p_over_raw": 0.3341,
     "mk_over": 0.446,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 20.0
    },
    {
     "id": "5112087",
@@ -155,7 +178,9 @@
     "min": 24.7,
     "p_over_raw": 0.3849,
     "mk_over": 0.48,
-    "strength": null
+    "strength": null,
+    "act": 15.0,
+    "act_min": 20.0
    },
    {
     "id": "4395725",
@@ -168,7 +193,9 @@
     "min": 32.5,
     "p_over_raw": 0.4588,
     "mk_over": 0.538,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 32.0
    },
    {
     "id": "4432810",
@@ -181,7 +208,9 @@
     "min": 18.1,
     "p_over_raw": 0.4126,
     "mk_over": 0.476,
-    "strength": null
+    "strength": null,
+    "act": 10.0,
+    "act_min": 19.0
    },
    {
     "id": "4997526",
@@ -194,7 +223,9 @@
     "min": 21.4,
     "p_over_raw": 0.4261,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 17.0
    },
    {
     "id": "4395725",
@@ -207,7 +238,9 @@
     "min": 32.5,
     "p_over_raw": 0.4635,
     "mk_over": 0.52,
-    "strength": null
+    "strength": null,
+    "act": 17.0,
+    "act_min": 32.0
    },
    {
     "id": "4591725",
@@ -220,7 +253,9 @@
     "min": 27.6,
     "p_over_raw": 0.4352,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 20.0
    },
    {
     "id": "4591725",
@@ -233,7 +268,9 @@
     "min": 27.6,
     "p_over_raw": 0.481,
     "mk_over": 0.546,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 20.0
    },
    {
     "id": "4997526",
@@ -246,7 +283,9 @@
     "min": 21.4,
     "p_over_raw": 0.3987,
     "mk_over": 0.485,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 8.0,
+    "act_min": 17.0
    },
    {
     "id": "4433083",
@@ -259,7 +298,9 @@
     "min": 29.0,
     "p_over_raw": 0.4722,
     "mk_over": 0.515,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 29.0
    },
    {
     "id": "4432810",
@@ -272,7 +313,9 @@
     "min": 18.1,
     "p_over_raw": 0.4741,
     "mk_over": 0.535,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 19.0
    },
    {
     "id": "4591725",
@@ -285,7 +328,9 @@
     "min": 27.6,
     "p_over_raw": 0.4434,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 20.0
    },
    {
     "id": "4600663",
@@ -298,7 +343,9 @@
     "min": 18.1,
     "p_over_raw": 0.4085,
     "mk_over": 0.485,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 23.0
    },
    {
     "id": "4432810",
@@ -311,7 +358,9 @@
     "min": 18.1,
     "p_over_raw": 0.4082,
     "mk_over": 0.485,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 19.0
    },
    {
     "id": "4395725",
@@ -324,7 +373,9 @@
     "min": 32.5,
     "p_over_raw": 0.4098,
     "mk_over": 0.476,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 32.0
    },
    {
     "id": "4432848",
@@ -337,7 +388,9 @@
     "min": 29.4,
     "p_over_raw": 0.5497,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 0.0,
+    "act_min": 31.0
    },
    {
     "id": "4432848",
@@ -350,7 +403,9 @@
     "min": 29.4,
     "p_over_raw": 0.391,
     "mk_over": 0.454,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 31.0
    },
    {
     "id": "4395725",
@@ -363,7 +418,9 @@
     "min": 32.5,
     "p_over_raw": 0.4423,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 32.0
    },
    {
     "id": "4432848",
@@ -376,7 +433,9 @@
     "min": 29.4,
     "p_over_raw": 0.4744,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 31.0
    },
    {
     "id": "5105623",
@@ -389,7 +448,9 @@
     "min": 27.6,
     "p_over_raw": 0.4806,
     "mk_over": 0.508,
-    "strength": null
+    "strength": null,
+    "act": 13.0,
+    "act_min": 27.0
    },
    {
     "id": "4432848",
@@ -402,7 +463,9 @@
     "min": 29.4,
     "p_over_raw": 0.3819,
     "mk_over": 0.433,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 31.0
    },
    {
     "id": "5112087",
@@ -415,7 +478,9 @@
     "min": 24.7,
     "p_over_raw": 0.4725,
     "mk_over": 0.43,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 20.0
    },
    {
     "id": "4591725",
@@ -428,7 +493,9 @@
     "min": 27.6,
     "p_over_raw": 0.4415,
     "mk_over": 0.489,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 20.0
    },
    {
     "id": "4903027",
@@ -441,7 +508,9 @@
     "min": 28.5,
     "p_over_raw": 0.4353,
     "mk_over": 0.491,
-    "strength": null
+    "strength": null,
+    "act": 7.0,
+    "act_min": 30.0
    },
    {
     "id": "4433083",
@@ -454,7 +523,9 @@
     "min": 29.0,
     "p_over_raw": 0.4518,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 5,
+    "act_min": 29.0
    },
    {
     "id": "5082206",
@@ -467,7 +538,9 @@
     "min": 26.9,
     "p_over_raw": 0.5375,
     "mk_over": 0.485,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 25.0
    },
    {
     "id": "4594326",
@@ -480,7 +553,9 @@
     "min": 26.6,
     "p_over_raw": 0.4541,
     "mk_over": 0.471,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 28.0
    },
    {
     "id": "4433083",
@@ -493,7 +568,9 @@
     "min": 29.0,
     "p_over_raw": 0.48,
     "mk_over": 0.524,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 29.0
    },
    {
     "id": "5082206",
@@ -506,7 +583,9 @@
     "min": 26.9,
     "p_over_raw": 0.5071,
     "mk_over": 0.537,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 25.0
    },
    {
     "id": "5112087",
@@ -519,7 +598,9 @@
     "min": 24.7,
     "p_over_raw": 0.506,
     "mk_over": 0.532,
-    "strength": null
+    "strength": null,
+    "act": 2,
+    "act_min": 20.0
    },
    {
     "id": "4433083",
@@ -532,7 +613,9 @@
     "min": 29.0,
     "p_over_raw": 0.4799,
     "mk_over": 0.513,
-    "strength": null
+    "strength": null,
+    "act": 36.0,
+    "act_min": 29.0
    },
    {
     "id": "5082206",
@@ -545,7 +628,9 @@
     "min": 26.9,
     "p_over_raw": 0.518,
     "mk_over": 0.525,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 25.0
    },
    {
     "id": "4903027",
@@ -558,7 +643,9 @@
     "min": 28.5,
     "p_over_raw": 0.4191,
     "mk_over": 0.455,
-    "strength": null
+    "strength": null,
+    "act": 6,
+    "act_min": 30.0
    },
    {
     "id": "4594326",
@@ -571,7 +658,9 @@
     "min": 26.6,
     "p_over_raw": 0.5028,
     "mk_over": 0.525,
-    "strength": null
+    "strength": null,
+    "act": 20.0,
+    "act_min": 28.0
    },
    {
     "id": "4433083",
@@ -584,7 +673,9 @@
     "min": 29.0,
     "p_over_raw": 0.5242,
     "mk_over": 0.552,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 29.0
    },
    {
     "id": "4997526",
@@ -597,7 +688,9 @@
     "min": 21.4,
     "p_over_raw": 0.3532,
     "mk_over": 0.376,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 17.0
    },
    {
     "id": "4594326",
@@ -610,7 +703,9 @@
     "min": 26.6,
     "p_over_raw": 0.4706,
     "mk_over": 0.499,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 28.0
    },
    {
     "id": "4432848",
@@ -623,7 +718,9 @@
     "min": 29.4,
     "p_over_raw": 0.4966,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": 25.0,
+    "act_min": 31.0
    },
    {
     "id": "4903027",
@@ -636,7 +733,9 @@
     "min": 28.5,
     "p_over_raw": 0.5389,
     "mk_over": 0.512,
-    "strength": null
+    "strength": null,
+    "act": 11.0,
+    "act_min": 30.0
    },
    {
     "id": "5105623",
@@ -649,7 +748,9 @@
     "min": 27.6,
     "p_over_raw": 0.5306,
     "mk_over": 0.544,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 27.0
    },
    {
     "id": "4684806",
@@ -662,7 +763,9 @@
     "min": 21.3,
     "p_over_raw": 0.5131,
     "mk_over": 0.499,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 21.0
    },
    {
     "id": "5105623",
@@ -675,7 +778,9 @@
     "min": 27.6,
     "p_over_raw": 0.3651,
     "mk_over": 0.363,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 27.0
    },
    {
     "id": "5105623",
@@ -688,7 +793,9 @@
     "min": 27.6,
     "p_over_raw": 0.4907,
     "mk_over": 0.497,
-    "strength": null
+    "strength": null,
+    "act": 22.0,
+    "act_min": 27.0
    },
    {
     "id": "4997526",
@@ -701,7 +808,9 @@
     "min": 21.4,
     "p_over_raw": 0.4235,
     "mk_over": 0.434,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 17.0
    },
    {
     "id": "4591725",
@@ -714,6 +823,624 @@
     "min": 27.6,
     "p_over_raw": 0.5797,
     "mk_over": 0.577,
+    "strength": null,
+    "act": 1,
+    "act_min": 20.0
+   }
+  ],
+  "graded": true
+ },
+ "401910091": {
+  "team": {
+   "home": "WSH",
+   "away": "CHA",
+   "home_id": "27",
+   "away_id": "30",
+   "raw_total": 215.1,
+   "raw_margin": 3.2,
+   "total": 215.8,
+   "margin": 1.3,
+   "proj_pace": 97.6,
+   "mkt_spread": 1.5,
+   "mkt_total": 216.5
+  },
+  "props": [
+   {
+    "id": "5144126",
+    "name": "Will Riley",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 5.5,
+    "raw": 4.34,
+    "proj": 4.7,
+    "min": 13.0,
+    "p_over_raw": 0.3078,
+    "mk_over": 0.536,
+    "strength": null
+   },
+   {
+    "id": "5160992",
+    "name": "Alex Sarr",
+    "team": "WSH",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 0.91,
+    "proj": 0.8,
+    "min": 23.1,
+    "p_over_raw": 0.4365,
+    "mk_over": 0.636,
+    "strength": null
+   },
+   {
+    "id": "5142718",
+    "name": "AJ Dybantsa",
+    "team": "WSH",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 2.35,
+    "proj": 2.4,
+    "min": 30.4,
+    "p_over_raw": 0.3978,
+    "mk_over": 0.6,
+    "strength": null
+   },
+   {
+    "id": "5160992",
+    "name": "Alex Sarr",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 7.5,
+    "raw": 6.47,
+    "proj": 6.7,
+    "min": 23.1,
+    "p_over_raw": 0.3312,
+    "mk_over": 0.532,
+    "strength": null
+   },
+   {
+    "id": "3032979",
+    "name": "Dennis Schroder",
+    "team": "CHA",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 4.79,
+    "proj": 4.1,
+    "min": 27.5,
+    "p_over_raw": 0.6832,
+    "mk_over": 0.475,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433287",
+    "name": "Brandon Miller",
+    "team": "CHA",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.42,
+    "proj": 2.4,
+    "min": 27.0,
+    "p_over_raw": 0.4128,
+    "mk_over": 0.584,
+    "strength": null
+   },
+   {
+    "id": "4395651",
+    "name": "Coby White",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 20.5,
+    "raw": 18.11,
+    "proj": 18.7,
+    "min": 24.2,
+    "p_over_raw": 0.3617,
+    "mk_over": 0.52,
+    "strength": null
+   },
+   {
+    "id": "5142718",
+    "name": "AJ Dybantsa",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 14.88,
+    "proj": 15.6,
+    "min": 30.4,
+    "p_over_raw": 0.3335,
+    "mk_over": 0.5,
+    "strength": null
+   },
+   {
+    "id": "6583",
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 0.44,
+    "proj": 0.5,
+    "min": 31.7,
+    "p_over_raw": 0.2575,
+    "mk_over": 0.45,
+    "strength": null
+   },
+   {
+    "id": "4395651",
+    "name": "Coby White",
+    "team": "CHA",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.49,
+    "proj": 2.5,
+    "min": 24.2,
+    "p_over_raw": 0.3994,
+    "mk_over": 0.556,
+    "strength": null
+   },
+   {
+    "id": "5174563",
+    "name": "Kyshawn George",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 15.5,
+    "raw": 14.16,
+    "proj": 14.5,
+    "min": 29.8,
+    "p_over_raw": 0.3793,
+    "mk_over": 0.515,
+    "strength": null
+   },
+   {
+    "id": "3135045",
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 13.5,
+    "raw": 11.72,
+    "proj": 12.2,
+    "min": 25.6,
+    "p_over_raw": 0.3536,
+    "mk_over": 0.491,
+    "strength": null
+   },
+   {
+    "id": "5104155",
+    "name": "Bilal Coulibaly",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 5.5,
+    "raw": 5.61,
+    "proj": 5.5,
+    "min": 22.8,
+    "p_over_raw": 0.3857,
+    "mk_over": 0.512,
+    "strength": null
+   },
+   {
+    "id": "4433287",
+    "name": "Brandon Miller",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 19.5,
+    "raw": 17.94,
+    "proj": 18.3,
+    "min": 27.0,
+    "p_over_raw": 0.381,
+    "mk_over": 0.513,
+    "strength": null
+   },
+   {
+    "id": "5174563",
+    "name": "Kyshawn George",
+    "team": "WSH",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 3.81,
+    "proj": 4.0,
+    "min": 29.8,
+    "p_over_raw": 0.3634,
+    "mk_over": 0.508,
+    "strength": null
+   },
+   {
+    "id": "4066218",
+    "name": "Grant Williams",
+    "team": "CHA",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.23,
+    "proj": 2.0,
+    "min": 22.9,
+    "p_over_raw": 0.5568,
+    "mk_over": 0.43,
+    "strength": "Check news"
+   },
+   {
+    "id": "4396971",
+    "name": "Naz Reid",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 16.77,
+    "proj": 16.9,
+    "min": 28.8,
+    "p_over_raw": 0.4096,
+    "mk_over": 0.517,
+    "strength": null
+   },
+   {
+    "id": "5160992",
+    "name": "Alex Sarr",
+    "team": "WSH",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 3.85,
+    "proj": 4.3,
+    "min": 23.1,
+    "p_over_raw": 0.294,
+    "mk_over": 0.443,
+    "strength": null
+   },
+   {
+    "id": "4395651",
+    "name": "Coby White",
+    "team": "CHA",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 2.8,
+    "proj": 3.0,
+    "min": 24.2,
+    "p_over_raw": 0.3482,
+    "mk_over": 0.491,
+    "strength": null
+   },
+   {
+    "id": "4433287",
+    "name": "Brandon Miller",
+    "team": "CHA",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 3.6,
+    "proj": 3.8,
+    "min": 27.0,
+    "p_over_raw": 0.3401,
+    "mk_over": 0.476,
+    "strength": null
+   },
+   {
+    "id": "5174563",
+    "name": "Kyshawn George",
+    "team": "WSH",
+    "stat": "ast",
+    "line": 4.5,
+    "raw": 3.18,
+    "proj": 3.6,
+    "min": 29.8,
+    "p_over_raw": 0.304,
+    "mk_over": 0.43,
+    "strength": null
+   },
+   {
+    "id": "3135045",
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 2.89,
+    "proj": 3.0,
+    "min": 25.6,
+    "p_over_raw": 0.3566,
+    "mk_over": 0.469,
+    "strength": null
+   },
+   {
+    "id": "4395651",
+    "name": "Coby White",
+    "team": "CHA",
+    "stat": "ast",
+    "line": 4.5,
+    "raw": 4.47,
+    "proj": 4.5,
+    "min": 24.2,
+    "p_over_raw": 0.4257,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "3032979",
+    "name": "Dennis Schroder",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 5.5,
+    "raw": 8.02,
+    "proj": 7.2,
+    "min": 27.5,
+    "p_over_raw": 0.4811,
+    "mk_over": 0.541,
+    "strength": "Check news"
+   },
+   {
+    "id": "6583",
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 24.5,
+    "raw": 23.58,
+    "proj": 23.7,
+    "min": 31.7,
+    "p_over_raw": 0.4136,
+    "mk_over": 0.48,
+    "strength": null
+   },
+   {
+    "id": "4433249",
+    "name": "Moussa Diabate",
+    "team": "CHA",
+    "stat": "reb",
+    "line": 10.5,
+    "raw": 10.18,
+    "proj": 10.2,
+    "min": 27.3,
+    "p_over_raw": 0.4342,
+    "mk_over": 0.511,
+    "strength": null
+   },
+   {
+    "id": "3135045",
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 2.74,
+    "proj": 3.0,
+    "min": 25.6,
+    "p_over_raw": 0.3443,
+    "mk_over": 0.434,
+    "strength": null
+   },
+   {
+    "id": "4396971",
+    "name": "Naz Reid",
+    "team": "CHA",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 2.11,
+    "proj": 2.2,
+    "min": 28.8,
+    "p_over_raw": 0.365,
+    "mk_over": 0.455,
+    "strength": null
+   },
+   {
+    "id": "3135045",
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.39,
+    "proj": 2.4,
+    "min": 25.6,
+    "p_over_raw": 0.4011,
+    "mk_over": 0.477,
+    "strength": null
+   },
+   {
+    "id": "4277905",
+    "name": "Trae Young",
+    "team": "WSH",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.84,
+    "proj": 2.7,
+    "min": 29.9,
+    "p_over_raw": 0.4801,
+    "mk_over": 0.413,
+    "strength": null
+   },
+   {
+    "id": "4433249",
+    "name": "Moussa Diabate",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 9.5,
+    "raw": 10.15,
+    "proj": 9.9,
+    "min": 27.3,
+    "p_over_raw": 0.4528,
+    "mk_over": 0.5,
+    "strength": null
+   },
+   {
+    "id": "6583",
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 3.1,
+    "proj": 2.9,
+    "min": 31.7,
+    "p_over_raw": 0.4821,
+    "mk_over": 0.537,
+    "strength": null
+   },
+   {
+    "id": "4277905",
+    "name": "Trae Young",
+    "team": "WSH",
+    "stat": "pts",
+    "line": 16.5,
+    "raw": 17.34,
+    "proj": 17.0,
+    "min": 29.9,
+    "p_over_raw": 0.4597,
+    "mk_over": 0.491,
+    "strength": null
+   },
+   {
+    "id": "4433249",
+    "name": "Moussa Diabate",
+    "team": "CHA",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 2.47,
+    "proj": 2.5,
+    "min": 27.3,
+    "p_over_raw": 0.4337,
+    "mk_over": 0.389,
+    "strength": null
+   },
+   {
+    "id": "4066218",
+    "name": "Grant Williams",
+    "team": "CHA",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.12,
+    "proj": 3.2,
+    "min": 22.9,
+    "p_over_raw": 0.3912,
+    "mk_over": 0.447,
+    "strength": "Check news"
+   },
+   {
+    "id": "4396971",
+    "name": "Naz Reid",
+    "team": "CHA",
+    "stat": "reb",
+    "line": 8.5,
+    "raw": 7.98,
+    "proj": 8.1,
+    "min": 28.8,
+    "p_over_raw": 0.4128,
+    "mk_over": 0.467,
+    "strength": null
+   },
+   {
+    "id": "4066218",
+    "name": "Grant Williams",
+    "team": "CHA",
+    "stat": "pts",
+    "line": 6.5,
+    "raw": 8.92,
+    "proj": 8.1,
+    "min": 22.9,
+    "p_over_raw": 0.5402,
+    "mk_over": 0.524,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433287",
+    "name": "Brandon Miller",
+    "team": "CHA",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 2.93,
+    "proj": 3.1,
+    "min": 27.0,
+    "p_over_raw": 0.3679,
+    "mk_over": 0.412,
+    "strength": null
+   },
+   {
+    "id": "5142718",
+    "name": "AJ Dybantsa",
+    "team": "WSH",
+    "stat": "reb",
+    "line": 6.5,
+    "raw": 6.88,
+    "proj": 6.7,
+    "min": 30.4,
+    "p_over_raw": 0.4781,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "5104155",
+    "name": "Bilal Coulibaly",
+    "team": "WSH",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.21,
+    "proj": 3.3,
+    "min": 22.8,
+    "p_over_raw": 0.396,
+    "mk_over": 0.437,
+    "strength": null
+   },
+   {
+    "id": "5142718",
+    "name": "AJ Dybantsa",
+    "team": "WSH",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.03,
+    "proj": 1.2,
+    "min": 30.4,
+    "p_over_raw": 0.3193,
+    "mk_over": 0.354,
+    "strength": null
+   },
+   {
+    "id": "5174563",
+    "name": "Kyshawn George",
+    "team": "WSH",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.21,
+    "proj": 2.3,
+    "min": 29.8,
+    "p_over_raw": 0.3756,
+    "mk_over": 0.404,
+    "strength": null
+   },
+   {
+    "id": "4277905",
+    "name": "Trae Young",
+    "team": "WSH",
+    "stat": "ast",
+    "line": 8.5,
+    "raw": 8.73,
+    "proj": 8.7,
+    "min": 29.9,
+    "p_over_raw": 0.4772,
+    "mk_over": 0.497,
+    "strength": null
+   },
+   {
+    "id": "6583",
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "stat": "reb",
+    "line": 10.5,
+    "raw": 9.99,
+    "proj": 10.1,
+    "min": 31.7,
+    "p_over_raw": 0.4215,
+    "mk_over": 0.447,
+    "strength": null
+   },
+   {
+    "id": "4396971",
+    "name": "Naz Reid",
+    "team": "CHA",
+    "stat": "tpm",
+    "line": 2.5,
+    "raw": 2.16,
+    "proj": 2.3,
+    "min": 28.8,
+    "p_over_raw": 0.3815,
+    "mk_over": 0.395,
+    "strength": null
+   },
+   {
+    "id": "4277905",
+    "name": "Trae Young",
+    "team": "WSH",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 2.58,
+    "proj": 2.5,
+    "min": 29.9,
+    "p_over_raw": 0.4275,
+    "mk_over": 0.441,
     "strength": null
    }
   ],
