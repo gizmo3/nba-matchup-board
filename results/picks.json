@@ -9964,8 +9964,12 @@
   "away": "MIN",
   "home_id": "21",
   "away_id": "16",
-  "status": "open",
-  "locked": "2026-12-13T02:11:27.761731+00:00"
+  "status": "win",
+  "locked": "2026-12-13T02:11:27.761731+00:00",
+  "profit": 0.901,
+  "actual": "final 131-119 (away-home)",
+  "graded": "2026-12-13T04:46:50.760028+00:00",
+  "profit_u": 0.901
  },
  {
   "uid": "401910096:ml:UTAH",
