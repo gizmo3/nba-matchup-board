@@ -10114,8 +10114,12 @@
   "away": "DET",
   "home_id": "11",
   "away_id": "8",
-  "status": "open",
-  "locked": "2026-12-13T22:13:59.514816+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T22:13:59.514816+00:00",
+  "profit": -1.0,
+  "actual": "final 108-122 (away-home)",
+  "graded": "2026-12-14T00:44:08.979351+00:00",
+  "profit_u": -1.5
  },
  {
   "uid": "401910100:spread:DET",
@@ -10135,7 +10139,11 @@
   "away": "DET",
   "home_id": "11",
   "away_id": "8",
-  "status": "open",
-  "locked": "2026-12-13T22:13:59.514816+00:00"
+  "status": "loss",
+  "locked": "2026-12-13T22:13:59.514816+00:00",
+  "profit": -1.0,
+  "actual": "DET lost by 14",
+  "graded": "2026-12-14T00:44:08.979351+00:00",
+  "profit_u": -0.5
  }
 ]
