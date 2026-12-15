@@ -10339,7 +10339,11 @@
   "away": "MIN",
   "home_id": "26",
   "away_id": "16",
-  "status": "open",
-  "locked": "2026-12-15T02:15:22.237957+00:00"
+  "status": "win",
+  "locked": "2026-12-15T02:15:22.237957+00:00",
+  "profit": 0.49,
+  "actual": "final 119-115 (away-home)",
+  "graded": "2026-12-15T04:30:40.047833+00:00",
+  "profit_u": 0.122
  }
 ]
