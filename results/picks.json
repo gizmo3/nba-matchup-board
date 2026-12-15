@@ -10164,8 +10164,12 @@
   "away": "TOR",
   "home_id": "30",
   "away_id": "28",
-  "status": "open",
-  "locked": "2026-12-15T00:15:05.369365+00:00"
+  "status": "loss",
+  "locked": "2026-12-15T00:15:05.369365+00:00",
+  "profit": -1.0,
+  "actual": "final 99-110 (away-home)",
+  "graded": "2026-12-15T02:45:24.034739+00:00",
+  "profit_u": -2.0
  },
  {
   "uid": "401910104:spread:TOR",
@@ -10185,8 +10189,12 @@
   "away": "TOR",
   "home_id": "30",
   "away_id": "28",
-  "status": "open",
-  "locked": "2026-12-15T00:15:05.369365+00:00"
+  "status": "loss",
+  "locked": "2026-12-15T00:15:05.369365+00:00",
+  "profit": -1.0,
+  "actual": "TOR lost by 11",
+  "graded": "2026-12-15T02:45:24.034739+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910107:ml:BOS",
