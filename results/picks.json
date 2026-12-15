@@ -10214,8 +10214,12 @@
   "away": "WSH",
   "home_id": "2",
   "away_id": "27",
-  "status": "open",
-  "locked": "2026-12-15T00:45:07.577537+00:00"
+  "status": "win",
+  "locked": "2026-12-15T00:45:07.577537+00:00",
+  "profit": 0.361,
+  "actual": "final 103-134 (away-home)",
+  "graded": "2026-12-15T03:00:28.917430+00:00",
+  "profit_u": 0.541
  },
  {
   "uid": "401910107:spread:BOS",
@@ -10235,8 +10239,12 @@
   "away": "WSH",
   "home_id": "2",
   "away_id": "27",
-  "status": "open",
-  "locked": "2026-12-15T00:45:07.577537+00:00"
+  "status": "win",
+  "locked": "2026-12-15T00:45:07.577537+00:00",
+  "profit": 0.893,
+  "actual": "BOS by 31",
+  "graded": "2026-12-15T03:00:28.917430+00:00",
+  "profit_u": 0.447
  },
  {
   "uid": "401910108:ml:CHI",
