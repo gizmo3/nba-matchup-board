@@ -10414,8 +10414,12 @@
   "away": "DEN",
   "home_id": "22",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-16T04:16:51.795450+00:00"
+  "status": "loss",
+  "locked": "2026-12-16T04:16:51.795450+00:00",
+  "profit": -1.0,
+  "actual": "final 120-111 (away-home)",
+  "graded": "2026-12-16T07:01:53.331313+00:00",
+  "profit_u": -1.5
  },
  {
   "uid": "401910116:spread:POR",
@@ -10435,7 +10439,11 @@
   "away": "DEN",
   "home_id": "22",
   "away_id": "7",
-  "status": "open",
-  "locked": "2026-12-16T04:16:51.795450+00:00"
+  "status": "loss",
+  "locked": "2026-12-16T04:16:51.795450+00:00",
+  "profit": -1.0,
+  "actual": "POR lost by 9",
+  "graded": "2026-12-16T07:01:53.331313+00:00",
+  "profit_u": -2.0
  }
 ]
