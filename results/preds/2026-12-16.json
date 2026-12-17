@@ -11,7 +11,10 @@
    "margin": 11.8,
    "proj_pace": 98.2,
    "mkt_spread": -10.5,
-   "mkt_total": 217.5
+   "mkt_total": 217.5,
+   "act_home": 119,
+   "act_away": 114,
+   "act_pace": 106.6
   },
   "props": [
    {
@@ -25,7 +28,9 @@
     "min": 27.1,
     "p_over_raw": 0.4727,
     "mk_over": 0.278,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 28.0
    },
    {
     "id": "4593841",
@@ -38,7 +43,9 @@
     "min": 30.0,
     "p_over_raw": 0.5846,
     "mk_over": 0.399,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2,
+    "act_min": 30.0
    },
    {
     "id": "5160992",
@@ -51,7 +58,9 @@
     "min": 23.6,
     "p_over_raw": 0.5028,
     "mk_over": 0.66,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 18.0
    },
    {
     "id": "4593841",
@@ -64,7 +73,9 @@
     "min": 30.0,
     "p_over_raw": 0.7349,
     "mk_over": 0.485,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 23.0,
+    "act_min": 30.0
    },
    {
     "id": "4593841",
@@ -77,7 +88,9 @@
     "min": 30.0,
     "p_over_raw": 0.7214,
     "mk_over": 0.523,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 14.0,
+    "act_min": 30.0
    },
    {
     "id": "5104155",
@@ -90,7 +103,9 @@
     "min": 22.9,
     "p_over_raw": 0.3485,
     "mk_over": 0.538,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 24.0
    },
    {
     "id": "4593841",
@@ -103,7 +118,9 @@
     "min": 30.0,
     "p_over_raw": 0.6875,
     "mk_over": 0.476,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 7.0,
+    "act_min": 30.0
    },
    {
     "id": "4277905",
@@ -116,7 +133,9 @@
     "min": 29.9,
     "p_over_raw": 0.3373,
     "mk_over": 0.496,
-    "strength": null
+    "strength": null,
+    "act": 17.0,
+    "act_min": 36.0
    },
    {
     "id": "4065804",
@@ -129,7 +148,9 @@
     "min": 29.7,
     "p_over_raw": 0.683,
     "mk_over": 0.503,
-    "strength": null
+    "strength": null,
+    "act": 3,
+    "act_min": 34.0
    },
    {
     "id": "4593841",
@@ -142,7 +163,9 @@
     "min": 30.0,
     "p_over_raw": 0.6243,
     "mk_over": 0.457,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 2.0,
+    "act_min": 30.0
    },
    {
     "id": "4065648",
@@ -155,7 +178,9 @@
     "min": 34.8,
     "p_over_raw": 0.6637,
     "mk_over": 0.495,
-    "strength": null
+    "strength": null,
+    "act": 49.0,
+    "act_min": 40.0
    },
    {
     "id": "4065804",
@@ -168,7 +193,9 @@
     "min": 29.7,
     "p_over_raw": 0.6177,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 13.0,
+    "act_min": 34.0
    },
    {
     "id": "5160992",
@@ -181,7 +208,9 @@
     "min": 23.6,
     "p_over_raw": 0.3521,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 18.0
    },
    {
     "id": "4065648",
@@ -194,7 +223,9 @@
     "min": 34.8,
     "p_over_raw": 0.6072,
     "mk_over": 0.488,
-    "strength": null
+    "strength": null,
+    "act": 36.0,
+    "act_min": 40.0
    },
    {
     "id": "4277905",
@@ -207,7 +238,9 @@
     "min": 29.9,
     "p_over_raw": 0.3192,
     "mk_over": 0.477,
-    "strength": null
+    "strength": null,
+    "act": 31.0,
+    "act_min": 36.0
    },
    {
     "id": "5238230",
@@ -220,7 +253,9 @@
     "min": 22.0,
     "p_over_raw": 0.5254,
     "mk_over": 0.411,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 0,
+    "act_min": 6.0
    },
    {
     "id": "4397424",
@@ -233,7 +268,9 @@
     "min": 27.1,
     "p_over_raw": 0.5278,
     "mk_over": 0.416,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 28.0
    },
    {
     "id": "5160992",
@@ -246,7 +283,9 @@
     "min": 23.6,
     "p_over_raw": 0.3189,
     "mk_over": 0.465,
-    "strength": null
+    "strength": null,
+    "act": 8.0,
+    "act_min": 18.0
    },
    {
     "id": "4277905",
@@ -259,7 +298,9 @@
     "min": 29.9,
     "p_over_raw": 0.3842,
     "mk_over": 0.516,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 36.0
    },
    {
     "id": "5160992",
@@ -272,7 +313,9 @@
     "min": 23.6,
     "p_over_raw": 0.3541,
     "mk_over": 0.492,
-    "strength": null
+    "strength": null,
+    "act": 14.0,
+    "act_min": 18.0
    },
    {
     "id": "5174563",
@@ -285,7 +328,9 @@
     "min": 29.8,
     "p_over_raw": 0.4569,
     "mk_over": 0.558,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 29.0
    },
    {
     "id": "5104155",
@@ -298,7 +343,9 @@
     "min": 22.9,
     "p_over_raw": 0.3883,
     "mk_over": 0.483,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 24.0
    },
    {
     "id": "5174563",
@@ -311,7 +358,9 @@
     "min": 29.8,
     "p_over_raw": 0.4451,
     "mk_over": 0.524,
-    "strength": null
+    "strength": null,
+    "act": 9.0,
+    "act_min": 29.0
    },
    {
     "id": "4065648",
@@ -324,7 +373,9 @@
     "min": 34.8,
     "p_over_raw": 0.5603,
     "mk_over": 0.456,
-    "strength": null
+    "strength": null,
+    "act": 6.0,
+    "act_min": 40.0
    },
    {
     "id": "6583",
@@ -337,7 +388,9 @@
     "min": 30.7,
     "p_over_raw": 0.4403,
     "mk_over": 0.52,
-    "strength": null
+    "strength": null,
+    "act": 31.0,
+    "act_min": 38.0
    },
    {
     "id": "5142718",
@@ -350,7 +403,9 @@
     "min": 30.5,
     "p_over_raw": 0.4691,
     "mk_over": 0.567,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 32.0
    },
    {
     "id": "5142718",
@@ -363,7 +418,9 @@
     "min": 30.5,
     "p_over_raw": 0.3878,
     "mk_over": 0.481,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 32.0
    },
    {
     "id": "4397424",
@@ -376,7 +433,9 @@
     "min": 27.1,
     "p_over_raw": 0.6431,
     "mk_over": 0.521,
-    "strength": null
+    "strength": null,
+    "act": 35.0,
+    "act_min": 28.0
    },
    {
     "id": "4351852",
@@ -389,7 +448,9 @@
     "min": 23.5,
     "p_over_raw": 0.6687,
     "mk_over": 0.545,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 5.0,
+    "act_min": 20.0
    },
    {
     "id": "5142718",
@@ -402,7 +463,9 @@
     "min": 30.5,
     "p_over_raw": 0.3056,
     "mk_over": 0.416,
-    "strength": null
+    "strength": null,
+    "act": 1,
+    "act_min": 32.0
    },
    {
     "id": "4066354",
@@ -415,7 +478,9 @@
     "min": 33.9,
     "p_over_raw": 0.444,
     "mk_over": 0.525,
-    "strength": null
+    "strength": null,
+    "act": null,
+    "act_min": 0
    },
    {
     "id": "4397424",
@@ -428,7 +493,9 @@
     "min": 27.1,
     "p_over_raw": 0.5696,
     "mk_over": 0.484,
-    "strength": null
+    "strength": null,
+    "act": 11.0,
+    "act_min": 28.0
    },
    {
     "id": "4397424",
@@ -441,7 +508,9 @@
     "min": 27.1,
     "p_over_raw": 0.5913,
     "mk_over": 0.534,
-    "strength": null
+    "strength": null,
+    "act": 18.0,
+    "act_min": 28.0
    },
    {
     "id": "4277905",
@@ -454,7 +523,9 @@
     "min": 29.9,
     "p_over_raw": 0.3097,
     "mk_over": 0.4,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 36.0
    },
    {
     "id": "6583",
@@ -467,7 +538,9 @@
     "min": 30.7,
     "p_over_raw": 0.3435,
     "mk_over": 0.43,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 38.0
    },
    {
     "id": "4065648",
@@ -480,7 +553,9 @@
     "min": 34.8,
     "p_over_raw": 0.5987,
     "mk_over": 0.5,
-    "strength": null
+    "strength": null,
+    "act": 7.0,
+    "act_min": 40.0
    },
    {
     "id": "5174563",
@@ -493,7 +568,9 @@
     "min": 29.8,
     "p_over_raw": 0.4587,
     "mk_over": 0.528,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 29.0
    },
    {
     "id": "4277905",
@@ -506,7 +583,9 @@
     "min": 29.9,
     "p_over_raw": 0.358,
     "mk_over": 0.437,
-    "strength": null
+    "strength": null,
+    "act": 2.0,
+    "act_min": 36.0
    },
    {
     "id": "5238230",
@@ -519,7 +598,9 @@
     "min": 22.0,
     "p_over_raw": 0.5493,
     "mk_over": 0.508,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 0.0,
+    "act_min": 6.0
    },
    {
     "id": "5174563",
@@ -532,7 +613,9 @@
     "min": 29.8,
     "p_over_raw": 0.4133,
     "mk_over": 0.484,
-    "strength": null
+    "strength": null,
+    "act": 12.0,
+    "act_min": 29.0
    },
    {
     "id": "5142718",
@@ -545,7 +628,9 @@
     "min": 30.5,
     "p_over_raw": 0.4297,
     "mk_over": 0.48,
-    "strength": null
+    "strength": null,
+    "act": 28.0,
+    "act_min": 32.0
    },
    {
     "id": "4066354",
@@ -558,7 +643,9 @@
     "min": 33.9,
     "p_over_raw": 0.4881,
     "mk_over": 0.513,
-    "strength": null
+    "strength": null,
+    "act": null,
+    "act_min": 0
    },
    {
     "id": "4351852",
@@ -571,7 +658,9 @@
     "min": 23.5,
     "p_over_raw": 0.5444,
     "mk_over": 0.56,
-    "strength": "Check news"
+    "strength": "Check news",
+    "act": 9.0,
+    "act_min": 20.0
    },
    {
     "id": "6583",
@@ -584,7 +673,9 @@
     "min": 30.7,
     "p_over_raw": 0.4294,
     "mk_over": 0.484,
-    "strength": null
+    "strength": null,
+    "act": 52.0,
+    "act_min": 38.0
    },
    {
     "id": "5142718",
@@ -597,7 +688,9 @@
     "min": 30.5,
     "p_over_raw": 0.5438,
     "mk_over": 0.485,
-    "strength": null
+    "strength": null,
+    "act": 5.0,
+    "act_min": 32.0
    },
    {
     "id": "4065804",
@@ -610,7 +703,9 @@
     "min": 29.7,
     "p_over_raw": 0.5079,
     "mk_over": 0.549,
-    "strength": null
+    "strength": null,
+    "act": 4.0,
+    "act_min": 34.0
    },
    {
     "id": "4066354",
@@ -623,7 +718,9 @@
     "min": 33.9,
     "p_over_raw": 0.4177,
     "mk_over": 0.456,
-    "strength": null
+    "strength": null,
+    "act": null,
+    "act_min": 0
    },
    {
     "id": "5160992",
@@ -636,7 +733,9 @@
     "min": 23.6,
     "p_over_raw": 0.4213,
     "mk_over": 0.456,
-    "strength": null
+    "strength": null,
+    "act": 1.0,
+    "act_min": 18.0
    },
    {
     "id": "5174563",
@@ -649,7 +748,9 @@
     "min": 29.8,
     "p_over_raw": 0.4124,
     "mk_over": 0.388,
-    "strength": null
+    "strength": null,
+    "act": 0,
+    "act_min": 29.0
    },
    {
     "id": "4066354",
@@ -662,7 +763,9 @@
     "min": 33.9,
     "p_over_raw": 0.5578,
     "mk_over": 0.519,
-    "strength": null
+    "strength": null,
+    "act": null,
+    "act_min": 0
    },
    {
     "id": "5104155",
@@ -675,7 +778,9 @@
     "min": 22.9,
     "p_over_raw": 0.5324,
     "mk_over": 0.566,
-    "strength": null
+    "strength": null,
+    "act": 3.0,
+    "act_min": 24.0
    },
    {
     "id": "4065648",
@@ -688,7 +793,9 @@
     "min": 34.8,
     "p_over_raw": 0.5897,
     "mk_over": 0.553,
-    "strength": null
+    "strength": null,
+    "act": 4,
+    "act_min": 40.0
    },
    {
     "id": "6583",
@@ -701,7 +808,9 @@
     "min": 30.7,
     "p_over_raw": 0.5007,
     "mk_over": 0.484,
-    "strength": null
+    "strength": null,
+    "act": 19.0,
+    "act_min": 38.0
    },
    {
     "id": "4066354",
@@ -714,10 +823,12 @@
     "min": 33.9,
     "p_over_raw": 0.4929,
     "mk_over": 0.489,
-    "strength": null
+    "strength": null,
+    "act": null,
+    "act_min": 0
    }
   ],
-  "graded": false
+  "graded": true
  },
  "401910118": {
   "team": {
@@ -10054,6 +10165,765 @@
     "p_over_raw": 0.4674,
     "mk_over": 0.479,
     "strength": "Check news"
+   }
+  ],
+  "graded": false
+ },
+ "401910129": {
+  "team": {
+   "home": "MIN",
+   "away": "LAL",
+   "home_id": "16",
+   "away_id": "13",
+   "raw_total": 223.5,
+   "raw_margin": 5.3,
+   "total": 223.3,
+   "margin": 2.0,
+   "proj_pace": 102.5,
+   "mkt_spread": 1.5,
+   "mkt_total": 222.5
+  },
+  "props": [
+   {
+    "id": "4066457",
+    "name": "Austin Reaves",
+    "team": "LAL",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.58,
+    "proj": 1.5,
+    "min": 31.7,
+    "p_over_raw": 0.4076,
+    "mk_over": 0.615,
+    "strength": null
+   },
+   {
+    "id": "4432816",
+    "name": "LaMelo Ball",
+    "team": "MIN",
+    "stat": "pts",
+    "line": 19.5,
+    "raw": 26.21,
+    "proj": 24.0,
+    "min": 36.0,
+    "p_over_raw": 0.6767,
+    "mk_over": 0.492,
+    "strength": "Check news"
+   },
+   {
+    "id": "4066457",
+    "name": "Austin Reaves",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 22.5,
+    "raw": 19.87,
+    "proj": 20.5,
+    "min": 31.7,
+    "p_over_raw": 0.3539,
+    "mk_over": 0.517,
+    "strength": null
+   },
+   {
+    "id": "4432816",
+    "name": "LaMelo Ball",
+    "team": "MIN",
+    "stat": "pra",
+    "line": 30.5,
+    "raw": 40.99,
+    "proj": 37.7,
+    "min": 36.0,
+    "p_over_raw": 0.7332,
+    "mk_over": 0.519,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433137",
+    "name": "Ziaire Williams",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 6.5,
+    "raw": 9.94,
+    "proj": 8.8,
+    "min": 23.0,
+    "p_over_raw": 0.5986,
+    "mk_over": 0.47,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433136",
+    "name": "Walker Kessler",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 10.5,
+    "raw": 9.47,
+    "proj": 9.6,
+    "min": 28.0,
+    "p_over_raw": 0.3773,
+    "mk_over": 0.544,
+    "strength": null
+   },
+   {
+    "id": "4432816",
+    "name": "LaMelo Ball",
+    "team": "MIN",
+    "stat": "tpm",
+    "line": 3.5,
+    "raw": 5.55,
+    "proj": 4.9,
+    "min": 36.0,
+    "p_over_raw": 0.6805,
+    "mk_over": 0.488,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433136",
+    "name": "Walker Kessler",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 11.5,
+    "raw": 10.25,
+    "proj": 10.5,
+    "min": 28.0,
+    "p_over_raw": 0.3659,
+    "mk_over": 0.5,
+    "strength": null
+   },
+   {
+    "id": "4432816",
+    "name": "LaMelo Ball",
+    "team": "MIN",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 9.11,
+    "proj": 8.3,
+    "min": 36.0,
+    "p_over_raw": 0.6805,
+    "mk_over": 0.507,
+    "strength": "Check news"
+   },
+   {
+    "id": "4592691",
+    "name": "Jake LaRavia",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 5.5,
+    "raw": 5.24,
+    "proj": 5.3,
+    "min": 23.1,
+    "p_over_raw": 0.3695,
+    "mk_over": 0.495,
+    "strength": null
+   },
+   {
+    "id": "4431671",
+    "name": "Jaden McDaniels",
+    "team": "MIN",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 15.83,
+    "proj": 16.2,
+    "min": 36.0,
+    "p_over_raw": 0.3738,
+    "mk_over": 0.485,
+    "strength": null
+   },
+   {
+    "id": "4592691",
+    "name": "Jake LaRavia",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 3.66,
+    "proj": 3.6,
+    "min": 23.1,
+    "p_over_raw": 0.4213,
+    "mk_over": 0.556,
+    "strength": null
+   },
+   {
+    "id": "4066457",
+    "name": "Austin Reaves",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 32.5,
+    "raw": 27.67,
+    "proj": 29.0,
+    "min": 31.7,
+    "p_over_raw": 0.3251,
+    "mk_over": 0.481,
+    "strength": null
+   },
+   {
+    "id": "4592691",
+    "name": "Jake LaRavia",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 10.5,
+    "raw": 10.29,
+    "proj": 10.3,
+    "min": 23.1,
+    "p_over_raw": 0.4093,
+    "mk_over": 0.535,
+    "strength": null
+   },
+   {
+    "id": "4433247",
+    "name": "Jonathan Kuminga",
+    "team": "MIN",
+    "stat": "ast",
+    "line": 2.5,
+    "raw": 3.15,
+    "proj": 3.0,
+    "min": 36.0,
+    "p_over_raw": 0.5216,
+    "mk_over": 0.418,
+    "strength": null
+   },
+   {
+    "id": "4066457",
+    "name": "Austin Reaves",
+    "team": "LAL",
+    "stat": "ast",
+    "line": 4.5,
+    "raw": 4.29,
+    "proj": 4.4,
+    "min": 31.7,
+    "p_over_raw": 0.4181,
+    "mk_over": 0.543,
+    "strength": null
+   },
+   {
+    "id": "4433247",
+    "name": "Jonathan Kuminga",
+    "team": "MIN",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.41,
+    "proj": 2.1,
+    "min": 36.0,
+    "p_over_raw": 0.5893,
+    "mk_over": 0.469,
+    "strength": null
+   },
+   {
+    "id": "4433136",
+    "name": "Walker Kessler",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 24.5,
+    "raw": 21.68,
+    "proj": 22.4,
+    "min": 28.0,
+    "p_over_raw": 0.3571,
+    "mk_over": 0.491,
+    "strength": null
+   },
+   {
+    "id": "4433137",
+    "name": "Ziaire Williams",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 9.5,
+    "raw": 14.33,
+    "proj": 12.8,
+    "min": 23.0,
+    "p_over_raw": 0.6419,
+    "mk_over": 0.519,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397002",
+    "name": "Ayo Dosunmu",
+    "team": "MIN",
+    "stat": "pts",
+    "line": 17.5,
+    "raw": 21.61,
+    "proj": 20.2,
+    "min": 36.0,
+    "p_over_raw": 0.5803,
+    "mk_over": 0.503,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433247",
+    "name": "Jonathan Kuminga",
+    "team": "MIN",
+    "stat": "pts",
+    "line": 15.5,
+    "raw": 18.11,
+    "proj": 17.2,
+    "min": 36.0,
+    "p_over_raw": 0.5481,
+    "mk_over": 0.48,
+    "strength": null
+   },
+   {
+    "id": "3032976",
+    "name": "Rudy Gobert",
+    "team": "MIN",
+    "stat": "reb",
+    "line": 10.5,
+    "raw": 13.72,
+    "proj": 12.5,
+    "min": 36.0,
+    "p_over_raw": 0.6444,
+    "mk_over": 0.535,
+    "strength": null
+   },
+   {
+    "id": "4066457",
+    "name": "Austin Reaves",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 3.19,
+    "proj": 3.5,
+    "min": 31.7,
+    "p_over_raw": 0.2969,
+    "mk_over": 0.416,
+    "strength": null
+   },
+   {
+    "id": "3032976",
+    "name": "Rudy Gobert",
+    "team": "MIN",
+    "stat": "pra",
+    "line": 22.5,
+    "raw": 28.04,
+    "proj": 26.3,
+    "min": 36.0,
+    "p_over_raw": 0.627,
+    "mk_over": 0.525,
+    "strength": null
+   },
+   {
+    "id": "3945274",
+    "name": "Luka Doncic",
+    "team": "LAL",
+    "stat": "tpm",
+    "line": 3.5,
+    "raw": 3.73,
+    "proj": 3.6,
+    "min": 31.8,
+    "p_over_raw": 0.4603,
+    "mk_over": 0.544,
+    "strength": null
+   },
+   {
+    "id": "4397014",
+    "name": "Quentin Grimes",
+    "team": "LAL",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.9,
+    "proj": 1.8,
+    "min": 31.3,
+    "p_over_raw": 0.407,
+    "mk_over": 0.357,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397002",
+    "name": "Ayo Dosunmu",
+    "team": "MIN",
+    "stat": "pra",
+    "line": 25.5,
+    "raw": 31.47,
+    "proj": 29.5,
+    "min": 36.0,
+    "p_over_raw": 0.6039,
+    "mk_over": 0.508,
+    "strength": "Check news"
+   },
+   {
+    "id": "3136196",
+    "name": "Trey Lyles",
+    "team": "MIN",
+    "stat": "pts",
+    "line": 8.5,
+    "raw": 10.35,
+    "proj": 9.7,
+    "min": 31.7,
+    "p_over_raw": 0.5354,
+    "mk_over": 0.488,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433247",
+    "name": "Jonathan Kuminga",
+    "team": "MIN",
+    "stat": "pra",
+    "line": 23.5,
+    "raw": 27.63,
+    "proj": 26.3,
+    "min": 36.0,
+    "p_over_raw": 0.5718,
+    "mk_over": 0.492,
+    "strength": null
+   },
+   {
+    "id": "4431671",
+    "name": "Jaden McDaniels",
+    "team": "MIN",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.55,
+    "proj": 1.5,
+    "min": 36.0,
+    "p_over_raw": 0.4169,
+    "mk_over": 0.492,
+    "strength": null
+   },
+   {
+    "id": "4397014",
+    "name": "Quentin Grimes",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 9.5,
+    "raw": 12.97,
+    "proj": 11.8,
+    "min": 31.3,
+    "p_over_raw": 0.5028,
+    "mk_over": 0.476,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433136",
+    "name": "Walker Kessler",
+    "team": "LAL",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.95,
+    "proj": 1.8,
+    "min": 28.0,
+    "p_over_raw": 0.4638,
+    "mk_over": 0.525,
+    "strength": null
+   },
+   {
+    "id": "4431671",
+    "name": "Jaden McDaniels",
+    "team": "MIN",
+    "stat": "pra",
+    "line": 26.5,
+    "raw": 26.58,
+    "proj": 26.4,
+    "min": 36.0,
+    "p_over_raw": 0.4475,
+    "mk_over": 0.519,
+    "strength": null
+   },
+   {
+    "id": "3032976",
+    "name": "Rudy Gobert",
+    "team": "MIN",
+    "stat": "pts",
+    "line": 9.5,
+    "raw": 11.91,
+    "proj": 11.1,
+    "min": 36.0,
+    "p_over_raw": 0.5579,
+    "mk_over": 0.529,
+    "strength": null
+   },
+   {
+    "id": "4397002",
+    "name": "Ayo Dosunmu",
+    "team": "MIN",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 2.43,
+    "proj": 2.1,
+    "min": 36.0,
+    "p_over_raw": 0.5496,
+    "mk_over": 0.606,
+    "strength": "Check news"
+   },
+   {
+    "id": "3907498",
+    "name": "Matisse Thybulle",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 5.5,
+    "raw": 6.55,
+    "proj": 6.2,
+    "min": 20.7,
+    "p_over_raw": 0.4521,
+    "mk_over": 0.48,
+    "strength": null
+   },
+   {
+    "id": "3945274",
+    "name": "Luka Doncic",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 7.5,
+    "raw": 6.58,
+    "proj": 6.8,
+    "min": 31.8,
+    "p_over_raw": 0.3693,
+    "mk_over": 0.444,
+    "strength": null
+   },
+   {
+    "id": "3945274",
+    "name": "Luka Doncic",
+    "team": "LAL",
+    "stat": "ast",
+    "line": 6.5,
+    "raw": 7.16,
+    "proj": 7.0,
+    "min": 31.8,
+    "p_over_raw": 0.523,
+    "mk_over": 0.57,
+    "strength": null
+   },
+   {
+    "id": "4433137",
+    "name": "Ziaire Williams",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 3.1,
+    "proj": 2.9,
+    "min": 23.0,
+    "p_over_raw": 0.522,
+    "mk_over": 0.467,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397014",
+    "name": "Quentin Grimes",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 14.5,
+    "raw": 19.48,
+    "proj": 17.9,
+    "min": 31.3,
+    "p_over_raw": 0.5375,
+    "mk_over": 0.476,
+    "strength": "Check news"
+   },
+   {
+    "id": "4431671",
+    "name": "Jaden McDaniels",
+    "team": "MIN",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 4.36,
+    "proj": 4.1,
+    "min": 36.0,
+    "p_over_raw": 0.545,
+    "mk_over": 0.497,
+    "strength": null
+   },
+   {
+    "id": "3032976",
+    "name": "Rudy Gobert",
+    "team": "MIN",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 2.46,
+    "proj": 2.2,
+    "min": 36.0,
+    "p_over_raw": 0.5538,
+    "mk_over": 0.578,
+    "strength": null
+   },
+   {
+    "id": "3907498",
+    "name": "Matisse Thybulle",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 2.48,
+    "proj": 2.4,
+    "min": 20.7,
+    "p_over_raw": 0.4035,
+    "mk_over": 0.451,
+    "strength": null
+   },
+   {
+    "id": "3907498",
+    "name": "Matisse Thybulle",
+    "team": "LAL",
+    "stat": "tpm",
+    "line": 1.5,
+    "raw": 1.08,
+    "proj": 1.2,
+    "min": 20.7,
+    "p_over_raw": 0.3164,
+    "mk_over": 0.345,
+    "strength": null
+   },
+   {
+    "id": "3945274",
+    "name": "Luka Doncic",
+    "team": "LAL",
+    "stat": "pts",
+    "line": 31.5,
+    "raw": 33.25,
+    "proj": 32.5,
+    "min": 31.8,
+    "p_over_raw": 0.4977,
+    "mk_over": 0.495,
+    "strength": null
+   },
+   {
+    "id": "3907498",
+    "name": "Matisse Thybulle",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 8.5,
+    "raw": 9.75,
+    "proj": 9.3,
+    "min": 20.7,
+    "p_over_raw": 0.4701,
+    "mk_over": 0.507,
+    "strength": null
+   },
+   {
+    "id": "4592691",
+    "name": "Jake LaRavia",
+    "team": "LAL",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 1.42,
+    "proj": 1.4,
+    "min": 23.1,
+    "p_over_raw": 0.3742,
+    "mk_over": 0.392,
+    "strength": null
+   },
+   {
+    "id": "4433137",
+    "name": "Ziaire Williams",
+    "team": "LAL",
+    "stat": "tpm",
+    "line": 0.5,
+    "raw": 1.8,
+    "proj": 1.4,
+    "min": 23.0,
+    "p_over_raw": 0.6345,
+    "mk_over": 0.638,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397002",
+    "name": "Ayo Dosunmu",
+    "team": "MIN",
+    "stat": "ast",
+    "line": 3.5,
+    "raw": 4.81,
+    "proj": 4.4,
+    "min": 36.0,
+    "p_over_raw": 0.56,
+    "mk_over": 0.571,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397002",
+    "name": "Ayo Dosunmu",
+    "team": "MIN",
+    "stat": "reb",
+    "line": 3.5,
+    "raw": 4.96,
+    "proj": 4.4,
+    "min": 36.0,
+    "p_over_raw": 0.576,
+    "mk_over": 0.553,
+    "strength": "Check news"
+   },
+   {
+    "id": "4432816",
+    "name": "LaMelo Ball",
+    "team": "MIN",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 5.69,
+    "proj": 5.2,
+    "min": 36.0,
+    "p_over_raw": 0.544,
+    "mk_over": 0.524,
+    "strength": "Check news"
+   },
+   {
+    "id": "3945274",
+    "name": "Luka Doncic",
+    "team": "LAL",
+    "stat": "pra",
+    "line": 46.5,
+    "raw": 46.84,
+    "proj": 46.5,
+    "min": 31.8,
+    "p_over_raw": 0.4643,
+    "mk_over": 0.481,
+    "strength": null
+   },
+   {
+    "id": "3136196",
+    "name": "Trey Lyles",
+    "team": "MIN",
+    "stat": "reb",
+    "line": 4.5,
+    "raw": 6.25,
+    "proj": 5.6,
+    "min": 31.7,
+    "p_over_raw": 0.5726,
+    "mk_over": 0.567,
+    "strength": "Check news"
+   },
+   {
+    "id": "4397014",
+    "name": "Quentin Grimes",
+    "team": "LAL",
+    "stat": "reb",
+    "line": 2.5,
+    "raw": 3.27,
+    "proj": 3.0,
+    "min": 31.3,
+    "p_over_raw": 0.4839,
+    "mk_over": 0.492,
+    "strength": "Check news"
+   },
+   {
+    "id": "4431671",
+    "name": "Jaden McDaniels",
+    "team": "MIN",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 6.44,
+    "proj": 6.1,
+    "min": 36.0,
+    "p_over_raw": 0.5227,
+    "mk_over": 0.525,
+    "strength": null
+   },
+   {
+    "id": "4397014",
+    "name": "Quentin Grimes",
+    "team": "LAL",
+    "stat": "ast",
+    "line": 1.5,
+    "raw": 3.15,
+    "proj": 2.7,
+    "min": 31.3,
+    "p_over_raw": 0.6221,
+    "mk_over": 0.619,
+    "strength": "Check news"
+   },
+   {
+    "id": "4433247",
+    "name": "Jonathan Kuminga",
+    "team": "MIN",
+    "stat": "reb",
+    "line": 5.5,
+    "raw": 6.39,
+    "proj": 6.0,
+    "min": 36.0,
+    "p_over_raw": 0.5136,
+    "mk_over": 0.5,
+    "strength": null
    }
   ],
   "graded": false
