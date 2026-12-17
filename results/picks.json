@@ -10614,8 +10614,12 @@
   "away": "MIA",
   "home_id": "29",
   "away_id": "14",
-  "status": "open",
-  "locked": "2026-12-17T01:22:44.057111+00:00"
+  "status": "win",
+  "locked": "2026-12-17T01:22:44.057111+00:00",
+  "profit": 1.07,
+  "actual": "final 106-113 (away-home)",
+  "graded": "2026-12-17T03:38:03.359410+00:00",
+  "profit_u": 2.14
  },
  {
   "uid": "401910125:spread:MEM",
@@ -10635,8 +10639,12 @@
   "away": "MIA",
   "home_id": "29",
   "away_id": "14",
-  "status": "open",
-  "locked": "2026-12-17T01:22:44.057111+00:00"
+  "status": "win",
+  "locked": "2026-12-17T01:22:44.057111+00:00",
+  "profit": 0.926,
+  "actual": "MEM by 7",
+  "graded": "2026-12-17T03:38:03.359410+00:00",
+  "profit_u": 2.315
  },
  {
   "uid": "401910126:ml:NO",
