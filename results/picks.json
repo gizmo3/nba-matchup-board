@@ -10514,8 +10514,12 @@
   "away": "GS",
   "home_id": "11",
   "away_id": "9",
-  "status": "open",
-  "locked": "2026-12-17T00:22:37.331257+00:00"
+  "status": "loss",
+  "locked": "2026-12-17T00:22:37.331257+00:00",
+  "profit": -1.0,
+  "actual": "GS lost by 23",
+  "graded": "2026-12-17T02:37:53.911594+00:00",
+  "profit_u": -0.0
  },
  {
   "uid": "401910121:ml:ORL",
@@ -10535,8 +10539,12 @@
   "away": "CLE",
   "home_id": "19",
   "away_id": "5",
-  "status": "open",
-  "locked": "2026-12-17T00:22:37.331257+00:00"
+  "status": "loss",
+  "locked": "2026-12-17T00:22:37.331257+00:00",
+  "profit": -1.0,
+  "actual": "final 130-112 (away-home)",
+  "graded": "2026-12-17T02:37:53.911594+00:00",
+  "profit_u": -0.25
  },
  {
   "uid": "401910123:ml:SA",
