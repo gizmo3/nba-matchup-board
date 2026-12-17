@@ -10689,8 +10689,12 @@
   "away": "LAL",
   "home_id": "16",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-17T02:51:30.111432+00:00"
+  "status": "loss",
+  "locked": "2026-12-17T02:51:30.111432+00:00",
+  "profit": -1.0,
+  "actual": "final 121-118 (away-home)",
+  "graded": "2026-12-17T05:23:15.030701+00:00",
+  "profit_u": -1.0
  },
  {
   "uid": "401910129:spread:MIN",
@@ -10710,7 +10714,11 @@
   "away": "LAL",
   "home_id": "16",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-17T02:51:30.111432+00:00"
+  "status": "loss",
+  "locked": "2026-12-17T02:51:30.111432+00:00",
+  "profit": -1.0,
+  "actual": "MIN lost by 3",
+  "graded": "2026-12-17T05:23:15.030701+00:00",
+  "profit_u": -0.5
  }
 ]
