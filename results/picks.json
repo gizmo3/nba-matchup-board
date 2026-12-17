@@ -10664,8 +10664,12 @@
   "away": "NY",
   "home_id": "3",
   "away_id": "18",
-  "status": "open",
-  "locked": "2026-12-17T01:22:44.057111+00:00"
+  "status": "loss",
+  "locked": "2026-12-17T01:22:44.057111+00:00",
+  "profit": -1.0,
+  "actual": "final 114-113 (away-home)",
+  "graded": "2026-12-17T04:08:10.123601+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910129:ml:MIN",
