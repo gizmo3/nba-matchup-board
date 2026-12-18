@@ -10739,8 +10739,12 @@
   "away": "DAL",
   "home_id": "20",
   "away_id": "6",
-  "status": "open",
-  "locked": "2026-12-18T00:24:16.285038+00:00"
+  "status": "loss",
+  "locked": "2026-12-18T00:24:16.285038+00:00",
+  "profit": -1.0,
+  "actual": "final 108-111 (away-home)",
+  "graded": "2026-12-18T02:39:35.363282+00:00",
+  "profit_u": -1.5
  },
  {
   "uid": "401910131:spread:DAL",
@@ -10760,8 +10764,12 @@
   "away": "DAL",
   "home_id": "20",
   "away_id": "6",
-  "status": "open",
-  "locked": "2026-12-18T00:24:16.285038+00:00"
+  "status": "win",
+  "locked": "2026-12-18T00:24:16.285038+00:00",
+  "profit": 0.952,
+  "actual": "DAL lost by 3",
+  "graded": "2026-12-18T02:39:35.363282+00:00",
+  "profit_u": 0.476
  },
  {
   "uid": "401910132:ml:ATL",
