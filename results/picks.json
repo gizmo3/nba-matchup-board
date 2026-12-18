@@ -10789,8 +10789,12 @@
   "away": "ATL",
   "home_id": "7",
   "away_id": "1",
-  "status": "open",
-  "locked": "2026-12-18T02:24:29.005099+00:00"
+  "status": "win",
+  "locked": "2026-12-18T02:24:29.005099+00:00",
+  "profit": 1.45,
+  "actual": "final 122-115 (away-home)",
+  "graded": "2026-12-18T04:39:53.415360+00:00",
+  "profit_u": 2.175
  },
  {
   "uid": "401910132:spread:ATL",
@@ -10810,7 +10814,11 @@
   "away": "ATL",
   "home_id": "7",
   "away_id": "1",
-  "status": "open",
-  "locked": "2026-12-18T02:24:29.005099+00:00"
+  "status": "win",
+  "locked": "2026-12-18T02:24:29.005099+00:00",
+  "profit": 0.962,
+  "actual": "ATL by 7",
+  "graded": "2026-12-18T04:39:53.415360+00:00",
+  "profit_u": 0.481
  }
 ]
