@@ -10939,8 +10939,12 @@
   "away": "HOU",
   "home_id": "29",
   "away_id": "10",
-  "status": "open",
-  "locked": "2026-12-19T01:17:36.385052+00:00"
+  "status": "loss",
+  "locked": "2026-12-19T01:17:36.385052+00:00",
+  "profit": -1.0,
+  "actual": "final 131-104 (away-home)",
+  "graded": "2026-12-19T03:33:11.526712+00:00",
+  "profit_u": -1.25
  },
  {
   "uid": "401910140:spread:MEM",
@@ -10960,8 +10964,12 @@
   "away": "HOU",
   "home_id": "29",
   "away_id": "10",
-  "status": "open",
-  "locked": "2026-12-19T01:17:36.385052+00:00"
+  "status": "loss",
+  "locked": "2026-12-19T01:17:36.385052+00:00",
+  "profit": -1.0,
+  "actual": "MEM lost by 27",
+  "graded": "2026-12-19T03:33:11.526712+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910141:ml:MIL",
@@ -10981,8 +10989,12 @@
   "away": "PHX",
   "home_id": "15",
   "away_id": "21",
-  "status": "open",
-  "locked": "2026-12-19T01:17:36.385052+00:00"
+  "status": "loss",
+  "locked": "2026-12-19T01:17:36.385052+00:00",
+  "profit": -1.0,
+  "actual": "final 119-113 (away-home)",
+  "graded": "2026-12-19T03:33:11.526712+00:00",
+  "profit_u": -0.5
  },
  {
   "uid": "401910141:spread:MIL",
@@ -11002,8 +11014,12 @@
   "away": "PHX",
   "home_id": "15",
   "away_id": "21",
-  "status": "open",
-  "locked": "2026-12-19T01:17:36.385052+00:00"
+  "status": "win",
+  "locked": "2026-12-19T01:17:36.385052+00:00",
+  "profit": 0.943,
+  "actual": "MIL lost by 6",
+  "graded": "2026-12-19T03:33:11.526712+00:00",
+  "profit_u": 0.471
  },
  {
   "uid": "401910142:ml:MIN",
@@ -11023,8 +11039,12 @@
   "away": "LAL",
   "home_id": "16",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-19T01:17:36.385052+00:00"
+  "status": "loss",
+  "locked": "2026-12-19T01:17:36.385052+00:00",
+  "profit": -1.0,
+  "actual": "final 131-116 (away-home)",
+  "graded": "2026-12-19T03:33:11.526712+00:00",
+  "profit_u": -2.0
  },
  {
   "uid": "401910142:spread:MIN",
@@ -11044,7 +11064,11 @@
   "away": "LAL",
   "home_id": "16",
   "away_id": "13",
-  "status": "open",
-  "locked": "2026-12-19T01:17:36.385052+00:00"
+  "status": "loss",
+  "locked": "2026-12-19T01:17:36.385052+00:00",
+  "profit": -1.0,
+  "actual": "MIN lost by 15",
+  "graded": "2026-12-19T03:33:11.526712+00:00",
+  "profit_u": -0.5
  }
 ]
