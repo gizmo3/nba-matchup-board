@@ -10839,8 +10839,12 @@
   "away": "NY",
   "home_id": "27",
   "away_id": "18",
-  "status": "open",
-  "locked": "2026-12-19T00:17:33.430017+00:00"
+  "status": "win",
+  "locked": "2026-12-19T00:17:33.430017+00:00",
+  "profit": 2.86,
+  "actual": "final 105-108 (away-home)",
+  "graded": "2026-12-19T02:32:42.061124+00:00",
+  "profit_u": 0.715
  },
  {
   "uid": "401910135:spread:WSH",
@@ -10860,8 +10864,12 @@
   "away": "NY",
   "home_id": "27",
   "away_id": "18",
-  "status": "open",
-  "locked": "2026-12-19T00:17:33.430017+00:00"
+  "status": "win",
+  "locked": "2026-12-19T00:17:33.430017+00:00",
+  "profit": 0.877,
+  "actual": "WSH by 3",
+  "graded": "2026-12-19T02:32:42.061124+00:00",
+  "profit_u": 0.0
  },
  {
   "uid": "401910138:ml:DET",
