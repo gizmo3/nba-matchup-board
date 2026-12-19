@@ -10889,8 +10889,12 @@
   "away": "CLE",
   "home_id": "8",
   "away_id": "5",
-  "status": "open",
-  "locked": "2026-12-19T00:47:53.562539+00:00"
+  "status": "win",
+  "locked": "2026-12-19T00:47:53.562539+00:00",
+  "profit": 0.935,
+  "actual": "final 109-118 (away-home)",
+  "graded": "2026-12-19T03:17:51.216413+00:00",
+  "profit_u": 1.403
  },
  {
   "uid": "401910138:spread:DET",
@@ -10910,8 +10914,12 @@
   "away": "CLE",
   "home_id": "8",
   "away_id": "5",
-  "status": "open",
-  "locked": "2026-12-19T00:47:53.562539+00:00"
+  "status": "win",
+  "locked": "2026-12-19T00:47:53.562539+00:00",
+  "profit": 0.847,
+  "actual": "DET by 9",
+  "graded": "2026-12-19T03:17:51.216413+00:00",
+  "profit_u": 1.27
  },
  {
   "uid": "401910140:ml:MEM",
