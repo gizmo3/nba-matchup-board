@@ -1,17 +1,17 @@
 {
  "prop_bias": {
-  "pts": 0.9863,
-  "reb": 0.9684,
-  "ast": 1.0002,
-  "tpm": 0.9865,
-  "pra": 0.9887
+  "pts": 0.9849,
+  "reb": 0.9657,
+  "ast": 1.0012,
+  "tpm": 0.986,
+  "pra": 0.9875
  },
- "prop_trust": 0.136,
- "total_bias": 1.07,
- "margin_bias": 0.05,
- "spread_trust": 0.613,
- "total_trust": 0.373,
- "n_props": 5999,
- "n_games": 101,
- "updated": "2026-12-19T02:47:40.678852+00:00"
+ "prop_trust": 0.135,
+ "total_bias": 1.4,
+ "margin_bias": 0.09,
+ "spread_trust": 0.616,
+ "total_trust": 0.368,
+ "n_props": 6107,
+ "n_games": 103,
+ "updated": "2026-12-19T03:03:06.306861+00:00"
 }
